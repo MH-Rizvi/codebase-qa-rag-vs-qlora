@@ -48,3 +48,5 @@ codebase-qa-rag-vs-qlora/
 ├── rag/                                  # Precomputed 384-d embeddings & retrieval config
 └── results/                              # Predictions, rotation summaries & human rubric scores
 ```
+## Interactive Demo
+https://github.com/user-attachments/assets/7a807bf5-0cdb-494e-bd51-4ed00d149391
