@@ -1,0 +1,25 @@
+{
+    "run_id": "run_001",
+    "status": "completed",
+    "epochs_completed": 3,
+    "optimizer_updates": 103,
+    "skipped_updates": 2,
+    "expected_optimizer_updates": 105,
+    "final_train_loss": 0.8832695305460035,
+    "final_validation_loss": 1.9681909976544394,
+    "best_epoch": 2,
+    "best_validation_loss": 1.8430258150993855,
+    "best_checkpoint": "/content/drive/MyDrive/RoutAura_DL/checkpoints/run_001/epoch_2",
+    "training_time_seconds": 489.46293210983276,
+    "training_time_minutes": 8.157715535163879,
+    "train_loss_per_epoch": [
+        2.025508409450624,
+        1.3153056813313655,
+        0.8832695305460035
+    ],
+    "validation_loss_per_epoch": [
+        1.8791679270311774,
+        1.8430258150993855,
+        1.9681909976544394
+    ]
+}

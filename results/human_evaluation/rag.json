@@ -1,0 +1,72 @@
+[
+  {
+    "model": "rag",
+    "id": "H01",
+    "category": "Purpose",
+    "question": "What is RoutAura, and who is it primarily designed for?",
+    "answer": "RoutAura is a system that follows a frontend-backend architecture for providing an AI assistant that interprets driver requests and performs route-planning operations. It is primarily designed for users who need assistance in planning routes and accessing application functionality through a user interface. The frontend layer provides the interface, while the backend layer handles authentication, application logic, agent execution, database operations, and external service integrations. The system uses an agent-based architecture with the ReAct agent pattern, which allows the model to select tools, receive results, and continue processing before producing a user-facing response. The agent is initialized with a language model, eight registered tools, and a system prompt, and it returns intermediate tool steps alongside its final response."
+  },
+  {
+    "model": "rag",
+    "id": "H02",
+    "category": "Trip management",
+    "question": "How does RoutAura help professional drivers create and manage trips?",
+    "answer": "RoutAura is an agentic AI trip-planning application designed to help professional drivers, particularly school bus operators and medical transportation professionals, create and manage trips more efficiently. It achieves this by allowing users to describe routes naturally through conversational interactions, saving frequently used trips, and retrieving previously stored route information without the need for repetitive manual tasks. Additionally, it offers features such as conversational route modification, voice input, trip history access, compliance assistance, location resolution, and route information through external mapping services. These objectives are addressed through an agent architecture connected to backend tools, enabling authenticated database operations and modifications to a user's saved trips."
+  },
+  {
+    "model": "rag",
+    "id": "H03",
+    "category": "Trip history",
+    "question": "How does RoutAura retrieve and answer questions about a driver's previous trips?",
+    "answer": "RoutAura retrieves a driver's previous trips and answers questions about them using SQL queries to obtain up to the latest 20 trip-history records, the names of the user's saved trips, trip names, launch dates, recorded stop labels, and available mileage information. The service converts these records into a textual context and sends it, along with the question, to the configured language model through the provider manager. The model is instructed to answer using only the supplied context. The response includes a `sources_used` count based on the number of retrieved history records. This design allows the language model to access relevant structured driver information without requiring a semantic vector search for every history question."
+  },
+  {
+    "model": "rag",
+    "id": "H04",
+    "category": "Retrieval architecture",
+    "question": "Explain the difference between trip history retrieval and CDL compliance retrieval in RoutAura.",
+    "answer": "Trip history retrieval and CDL compliance retrieval are two distinct information retrieval systems in RoutAura.\n\nTrip history retrieval is based on SQL queries to access and retrieve saved driver trip records and related information. The main purpose of this system is to answer questions about past trips. It uses SQL-based retrieval to query trip-history records and then uses a language model (LLM) to generate a natural-language answer.\n\nOn the other hand, CDL compliance retrieval is designed to find relevant driving rules and procedures from professional driving documents. It uses text embeddings and PostgreSQL's pgvector extension for vector storage and similarity search. The main data for this system consists of compliance document chunks. The retrieval method is based on vector similarity, and the main purpose is to find relevant driving rules.\n\nIn summary, trip history retrieval uses SQL queries and language model response generation, while CDL compliance retrieval uses text embeddings, vector storage, and similarity search."
+  },
+  {
+    "model": "rag",
+    "id": "H05",
+    "category": "Geocoding",
+    "question": "How does RoutAura preserve accurate stop coordinates when saving a trip?",
+    "answer": "RoutAura preserves accurate stop coordinates when saving a trip by extracting stops returned by geocoding operations and storing them in the database with their exact geographic coordinates. When a trip is retrieved, the stored stops with their coordinates are prioritized over any new geocoding results. This ensures that the saved trip's stop coordinates remain unchanged."
+  },
+  {
+    "model": "rag",
+    "id": "H06",
+    "category": "Directions API",
+    "question": "How does RoutAura use Google's Directions API to calculate a route with multiple stops?",
+    "answer": "RoutAura uses Google's Directions API through its `directions_service.py` implementation in the backend. The `calculate_route_stats` function in this service accepts a list of stops containing latitude and longitude values. The first stop is treated as the origin, the last as the destination, and intermediate stops as waypoints. When the API returns a successful result, the service adds the distance and duration values from all route legs to obtain the total distance and duration for the entire route. The function returns the total distance in miles and duration in minutes. If there are fewer than two stops or the API request fails, it returns N/A values. Additionally, there is a separate function `calculate_route_miles` that returns the total distance in miles as a numerical value, which is used when recording trip-launch history."
+  },
+  {
+    "model": "rag",
+    "id": "H07",
+    "category": "CDL compliance",
+    "question": "How does RoutAura's CDL compliance assistant retrieve information to answer compliance questions?",
+    "answer": "RoutAura's CDL compliance assistant retrieves information to answer compliance questions by generating an embedding for the question, searching the `compliance_chunks` table using vector distance, and retrieving up to five relevant chunks by default. The system calculates similarity using one minus cosine distance and compares the best result with a configured confidence threshold. If the result falls below the threshold, the system returns a message directing the driver to consult a supervisor or the official CDL manual. When suitable results are found, the service formats the retrieved passages with source information, including the source document and page number."
+  },
+  {
+    "model": "rag",
+    "id": "H08",
+    "category": "Frontend architecture",
+    "question": "How does the SemanticSearchBar on RoutAura's Trips screen search for saved routes?",
+    "answer": "The SemanticSearchBar on RoutAura's Trips screen uses local, case-insensitive substring matching against trip names and serialized stop information through the Zustand trip store to search for saved routes. It does not use embeddings or semantic vector retrieval."
+  },
+  {
+    "model": "rag",
+    "id": "H09",
+    "category": "State management",
+    "question": "What responsibilities does chatStore.js have in RoutAura's frontend?",
+    "answer": "The `chatStore.js` in RoutAura's frontend is responsible for managing the conversation messages, conversation history, loading state, errors, pending route stops, and the most recently generated route. It allows different screens and components to access application state without passing every value through multiple layers of React components. The chat store adds user messages to the conversation and sends them to the backend, as well as handling the response from the backend, which includes the assistant's reply, route stops, distance, duration, and confirmation information."
+  },
+  {
+    "model": "rag",
+    "id": "H10",
+    "category": "System limitations",
+    "question": "What limitation affects RoutAura when users ask questions about older trip history?",
+    "answer": "The limitation for RoutAura when users ask questions about older trip history is that it can only retrieve up to the latest 20 trip-history records belonging to the user using SQL queries. This means that if a user wants to ask about trip history that is older than the last 20 records, the system will not be able to provide an answer directly from the trip-history data."
+  }
+]

@@ -1,0 +1,422 @@
+[
+  {
+    "id": "FINAL_MCQ_0001",
+    "predicted_answer": "C",
+    "correct_answer": "C",
+    "is_correct": true,
+    "raw_response": "C. Rout"
+  },
+  {
+    "id": "FINAL_MCQ_0002",
+    "predicted_answer": "A",
+    "correct_answer": "A",
+    "is_correct": true,
+    "raw_response": "A: Stop the"
+  },
+  {
+    "id": "FINAL_MCQ_0003",
+    "predicted_answer": "D",
+    "correct_answer": "D",
+    "is_correct": true,
+    "raw_response": "D. The backend"
+  },
+  {
+    "id": "FINAL_MCQ_0004",
+    "predicted_answer": "A",
+    "correct_answer": "C",
+    "is_correct": false,
+    "raw_response": "A. The History"
+  },
+  {
+    "id": "FINAL_MCQ_0005",
+    "predicted_answer": "A",
+    "correct_answer": "C",
+    "is_correct": false,
+    "raw_response": "A. Query_"
+  },
+  {
+    "id": "FINAL_MCQ_0006",
+    "predicted_answer": "D",
+    "correct_answer": "D",
+    "is_correct": true,
+    "raw_response": "D. React R"
+  },
+  {
+    "id": "FINAL_MCQ_0007",
+    "predicted_answer": "B",
+    "correct_answer": "B",
+    "is_correct": true,
+    "raw_response": "B. The tools"
+  },
+  {
+    "id": "FINAL_MCQ_0008",
+    "predicted_answer": "A",
+    "correct_answer": "D",
+    "is_correct": false,
+    "raw_response": "A. Cancel"
+  },
+  {
+    "id": "FINAL_MCQ_0009",
+    "predicted_answer": "C",
+    "correct_answer": "A",
+    "is_correct": false,
+    "raw_response": "C. The History"
+  },
+  {
+    "id": "FINAL_MCQ_0010",
+    "predicted_answer": "A",
+    "correct_answer": "A",
+    "is_correct": true,
+    "raw_response": "A. External"
+  },
+  {
+    "id": "FINAL_MCQ_0011",
+    "predicted_answer": "A",
+    "correct_answer": "D",
+    "is_correct": false,
+    "raw_response": "A. The account"
+  },
+  {
+    "id": "FINAL_MCQ_0012",
+    "predicted_answer": "B",
+    "correct_answer": "B",
+    "is_correct": true,
+    "raw_response": "B. The ge"
+  },
+  {
+    "id": "FINAL_MCQ_0013",
+    "predicted_answer": "A",
+    "correct_answer": "A",
+    "is_correct": true,
+    "raw_response": "A. The compliance"
+  },
+  {
+    "id": "FINAL_MCQ_0014",
+    "predicted_answer": "A",
+    "correct_answer": "B",
+    "is_correct": false,
+    "raw_response": "A. Usage"
+  },
+  {
+    "id": "FINAL_MCQ_0015",
+    "predicted_answer": "A",
+    "correct_answer": "A",
+    "is_correct": true,
+    "raw_response": "A. The knowledge"
+  },
+  {
+    "id": "FINAL_MCQ_0016",
+    "predicted_answer": "D",
+    "correct_answer": "D",
+    "is_correct": true,
+    "raw_response": "D. Compl"
+  },
+  {
+    "id": "FINAL_MCQ_0017",
+    "predicted_answer": "A",
+    "correct_answer": "A",
+    "is_correct": true,
+    "raw_response": "A. The `"
+  },
+  {
+    "id": "FINAL_MCQ_0018",
+    "predicted_answer": "A",
+    "correct_answer": "B",
+    "is_correct": false,
+    "raw_response": "A. get_"
+  },
+  {
+    "id": "FINAL_MCQ_0019",
+    "predicted_answer": "B",
+    "correct_answer": "B",
+    "is_correct": true,
+    "raw_response": "B. The Home"
+  },
+  {
+    "id": "FINAL_MCQ_0020",
+    "predicted_answer": "A",
+    "correct_answer": "A",
+    "is_correct": true,
+    "raw_response": "A. Launch"
+  },
+  {
+    "id": "FINAL_MCQ_0021",
+    "predicted_answer": "C",
+    "correct_answer": "C",
+    "is_correct": true,
+    "raw_response": ": C. Re"
+  },
+  {
+    "id": "FINAL_MCQ_0022",
+    "predicted_answer": "D",
+    "correct_answer": "D",
+    "is_correct": true,
+    "raw_response": "D. Users whose"
+  },
+  {
+    "id": "FINAL_MCQ_0023",
+    "predicted_answer": "A",
+    "correct_answer": "D",
+    "is_correct": false,
+    "raw_response": "A. A complete"
+  },
+  {
+    "id": "FINAL_MCQ_0024",
+    "predicted_answer": "A",
+    "correct_answer": "B",
+    "is_correct": false,
+    "raw_response": "A. An embed"
+  },
+  {
+    "id": "FINAL_MCQ_0025",
+    "predicted_answer": "D",
+    "correct_answer": "D",
+    "is_correct": true,
+    "raw_response": "D. Installing"
+  },
+  {
+    "id": "FINAL_MCQ_0026",
+    "predicted_answer": "C",
+    "correct_answer": "D",
+    "is_correct": false,
+    "raw_response": "C. npm"
+  },
+  {
+    "id": "FINAL_MCQ_0027",
+    "predicted_answer": "B",
+    "correct_answer": "B",
+    "is_correct": true,
+    "raw_response": "B. They remove"
+  },
+  {
+    "id": "FINAL_MCQ_0028",
+    "predicted_answer": "A",
+    "correct_answer": "C",
+    "is_correct": false,
+    "raw_response": "A. The administr"
+  },
+  {
+    "id": "FINAL_MCQ_0029",
+    "predicted_answer": "C",
+    "correct_answer": "C",
+    "is_correct": true,
+    "raw_response": "C. Tools can"
+  },
+  {
+    "id": "FINAL_MCQ_0030",
+    "predicted_answer": "A",
+    "correct_answer": "A",
+    "is_correct": true,
+    "raw_response": "A. The backend"
+  },
+  {
+    "id": "FINAL_MCQ_0031",
+    "predicted_answer": "B",
+    "correct_answer": "B",
+    "is_correct": true,
+    "raw_response": "B. The user"
+  },
+  {
+    "id": "FINAL_MCQ_0032",
+    "predicted_answer": "A",
+    "correct_answer": "B",
+    "is_correct": false,
+    "raw_response": "A. The text"
+  },
+  {
+    "id": "FINAL_MCQ_0033",
+    "predicted_answer": "B",
+    "correct_answer": "B",
+    "is_correct": true,
+    "raw_response": "B. calculate_"
+  },
+  {
+    "id": "FINAL_MCQ_0034",
+    "predicted_answer": "A",
+    "correct_answer": "C",
+    "is_correct": false,
+    "raw_response": "A. It will"
+  },
+  {
+    "id": "FINAL_MCQ_0035",
+    "predicted_answer": "D",
+    "correct_answer": "D",
+    "is_correct": true,
+    "raw_response": "D. An aut"
+  },
+  {
+    "id": "FINAL_MCQ_0036",
+    "predicted_answer": "A",
+    "correct_answer": "D",
+    "is_correct": false,
+    "raw_response": "A. If ge"
+  },
+  {
+    "id": "FINAL_MCQ_0037",
+    "predicted_answer": "A",
+    "correct_answer": "A",
+    "is_correct": true,
+    "raw_response": "A. The chat"
+  },
+  {
+    "id": "FINAL_MCQ_0038",
+    "predicted_answer": "C",
+    "correct_answer": "C",
+    "is_correct": true,
+    "raw_response": "C. The front"
+  },
+  {
+    "id": "FINAL_MCQ_0039",
+    "predicted_answer": "A",
+    "correct_answer": "A",
+    "is_correct": true,
+    "raw_response": "A. The saved"
+  },
+  {
+    "id": "FINAL_MCQ_0040",
+    "predicted_answer": "A",
+    "correct_answer": "A",
+    "is_correct": true,
+    "raw_response": "A. Conversation"
+  },
+  {
+    "id": "FINAL_MCQ_0041",
+    "predicted_answer": "B",
+    "correct_answer": "B",
+    "is_correct": true,
+    "raw_response": "B. A shared"
+  },
+  {
+    "id": "FINAL_MCQ_0042",
+    "predicted_answer": "D",
+    "correct_answer": "D",
+    "is_correct": true,
+    "raw_response": "D. Automatic"
+  },
+  {
+    "id": "FINAL_MCQ_0043",
+    "predicted_answer": "C",
+    "correct_answer": "C",
+    "is_correct": true,
+    "raw_response": "C. Cred"
+  },
+  {
+    "id": "FINAL_MCQ_0044",
+    "predicted_answer": "A",
+    "correct_answer": "C",
+    "is_correct": false,
+    "raw_response": "A. Rate limiting"
+  },
+  {
+    "id": "FINAL_MCQ_0045",
+    "predicted_answer": "A",
+    "correct_answer": "A",
+    "is_correct": true,
+    "raw_response": "A. The backend"
+  },
+  {
+    "id": "FINAL_MCQ_0046",
+    "predicted_answer": "A",
+    "correct_answer": "D",
+    "is_correct": false,
+    "raw_response": "A. The application"
+  },
+  {
+    "id": "FINAL_MCQ_0047",
+    "predicted_answer": "D",
+    "correct_answer": "D",
+    "is_correct": true,
+    "raw_response": "D. It returns"
+  },
+  {
+    "id": "FINAL_MCQ_0048",
+    "predicted_answer": "C",
+    "correct_answer": "C",
+    "is_correct": true,
+    "raw_response": "C. A package"
+  },
+  {
+    "id": "FINAL_MCQ_0049",
+    "predicted_answer": "B",
+    "correct_answer": "B",
+    "is_correct": true,
+    "raw_response": "B. The complete"
+  },
+  {
+    "id": "FINAL_MCQ_0050",
+    "predicted_answer": "A",
+    "correct_answer": "C",
+    "is_correct": false,
+    "raw_response": "A. The D"
+  },
+  {
+    "id": "FINAL_MCQ_0051",
+    "predicted_answer": "A",
+    "correct_answer": "A",
+    "is_correct": true,
+    "raw_response": "A. The provider"
+  },
+  {
+    "id": "FINAL_MCQ_0052",
+    "predicted_answer": "C",
+    "correct_answer": "C",
+    "is_correct": true,
+    "raw_response": "C. Rout"
+  },
+  {
+    "id": "FINAL_MCQ_0053",
+    "predicted_answer": "A",
+    "correct_answer": "B",
+    "is_correct": false,
+    "raw_response": "A. The stated"
+  },
+  {
+    "id": "FINAL_MCQ_0054",
+    "predicted_answer": "B",
+    "correct_answer": "B",
+    "is_correct": true,
+    "raw_response": "B. The backend"
+  },
+  {
+    "id": "FINAL_MCQ_0055",
+    "predicted_answer": "B",
+    "correct_answer": "B",
+    "is_correct": true,
+    "raw_response": "B. Birthday"
+  },
+  {
+    "id": "FINAL_MCQ_0056",
+    "predicted_answer": "A",
+    "correct_answer": "A",
+    "is_correct": true,
+    "raw_response": "A. The stats"
+  },
+  {
+    "id": "FINAL_MCQ_0057",
+    "predicted_answer": "B",
+    "correct_answer": "D",
+    "is_correct": false,
+    "raw_response": "B. Index"
+  },
+  {
+    "id": "FINAL_MCQ_0058",
+    "predicted_answer": "A",
+    "correct_answer": "C",
+    "is_correct": false,
+    "raw_response": "A. The query"
+  },
+  {
+    "id": "FINAL_MCQ_0059",
+    "predicted_answer": "A",
+    "correct_answer": "A",
+    "is_correct": true,
+    "raw_response": "A. Text splitting"
+  },
+  {
+    "id": "FINAL_MCQ_0060",
+    "predicted_answer": "A",
+    "correct_answer": "C",
+    "is_correct": false,
+    "raw_response": "A. According to"
+  }
+]

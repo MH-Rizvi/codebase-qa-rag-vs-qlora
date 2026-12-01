@@ -1,0 +1,17 @@
+{
+  "model": "mistralai/Mistral-7B-Instruct-v0.2",
+  "adapter": "/content/drive/MyDrive/RoutAura_DL/checkpoints/run_001/epoch_2",
+  "run_name": "run_001_epoch_2_final_test",
+  "total_questions": 60,
+  "correct": 35,
+  "incorrect": 25,
+  "invalid": 0,
+  "accuracy": 0.5833333333333334,
+  "accuracy_percent": 58.33,
+  "predicted_letter_counts": {
+    "A": 36,
+    "B": 11,
+    "C": 7,
+    "D": 6
+  }
+}

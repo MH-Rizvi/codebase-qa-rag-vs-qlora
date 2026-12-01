@@ -1,0 +1,482 @@
+[
+  {
+    "id": "FINAL_MCQ_0001",
+    "category": "Voice Input",
+    "correct_answer": "C",
+    "predicted_answer": "C",
+    "raw_response": "C. navigator.mediaDevices.getUserMedia()",
+    "correct": true
+  },
+  {
+    "id": "FINAL_MCQ_0002",
+    "category": "Voice Input",
+    "correct_answer": "A",
+    "predicted_answer": "A",
+    "raw_response": "A.",
+    "correct": true
+  },
+  {
+    "id": "FINAL_MCQ_0003",
+    "category": "Voice Input",
+    "correct_answer": "D",
+    "predicted_answer": "D",
+    "raw_response": "D. Writes it to a temporary file, submits it for transcription",
+    "correct": true
+  },
+  {
+    "id": "FINAL_MCQ_0004",
+    "category": "Frontend",
+    "correct_answer": "C",
+    "predicted_answer": "C",
+    "raw_response": "C. queryRAG",
+    "correct": true
+  },
+  {
+    "id": "FINAL_MCQ_0005",
+    "category": "Compliance Retrieval",
+    "correct_answer": "C",
+    "predicted_answer": "C",
+    "raw_response": "C. It normalizes it to uppercase",
+    "correct": true
+  },
+  {
+    "id": "FINAL_MCQ_0006",
+    "category": "Frontend",
+    "correct_answer": "D",
+    "predicted_answer": "D",
+    "raw_response": "D. It manages navigation between application screens",
+    "correct": true
+  },
+  {
+    "id": "FINAL_MCQ_0007",
+    "category": "Practical Scenarios",
+    "correct_answer": "B",
+    "predicted_answer": "B",
+    "raw_response": "B. geocode_stop and save_trip",
+    "correct": true
+  },
+  {
+    "id": "FINAL_MCQ_0008",
+    "category": "Frontend",
+    "correct_answer": "D",
+    "predicted_answer": "D",
+    "raw_response": "D. Find my usual Monday route.",
+    "correct": true
+  },
+  {
+    "id": "FINAL_MCQ_0009",
+    "category": "Frontend",
+    "correct_answer": "A",
+    "predicted_answer": "A",
+    "raw_response": "A.",
+    "correct": true
+  },
+  {
+    "id": "FINAL_MCQ_0010",
+    "category": "Limitations",
+    "correct_answer": "A",
+    "predicted_answer": "A",
+    "raw_response": "A. External map applications such as Google Maps or Apple Maps.",
+    "correct": true
+  },
+  {
+    "id": "FINAL_MCQ_0011",
+    "category": "Frontend",
+    "correct_answer": "D",
+    "predicted_answer": "C",
+    "raw_response": "C. A dispatcher messaging screen\n\nExplanation: The context",
+    "correct": false
+  },
+  {
+    "id": "FINAL_MCQ_0012",
+    "category": "Geocoding Service",
+    "correct_answer": "B",
+    "predicted_answer": "B",
+    "raw_response": "B. Validation of the Google Maps API key.",
+    "correct": true
+  },
+  {
+    "id": "FINAL_MCQ_0013",
+    "category": "Backend API",
+    "correct_answer": "A",
+    "predicted_answer": "A",
+    "raw_response": "A. The compliance router",
+    "correct": true
+  },
+  {
+    "id": "FINAL_MCQ_0014",
+    "category": "Database",
+    "correct_answer": "B",
+    "predicted_answer": "B",
+    "raw_response": "B. Original input and a JSON representation of the stops.",
+    "correct": true
+  },
+  {
+    "id": "FINAL_MCQ_0015",
+    "category": "Future Improvements",
+    "correct_answer": "A",
+    "predicted_answer": "A",
+    "raw_response": "A. Testing against a structured set covering route instructions, ambiguous places,",
+    "correct": true
+  },
+  {
+    "id": "FINAL_MCQ_0016",
+    "category": "Design Rationale",
+    "correct_answer": "D",
+    "predicted_answer": "D",
+    "raw_response": "D. Compliance questions need relevant passages retrieved from longer regulatory documents",
+    "correct": true
+  },
+  {
+    "id": "FINAL_MCQ_0017",
+    "category": "Agent Tools",
+    "correct_answer": "A",
+    "predicted_answer": "A",
+    "raw_response": "A. A location query when needed, and an optional business name.",
+    "correct": true
+  },
+  {
+    "id": "FINAL_MCQ_0018",
+    "category": "Agent Tools",
+    "correct_answer": "B",
+    "predicted_answer": "A",
+    "raw_response": "A. Its total mileage and duration.",
+    "correct": false
+  },
+  {
+    "id": "FINAL_MCQ_0019",
+    "category": "Frontend",
+    "correct_answer": "B",
+    "predicted_answer": null,
+    "raw_response": "Based on the context provided, the Home screen does not compute any of the given",
+    "correct": false
+  },
+  {
+    "id": "FINAL_MCQ_0020",
+    "category": "Frontend",
+    "correct_answer": "A",
+    "predicted_answer": "A",
+    "raw_response": "A. Launching its navigation directions",
+    "correct": true
+  },
+  {
+    "id": "FINAL_MCQ_0021",
+    "category": "Frontend",
+    "correct_answer": "C",
+    "predicted_answer": "C",
+    "raw_response": "C. Recharts",
+    "correct": true
+  },
+  {
+    "id": "FINAL_MCQ_0022",
+    "category": "Security",
+    "correct_answer": "D",
+    "predicted_answer": "D",
+    "raw_response": "D. Users whose account role is admin.",
+    "correct": true
+  },
+  {
+    "id": "FINAL_MCQ_0023",
+    "category": "Security",
+    "correct_answer": "D",
+    "predicted_answer": "A",
+    "raw_response": "A. The knowledge base does not provide information on the complete production security assessment and",
+    "correct": false
+  },
+  {
+    "id": "FINAL_MCQ_0024",
+    "category": "Compliance Retrieval",
+    "correct_answer": "B",
+    "predicted_answer": "B",
+    "raw_response": "B. A list of floating-point values for the input text.",
+    "correct": true
+  },
+  {
+    "id": "FINAL_MCQ_0025",
+    "category": "Deployment",
+    "correct_answer": "D",
+    "predicted_answer": "D",
+    "raw_response": "D. Installing the Python dependencies",
+    "correct": true
+  },
+  {
+    "id": "FINAL_MCQ_0026",
+    "category": "Deployment",
+    "correct_answer": "D",
+    "predicted_answer": "D",
+    "raw_response": "D. npm run preview",
+    "correct": true
+  },
+  {
+    "id": "FINAL_MCQ_0027",
+    "category": "Configuration",
+    "correct_answer": "B",
+    "predicted_answer": "B",
+    "raw_response": "B. They remove empty values and duplicates while preserving configured order.",
+    "correct": true
+  },
+  {
+    "id": "FINAL_MCQ_0028",
+    "category": "Monitoring",
+    "correct_answer": "C",
+    "predicted_answer": "C",
+    "raw_response": "C. Model usage distribution.",
+    "correct": true
+  },
+  {
+    "id": "FINAL_MCQ_0029",
+    "category": "Agent Context",
+    "correct_answer": "C",
+    "predicted_answer": "C",
+    "raw_response": "C. It lets tools run without every call receiving all request information as arguments.",
+    "correct": true
+  },
+  {
+    "id": "FINAL_MCQ_0030",
+    "category": "Authentication",
+    "correct_answer": "A",
+    "predicted_answer": "A",
+    "raw_response": "A. Through FastAPI's OAuth2 security dependency",
+    "correct": true
+  },
+  {
+    "id": "FINAL_MCQ_0031",
+    "category": "Agent Context",
+    "correct_answer": "B",
+    "predicted_answer": "B",
+    "raw_response": "B. The user's profile, saved-trip information, and recent",
+    "correct": true
+  },
+  {
+    "id": "FINAL_MCQ_0032",
+    "category": "History Q&A",
+    "correct_answer": "B",
+    "predicted_answer": "B",
+    "raw_response": "B. Driver statistics, saved routes, and recent trip history.",
+    "correct": true
+  },
+  {
+    "id": "FINAL_MCQ_0033",
+    "category": "Directions Service",
+    "correct_answer": "B",
+    "predicted_answer": "B",
+    "raw_response": "B. By adding up the values from all route legs.",
+    "correct": true
+  },
+  {
+    "id": "FINAL_MCQ_0034",
+    "category": "Limitations",
+    "correct_answer": "C",
+    "predicted_answer": "C",
+    "raw_response": "C. It may miss the trip because ILIKE and plural normalization rely",
+    "correct": true
+  },
+  {
+    "id": "FINAL_MCQ_0035",
+    "category": "Agent Tools",
+    "correct_answer": "D",
+    "predicted_answer": "D",
+    "raw_response": "D. An authenticated user context.",
+    "correct": true
+  },
+  {
+    "id": "FINAL_MCQ_0036",
+    "category": "Agent Tools",
+    "correct_answer": "D",
+    "predicted_answer": "D",
+    "raw_response": "D. Returns an error so the agent can ask for a more specific description.",
+    "correct": true
+  },
+  {
+    "id": "FINAL_MCQ_0037",
+    "category": "Frontend",
+    "correct_answer": "A",
+    "predicted_answer": "A",
+    "raw_response": "A. Trims whitespace and prevents empty messages.",
+    "correct": true
+  },
+  {
+    "id": "FINAL_MCQ_0038",
+    "category": "Frontend",
+    "correct_answer": "C",
+    "predicted_answer": "A",
+    "raw_response": "A. It sends it to the History screen.",
+    "correct": false
+  },
+  {
+    "id": "FINAL_MCQ_0039",
+    "category": "Agent Context",
+    "correct_answer": "A",
+    "predicted_answer": "A",
+    "raw_response": "A. The saved trip's stored stops",
+    "correct": true
+  },
+  {
+    "id": "FINAL_MCQ_0040",
+    "category": "Frontend",
+    "correct_answer": "A",
+    "predicted_answer": "A",
+    "raw_response": "A. As role-and-content messages.",
+    "correct": true
+  },
+  {
+    "id": "FINAL_MCQ_0041",
+    "category": "Frontend",
+    "correct_answer": "B",
+    "predicted_answer": "B",
+    "raw_response": "B. A shared request timeout.",
+    "correct": true
+  },
+  {
+    "id": "FINAL_MCQ_0042",
+    "category": "Authentication",
+    "correct_answer": "D",
+    "predicted_answer": "D",
+    "raw_response": "D. Automatic token refresh.",
+    "correct": true
+  },
+  {
+    "id": "FINAL_MCQ_0043",
+    "category": "Configuration",
+    "correct_answer": "C",
+    "predicted_answer": "C",
+    "raw_response": "C. Through the deployment environment or a protected local env file, never committed to",
+    "correct": true
+  },
+  {
+    "id": "FINAL_MCQ_0044",
+    "category": "Security",
+    "correct_answer": "C",
+    "predicted_answer": "C",
+    "raw_response": "C. Authentication, authorization, and more comprehensive abuse prevention.",
+    "correct": true
+  },
+  {
+    "id": "FINAL_MCQ_0045",
+    "category": "Security",
+    "correct_answer": "A",
+    "predicted_answer": "A",
+    "raw_response": "A. Which browser origins may communicate with the backend",
+    "correct": true
+  },
+  {
+    "id": "FINAL_MCQ_0046",
+    "category": "Backend API",
+    "correct_answer": "D",
+    "predicted_answer": "A",
+    "raw_response": "A. Applies the 002_pgvector.sql migration automatically",
+    "correct": false
+  },
+  {
+    "id": "FINAL_MCQ_0047",
+    "category": "Backend API",
+    "correct_answer": "D",
+    "predicted_answer": "D",
+    "raw_response": "D. It returns a simple status response to check whether the API process is responding",
+    "correct": true
+  },
+  {
+    "id": "FINAL_MCQ_0048",
+    "category": "Deployment",
+    "correct_answer": "C",
+    "predicted_answer": "C",
+    "raw_response": "C. A package's presence does not necessarily mean its functionality is actively used",
+    "correct": true
+  },
+  {
+    "id": "FINAL_MCQ_0049",
+    "category": "Limitations",
+    "correct_answer": "B",
+    "predicted_answer": "B",
+    "raw_response": "B. The complete deployed database schema",
+    "correct": true
+  },
+  {
+    "id": "FINAL_MCQ_0050",
+    "category": "Limitations",
+    "correct_answer": "C",
+    "predicted_answer": "C",
+    "raw_response": "C. That the current production services are operating or that every live deployment setting is",
+    "correct": true
+  },
+  {
+    "id": "FINAL_MCQ_0051",
+    "category": "LLM Infrastructure",
+    "correct_answer": "A",
+    "predicted_answer": "A",
+    "raw_response": "A. Uninterrupted service if all configured provider combinations are exhausted.",
+    "correct": true
+  },
+  {
+    "id": "FINAL_MCQ_0052",
+    "category": "Design Rationale",
+    "correct_answer": "C",
+    "predicted_answer": "C",
+    "raw_response": "C. Using SQL queries for trip-history retrieval because the data is mostly",
+    "correct": true
+  },
+  {
+    "id": "FINAL_MCQ_0053",
+    "category": "Project Objectives",
+    "correct_answer": "B",
+    "predicted_answer": "A",
+    "raw_response": "A. Location resolution from descriptions is among the stated objectives of RoutAura",
+    "correct": false
+  },
+  {
+    "id": "FINAL_MCQ_0054",
+    "category": "Architecture",
+    "correct_answer": "B",
+    "predicted_answer": "B",
+    "raw_response": "B. The backend",
+    "correct": true
+  },
+  {
+    "id": "FINAL_MCQ_0055",
+    "category": "Database",
+    "correct_answer": "B",
+    "predicted_answer": null,
+    "raw_response": "Based on the context provided, this question does not involve compliance or retrieval of",
+    "correct": false
+  },
+  {
+    "id": "FINAL_MCQ_0056",
+    "category": "Statistics",
+    "correct_answer": "A",
+    "predicted_answer": "A",
+    "raw_response": "A. All-time recorded mileage",
+    "correct": true
+  },
+  {
+    "id": "FINAL_MCQ_0057",
+    "category": "Agent Tools",
+    "correct_answer": "D",
+    "predicted_answer": "D",
+    "raw_response": "D. Index 0\n\nExplanation:\nIn the context provided",
+    "correct": true
+  },
+  {
+    "id": "FINAL_MCQ_0058",
+    "category": "Agent Tools",
+    "correct_answer": "C",
+    "predicted_answer": "C",
+    "raw_response": "C. Handling certain plural forms.",
+    "correct": true
+  },
+  {
+    "id": "FINAL_MCQ_0059",
+    "category": "Compliance Retrieval",
+    "correct_answer": "A",
+    "predicted_answer": null,
+    "raw_response": "Text splitting.",
+    "correct": false
+  },
+  {
+    "id": "FINAL_MCQ_0060",
+    "category": "Driver Workflow",
+    "correct_answer": "C",
+    "predicted_answer": "C",
+    "raw_response": "C. Launching the route in Google Maps or Apple Maps.",
+    "correct": true
+  }
+]

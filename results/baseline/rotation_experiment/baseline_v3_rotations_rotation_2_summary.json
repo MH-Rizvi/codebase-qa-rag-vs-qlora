@@ -1,0 +1,18 @@
+{
+  "model": "mistralai/Mistral-7B-Instruct-v0.2",
+  "adapter": null,
+  "run_name": "baseline_v3_rotations",
+  "rotation": "rotation_2",
+  "total_questions": 60,
+  "correct": 35,
+  "incorrect": 22,
+  "invalid": 3,
+  "accuracy": 0.5833333333333334,
+  "accuracy_percent": 58.33,
+  "predicted_letter_counts": {
+    "A": 30,
+    "B": 10,
+    "C": 9,
+    "D": 8
+  }
+}

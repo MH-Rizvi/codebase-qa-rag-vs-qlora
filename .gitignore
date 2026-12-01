@@ -1,0 +1,16 @@
+# Environments & Secrets
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Heavy model checkpoints
+checkpoints/
+*.safetensors
+*.bin
+*.pt
+
+# OS clutter
+.DS_Store
+Thumbs.db

@@ -1,0 +1,902 @@
+[
+  {
+    "id": "MCQ_00001",
+    "question": "Who are identified as the primary target users of the RoutAura trip-planning application?",
+    "options": {
+      "A": "School bus operators",
+      "B": "Commercial airline dispatchers",
+      "C": "Long-haul interstate freight drivers",
+      "D": "Public municipal transit planners"
+    },
+    "correct_answer": "A",
+    "explanation": "Section 1.2 states that RoutAura's primary target users are school bus operators, with medical transportation professionals representing another potential user group.",
+    "source_chunk_id": "CH_0002",
+    "source_section": "1.2",
+    "source_part": 1
+  },
+  {
+    "id": "MCQ_00002",
+    "question": "What is the primary architectural responsibility of RoutAura's frontend layer?",
+    "options": {
+      "A": "Generating text embeddings and running pgvector similarity searches against stored document chunks",
+      "B": "Hosting the FastAPI application routers, validating requests, and managing database session lifecycles",
+      "C": "Running the agent orchestration logic, calling external services, and executing the database queries",
+      "D": "Providing the user interface, sending HTTP requests to the backend, and supplying authentication information"
+    },
+    "correct_answer": "D",
+    "explanation": "Section 1.3.1 explains that the frontend is the primary point of interaction, sends requests to backend endpoints, supplies authentication information, and does not independently execute database operations.",
+    "source_chunk_id": "CH_0003",
+    "source_section": "1.3.1",
+    "source_part": 1
+  },
+  {
+    "id": "MCQ_00003",
+    "question": "Which framework is used to build the RoutAura backend API layer?",
+    "options": {
+      "A": "Flask",
+      "B": "FastAPI",
+      "C": "Tornado",
+      "D": "Django REST Framework"
+    },
+    "correct_answer": "B",
+    "explanation": "Section 1.3.2 explicitly states that the RoutAura backend is implemented using FastAPI.",
+    "source_chunk_id": "CH_0004",
+    "source_section": "1.3.2",
+    "source_part": 1
+  },
+  {
+    "id": "MCQ_00004",
+    "question": "How does the RoutAura backend API layer handle concerns such as database sessions and authenticated-user access?",
+    "options": {
+      "A": "Custom middleware decorators on each route",
+      "B": "Direct client-side session tokens",
+      "C": "Dependency injection",
+      "D": "Thread-local global context objects"
+    },
+    "correct_answer": "C",
+    "explanation": "Section 1.3.2 specifies that the backend uses dependency injection for concerns such as database sessions and authenticated-user access.",
+    "source_chunk_id": "CH_0004",
+    "source_section": "1.3.2",
+    "source_part": 1
+  },
+  {
+    "id": "MCQ_00005",
+    "question": "What custom component is utilized by RoutAura's agent orchestration layer alongside LangChain's create_react_agent?",
+    "options": {
+      "A": "RoutAuraToolSelector",
+      "B": "RoutAuraPromptBuilder",
+      "C": "RoutAuraMemoryManager",
+      "D": "RoutAuraOutputParser"
+    },
+    "correct_answer": "D",
+    "explanation": "Section 1.3.3 mentions that the agent orchestration layer utilizes LangChain components including create_react_agent and RoutAuraOutputParser, a custom output parser.",
+    "source_chunk_id": "CH_0005",
+    "source_section": "1.3.3",
+    "source_part": 1
+  },
+  {
+    "id": "MCQ_00006",
+    "question": "What is the maximum number of iterations configured for the agent in RoutAura's agent orchestration layer?",
+    "options": {
+      "A": "10 iterations",
+      "B": "50 iterations",
+      "C": "5 iterations",
+      "D": "20 iterations"
+    },
+    "correct_answer": "D",
+    "explanation": "Section 1.3.3 states that the agent configuration sets a maximum of 20 iterations and enables parsing-error handling.",
+    "source_chunk_id": "CH_0005",
+    "source_section": "1.3.3",
+    "source_part": 1
+  },
+  {
+    "id": "MCQ_00007",
+    "question": "Which retrieval mechanism does the agent use when searching for saved trips?",
+    "options": {
+      "A": "Graph database traversal",
+      "B": "SQL pattern matching",
+      "C": "Vector similarity search using FastEmbed",
+      "D": "BM25 keyword search via an external search engine"
+    },
+    "correct_answer": "B",
+    "explanation": "Section 1.4.1 explains that saved-trip searching inside the agent uses SQL pattern matching.",
+    "source_chunk_id": "CH_0006",
+    "source_section": "1.4.1",
+    "source_part": 1
+  },
+  {
+    "id": "MCQ_00008",
+    "question": "What technology is utilized by RoutAura's CDL compliance service to generate text embeddings?",
+    "options": {
+      "A": "Sentence-Transformers",
+      "B": "FastEmbed",
+      "C": "OpenAI text-embedding-ada-002",
+      "D": "Hugging Face TEI"
+    },
+    "correct_answer": "B",
+    "explanation": "Section 1.4.2 states that the compliance service relies on FastEmbed for text embeddings and PostgreSQL pgvector for vector storage.",
+    "source_chunk_id": "CH_0006",
+    "source_section": "1.4.2",
+    "source_part": 1
+  },
+  {
+    "id": "MCQ_00009",
+    "question": "What similarity threshold is configured for document retrieval in RoutAura's CDL compliance service?",
+    "options": {
+      "A": "0.70",
+      "B": "0.85",
+      "C": "0.50",
+      "D": "0.60"
+    },
+    "correct_answer": "A",
+    "explanation": "Section 1.4.2 explicitly notes: 'The compliance service defines a similarity threshold of 0.70.'",
+    "source_chunk_id": "CH_0006",
+    "source_section": "1.4.2",
+    "source_part": 1
+  },
+  {
+    "id": "MCQ_00010",
+    "question": "How does the retrieval architecture for trip history differ from CDL compliance retrieval in RoutAura?",
+    "options": {
+      "A": "Trip history relies on client-side caching of past routes, whereas CDL compliance relies on live Google Maps API responses.",
+      "B": "Trip history retrieves unindexed document chunks from storage, whereas CDL compliance queries the relational trip tables.",
+      "C": "Trip history uses vector embeddings stored in pgvector, whereas CDL compliance uses SQL pattern matching over relational tables.",
+      "D": "Trip history uses SQL-based retrieval followed by LLM response generation, whereas CDL compliance uses embedding-based retrieval via pgvector."
+    },
+    "correct_answer": "D",
+    "explanation": "Section 1.4.2 highlights the fundamental distinction: trip history uses SQL-based retrieval followed by language-model response generation, while CDL compliance uses embedding-based retrieval using pgvector followed by grounded response generation.",
+    "source_chunk_id": "CH_0006",
+    "source_section": "1.4.2",
+    "source_part": 1
+  },
+  {
+    "id": "MCQ_00011",
+    "question": "Which LangChain components and file implement RoutAura's agent execution core?",
+    "options": {
+      "A": "PlanAndSolve and create_react_agent in backend/app/agent/planner.py",
+      "B": "AgentExecutor and create_structured_chat_agent in backend/app/agent/executor.py",
+      "C": "AgentExecutor and create_react_agent in backend/app/agent/core.py",
+      "D": "AgentExecutor and initialize_agent in backend/app/agent/runner.py"
+    },
+    "correct_answer": "C",
+    "explanation": "According to section 2.1, the agent is implemented in backend/app/agent/core.py using LangChain's AgentExecutor and create_react_agent.",
+    "source_chunk_id": "CH_0007",
+    "source_section": "2.1",
+    "source_part": 2
+  },
+  {
+    "id": "MCQ_00012",
+    "question": "How does RoutAura use the intermediate tool steps that the agent returns alongside its final response?",
+    "options": {
+      "A": "It uses them to determine which operations were performed and to extract route information.",
+      "B": "It uses them to rebuild the conversation history that is sent to the language model on the next turn.",
+      "C": "It uses them to decide which provider and model combination should handle the following request.",
+      "D": "It uses them to calculate the token counts and latency that are stored in the LLMLog table."
+    },
+    "correct_answer": "A",
+    "explanation": "Section 2.2 states that the agent returns intermediate tool steps alongside its final response, and RoutAura uses these steps to determine which operations were performed and to extract route information.",
+    "source_chunk_id": "CH_0008",
+    "source_section": "2.2",
+    "source_part": 2
+  },
+  {
+    "id": "MCQ_00013",
+    "question": "What fallback geographic context is used by the geocode_stop tool when a driver's configured city is unavailable?",
+    "options": {
+      "A": "Hicksville, New York",
+      "B": "New York City, New York",
+      "C": "White Plains, New York",
+      "D": "Albany, New York"
+    },
+    "correct_answer": "A",
+    "explanation": "Section 2.3.1 notes that the geocode_stop tool uses the driver's configured city as geographic context, with Hicksville, New York, as its fallback.",
+    "source_chunk_id": "CH_0009",
+    "source_section": "2.3.1",
+    "source_part": 2
+  },
+  {
+    "id": "MCQ_00014",
+    "question": "How does the get_recent_history tool handle query timeframes by default?",
+    "options": {
+      "A": "It looks back 14 days by default.",
+      "B": "It looks back 7 days by default.",
+      "C": "It looks back 24 hours by default.",
+      "D": "It looks back 30 days by default."
+    },
+    "correct_answer": "B",
+    "explanation": "Section 2.3.5 states that get_recent_history accepts a number of days to look back, defaulting to seven days.",
+    "source_chunk_id": "CH_0010",
+    "source_section": "2.3.5",
+    "source_part": 2
+  },
+  {
+    "id": "MCQ_00015",
+    "question": "How does the save_trip tool help prevent coordinate drift caused by language model reconstruction?",
+    "options": {
+      "A": "It attempts to replace coordinates supplied by the language model with coordinates stored in the active route context.",
+      "B": "It uses an offline lookup table to snap the model's coordinates to the nearest street centerline before saving.",
+      "C": "It forces a fresh re-geocoding call for each stop and writes the new coordinates to the database before saving.",
+      "D": "It drops the coordinate attributes from each stop and stores textual address labels in the database instead."
+    },
+    "correct_answer": "A",
+    "explanation": "Section 2.3.6 states that an important implementation detail of save_trip is that it attempts to replace coordinates supplied by the language model with the coordinates already stored in the active route context to preserve original geocoding results.",
+    "source_chunk_id": "CH_0011",
+    "source_section": "2.3.6",
+    "source_part": 2
+  },
+  {
+    "id": "MCQ_00016",
+    "question": "According to the system prompt guidelines, how should the agent respond to casual conversation like greetings or brief acknowledgments?",
+    "options": {
+      "A": "It should run geocode_stop using the fallback geographic location.",
+      "B": "It should provide brief responses and avoid calling tools unnecessarily.",
+      "C": "It must invoke the compliance tool to establish safety parameters.",
+      "D": "It must check the active route context and present the current route summary."
+    },
+    "correct_answer": "B",
+    "explanation": "Section 2.4 specifies that for casual conversation: greetings and short acknowledgements should receive brief responses without unnecessary tool calls.",
+    "source_chunk_id": "CH_0013",
+    "source_section": "2.4",
+    "source_part": 2
+  },
+  {
+    "id": "MCQ_00017",
+    "question": "Why is the active route deep-copied before the agent is executed in core.py?",
+    "options": {
+      "A": "To serialize the stop details into a JSON string that PostgreSQL requires for storing the active route.",
+      "B": "To copy the route data from Supabase session storage into the browser cache for the preview screen.",
+      "C": "To ensure route modifications do not unintentionally alter the original route snapshot used for comparison.",
+      "D": "To convert the one-based stop positions supplied by the interface into zero-based Python list indices."
+    },
+    "correct_answer": "C",
+    "explanation": "Section 2.5 explains that 'the active route is deep-copied so that modifications do not unintentionally alter the original route snapshot used for comparison.'",
+    "source_chunk_id": "CH_0014",
+    "source_section": "2.5",
+    "source_part": 2
+  },
+  {
+    "id": "MCQ_00018",
+    "question": "Under what condition does RoutAura invoke its directions service to calculate route statistics after agent execution?",
+    "options": {
+      "A": "When the user explicitly asks for directions in the chat.",
+      "B": "When the agent reaches its maximum iteration limit during a run.",
+      "C": "When a user message contains a street address or a place name.",
+      "D": "When the route changes and contains at least two stops."
+    },
+    "correct_answer": "D",
+    "explanation": "Section 2.6 specifies that 'When the route changes and contains at least two stops, RoutAura calls its directions service to calculate route statistics.'",
+    "source_chunk_id": "CH_0015",
+    "source_section": "2.6",
+    "source_part": 2
+  },
+  {
+    "id": "MCQ_00019",
+    "question": "In backend/app/auth.py, what HTTP status code is returned when an authenticated user lacks the admin role when accessing an endpoint protected by admin_required?",
+    "options": {
+      "A": "HTTP 401",
+      "B": "HTTP 403",
+      "C": "HTTP 404",
+      "D": "HTTP 400"
+    },
+    "correct_answer": "B",
+    "explanation": "Section 2.7 notes that admin_required checks the user's role in the user_profiles table and returns an HTTP 403 response if the user lacks the admin role (while unvalidated tokens return HTTP 401).",
+    "source_chunk_id": "CH_0016",
+    "source_section": "2.7",
+    "source_part": 2
+  },
+  {
+    "id": "MCQ_00020",
+    "question": "How does RoutAura maintain multi-user data isolation when searching for trips containing a specific stop label?",
+    "options": {
+      "A": "By searching a shared in-memory stop cache that is partitioned by session token for each connected driver.",
+      "B": "By running a geocoding check on the stop label and then scanning all saved trips in the database for a match.",
+      "C": "By joining trips and stops tables while strictly restricting results to trips owned by the authenticated user.",
+      "D": "By hashing each stop query with a global salt that is shared by all active tenants before it reaches the database."
+    },
+    "correct_answer": "C",
+    "explanation": "Section 2.8 states that 'Searches for stops join the trips and stops tables but still restrict results to trips owned by that user.'",
+    "source_chunk_id": "CH_0017",
+    "source_section": "2.8",
+    "source_part": 2
+  },
+  {
+    "id": "MCQ_00021",
+    "question": "What rate limit is enforced on the unauthenticated public demo endpoint (POST /api/v1/agent/demo-chat)?",
+    "options": {
+      "A": "50 requests per session per day",
+      "B": "5 requests per IP address per minute",
+      "C": "100 requests per IP address per hour",
+      "D": "10 requests per IP address per hour"
+    },
+    "correct_answer": "D",
+    "explanation": "Section 2.9 states that the demo-chat endpoint 'applies an in-memory rate limit of 10 requests per IP address per hour.'",
+    "source_chunk_id": "CH_0018",
+    "source_section": "2.9",
+    "source_part": 2
+  },
+  {
+    "id": "MCQ_00022",
+    "question": "In backend/app/services/groq_client.py, which Gemini model identifier is configured for fallback when Groq models encounter errors?",
+    "options": {
+      "A": "gemini-1.5-flash-8b",
+      "B": "gemini-2.5-flash-preview",
+      "C": "gemini-2.0-flash-lite",
+      "D": "gemini-1.5-pro-latest"
+    },
+    "correct_answer": "C",
+    "explanation": "Section 2.10 states that 'Gemini fallback uses the configured model identifier gemini-2.0-flash-lite.'",
+    "source_chunk_id": "CH_0019",
+    "source_section": "2.10",
+    "source_part": 2
+  },
+  {
+    "id": "MCQ_00023",
+    "question": "According to the RoutAura knowledge base, which dedicated tool must compliance-related questions pass through as required by the agent prompt?",
+    "options": {
+      "A": "lookup_manual",
+      "B": "check_compliance",
+      "C": "search_regulations",
+      "D": "verify_cdl_rules"
+    },
+    "correct_answer": "B",
+    "explanation": "Section 3.2 explicitly states that the agent prompt requires compliance-related questions to pass through the dedicated check_compliance tool.",
+    "source_chunk_id": "CH_0020",
+    "source_section": "3.2",
+    "source_part": 3
+  },
+  {
+    "id": "MCQ_00024",
+    "question": "What chunk size and overlap parameters does the text splitter use during the compliance document ingestion process?",
+    "options": {
+      "A": "A chunk size of 384 characters and an overlap of 50 characters",
+      "B": "A chunk size of 1,024 characters and an overlap of 100 characters",
+      "C": "A chunk size of 256 characters and an overlap of 25 characters",
+      "D": "A chunk size of 512 characters and an overlap of 50 characters"
+    },
+    "correct_answer": "D",
+    "explanation": "Section 3.3 specifies that the text splitter uses a chunk size of 512 characters and an overlap of 50 characters.",
+    "source_chunk_id": "CH_0021",
+    "source_section": "3.3",
+    "source_part": 3
+  },
+  {
+    "id": "MCQ_00025",
+    "question": "During the compliance document ingestion process in RoutAura, which metadata fields are currently assigned a value of None?",
+    "options": {
+      "A": "Chapter and section",
+      "B": "Source name and document type",
+      "C": "State and jurisdiction",
+      "D": "Document type and page number"
+    },
+    "correct_answer": "A",
+    "explanation": "Section 3.3 notes that the implementation currently assigns None to chapter and section during this ingestion process, while retaining page number and other metadata.",
+    "source_chunk_id": "CH_0021",
+    "source_section": "3.3",
+    "source_part": 3
+  },
+  {
+    "id": "MCQ_00026",
+    "question": "Which specific embedding model is initialized by RoutAura's vector service using the FastEmbed library?",
+    "options": {
+      "A": "sentence-transformers/all-MiniLM-L6-v2",
+      "B": "BAAI/bge-base-en-v1.5",
+      "C": "text-embedding-3-small",
+      "D": "BAAI/bge-small-en-v1.5"
+    },
+    "correct_answer": "D",
+    "explanation": "Section 3.4 states that RoutAura's vector service initializes the FastEmbed library with the model 'BAAI/bge-small-en-v1.5'.",
+    "source_chunk_id": "CH_0022",
+    "source_section": "3.4",
+    "source_part": 3
+  },
+  {
+    "id": "MCQ_00027",
+    "question": "What embedding dimensionality and index type are defined in migration 002_pgvector.sql for storing vector embeddings in PostgreSQL?",
+    "options": {
+      "A": "vector(1536) with an IVFFlat index using Euclidean distance operations",
+      "B": "vector(384) with a GiST index using L2 (Euclidean) distance operations",
+      "C": "vector(384) with an IVFFlat index using cosine-distance operations",
+      "D": "vector(768) with an HNSW index using inner-product distance operations"
+    },
+    "correct_answer": "C",
+    "explanation": "Section 3.5 states that the embedding column is defined as vector(384) and the migration creates an IVFFlat index using cosine-distance operations.",
+    "source_chunk_id": "CH_0023",
+    "source_section": "3.5",
+    "source_part": 3
+  },
+  {
+    "id": "MCQ_00028",
+    "question": "How does RoutAura calculate the similarity score from cosine distance in its compliance retrieval function?",
+    "options": {
+      "A": "By subtracting cosine distance from 1",
+      "B": "By squaring the cosine distance",
+      "C": "By dividing cosine distance by the embedding dimensionality",
+      "D": "By taking the cosine distance as the similarity score unchanged"
+    },
+    "correct_answer": "A",
+    "explanation": "Section 3.6 explains that RoutAura calculates similarity as one minus cosine distance.",
+    "source_chunk_id": "CH_0024",
+    "source_section": "3.6",
+    "source_part": 3
+  },
+  {
+    "id": "MCQ_00029",
+    "question": "How does the driver trip-history question-answering function (answer_history_question) in rag_service.py retrieve its context?",
+    "options": {
+      "A": "By generating FastEmbed embeddings of previous route queries and ranking them",
+      "B": "By running PostgreSQL full-text search across all saved trip notes and stop labels",
+      "C": "By executing vector similarity searches against trip_history_vectors using pgvector",
+      "D": "By using ordinary SQL queries to retrieve up to the latest 20 trip-history records"
+    },
+    "correct_answer": "D",
+    "explanation": "Section 3.8 explains that despite being described as a RAG pipeline, the current implementation retrieves context using ordinary SQL queries rather than vector similarity search, retrieving up to the latest 20 trip-history records.",
+    "source_chunk_id": "CH_0026",
+    "source_section": "3.8",
+    "source_part": 3
+  },
+  {
+    "id": "MCQ_00030",
+    "question": "Which database model is used by RoutAura's geocoding service to monitor and enforce its daily request quota?",
+    "options": {
+      "A": "UserProfile",
+      "B": "ApiUsage",
+      "C": "LLMLog",
+      "D": "TripHistory"
+    },
+    "correct_answer": "B",
+    "explanation": "Section 3.10.6 states that ApiUsage tracks API request counts by API name and date, and the geocoding service uses this model to track its daily request quota.",
+    "source_chunk_id": "CH_0028",
+    "source_section": "3.10.6",
+    "source_part": 3
+  },
+  {
+    "id": "MCQ_00031",
+    "question": "When updating a trip in trips_service.py and replacing existing stops, what action does the service take regarding the stop records?",
+    "options": {
+      "A": "It archives the old stops into TripHistory and flags them as inactive",
+      "B": "It appends new stop records while keeping the old ones with negative positions",
+      "C": "It updates the existing stop records in place using position indices",
+      "D": "It removes the old stop records and creates new ones"
+    },
+    "correct_answer": "D",
+    "explanation": "Section 3.11 explicitly notes: 'When stops are replaced, the service removes the old stop records and creates new ones.'",
+    "source_chunk_id": "CH_0029",
+    "source_section": "3.11",
+    "source_part": 3
+  },
+  {
+    "id": "MCQ_00032",
+    "question": "When a trip is launched and a TripHistory snapshot is created, what value is assigned to total mileage if the directions service fails to calculate mileage?",
+    "options": {
+      "A": "None",
+      "B": "-1.0",
+      "C": "N/A",
+      "D": "0.0"
+    },
+    "correct_answer": "D",
+    "explanation": "Section 3.12 states: 'The trip service then calls the directions service to calculate total mileage. If mileage calculation fails, the history record receives a value of 0.0.'",
+    "source_chunk_id": "CH_0030",
+    "source_section": "3.12",
+    "source_part": 3
+  },
+  {
+    "id": "MCQ_00033",
+    "question": "What is the configured daily geocoding request limit in RoutAura's geocoding service?",
+    "options": {
+      "A": "1,300",
+      "B": "2,500",
+      "C": "500",
+      "D": "1,000"
+    },
+    "correct_answer": "A",
+    "explanation": "Section 3.13 states that the geocoding service includes 'A configured daily geocoding request limit of 1,300.'",
+    "source_chunk_id": "CH_0031",
+    "source_section": "3.13",
+    "source_part": 3
+  },
+  {
+    "id": "MCQ_00034",
+    "question": "How does calculate_route_stats in directions_service.py designate stops when calling Google's Directions API?",
+    "options": {
+      "A": "The first stop is the origin, and all of the subsequent stops are treated equally as separate destinations",
+      "B": "The stop with the highest position is the destination, and all the remaining stops are batched as origins",
+      "C": "All stops are submitted to the API as an unordered list of waypoints with automatic route optimization",
+      "D": "The first stop is treated as the origin, the last as the destination, and intermediate stops as waypoints"
+    },
+    "correct_answer": "D",
+    "explanation": "Section 3.14 states: 'The first stop is treated as the origin, the last as the destination, and intermediate stops are supplied as waypoints.'",
+    "source_chunk_id": "CH_0032",
+    "source_section": "3.14",
+    "source_part": 3
+  },
+  {
+    "id": "MCQ_00035",
+    "question": "How does the SemanticSearchBar on the Trips screen perform route searches in the RoutAura frontend?",
+    "options": {
+      "A": "It retrieves cached place predictions from the Google Places Autocomplete API and matches them against saved stops.",
+      "B": "It performs local, case-insensitive substring matching against trip names and serialized stop information using the Zustand trip store.",
+      "C": "It sends query embeddings to a vector database and retrieves semantically similar saved routes by cosine similarity.",
+      "D": "It sends the natural-language search query to the backend RAG service endpoint and displays the answer it returns."
+    },
+    "correct_answer": "B",
+    "explanation": "According to section 4.2.4, despite its name, the `SemanticSearchBar` does not use embeddings or semantic vector retrieval; it uses local, case-insensitive substring matching through the Zustand trip store.",
+    "source_chunk_id": "CH_0035",
+    "source_section": "4.2.4",
+    "source_part": 4
+  },
+  {
+    "id": "MCQ_00036",
+    "question": "In RoutAura's frontend architecture, which Zustand store is responsible for managing pending route stops, conversation history, and the most recently generated route?",
+    "options": {
+      "A": "toastStore.js",
+      "B": "authStore.js",
+      "C": "chatStore.js",
+      "D": "tripStore.js"
+    },
+    "correct_answer": "C",
+    "explanation": "Section 4.3 states that `chatStore.js` manages conversation messages, conversation history, loading state, errors, pending route stops, and the most recently generated route.",
+    "source_chunk_id": "CH_0037",
+    "source_section": "4.3",
+    "source_part": 4
+  },
+  {
+    "id": "MCQ_00037",
+    "question": "When a driver submits a new message in the chat screen, why does the frontend send the current route context to the backend as 'current_route'?",
+    "options": {
+      "A": "To allow the backend agent to modify the existing route instead of treating the new instruction as an unrelated request.",
+      "B": "To calculate the polyline map geometry on the client side so that the agent is not needed for the next route update.",
+      "C": "To trigger an immediate save of the current route in the database before the backend processes the new user message.",
+      "D": "To update the browser's local state storage with the route before the frontend requests new geocoding coordinates."
+    },
+    "correct_answer": "A",
+    "explanation": "Section 4.5 explains that providing the existing route as context as `current_route` enables the backend to modify the current route (e.g., adding a stop) rather than treating the instruction as an unrelated request.",
+    "source_chunk_id": "CH_0039",
+    "source_section": "4.5",
+    "source_part": 4
+  },
+  {
+    "id": "MCQ_00038",
+    "question": "What does RoutAura use to transcribe a driver's recorded voice input?",
+    "options": {
+      "A": "POST /api/v1/voice/transcribe, using Groq's whisper-large-v3 model",
+      "B": "POST /api/v1/agent/transcribe, using OpenAI's whisper-1 model",
+      "C": "POST /api/v1/chat/audio, using Groq's whisper-large-v3-turbo model",
+      "D": "POST /api/v1/voice/transcribe, using the browser's Web Speech API"
+    },
+    "correct_answer": "A",
+    "explanation": "Section 4.6 states that the frontend sends the recorded audio to POST /api/v1/voice/transcribe, which uses Groq's Whisper integration with the model whisper-large-v3. The returned text is inserted into the chat input and must still be submitted to the conversational agent.",
+    "source_chunk_id": "CH_0040",
+    "source_section": "4.6",
+    "source_part": 4
+  },
+  {
+    "id": "MCQ_00039",
+    "question": "How does RoutAura handle city autocomplete requests while keeping the Google Maps API key secure?",
+    "options": {
+      "A": "It proxies requests through the backend endpoint `GET /api/v1/places/autocomplete`, keeping the API key on the server.",
+      "B": "It encrypts the Google Maps API key inside a Vite environment variable that is bundled into the browser build.",
+      "C": "It runs the autocomplete matching on the client side against a static file of global city names bundled with the app.",
+      "D": "It uses Supabase database RPC queries to search place names that were cached in PostgreSQL tables beforehand."
+    },
+    "correct_answer": "A",
+    "explanation": "Section 4.7 explains that the frontend communicates with `GET /api/v1/places/autocomplete`, allowing the backend to act as a proxy for Google's Places Autocomplete API and keep the API key on the backend.",
+    "source_chunk_id": "CH_0041",
+    "source_section": "4.7",
+    "source_part": 4
+  },
+  {
+    "id": "MCQ_00040",
+    "question": "In RoutAura's `MapPreview.jsx` component, how is the polyline rendered on the route visualization map?",
+    "options": {
+      "A": "It connects the starting origin and the final destination, leaving out the intermediate stops.",
+      "B": "It connects the stop coordinates in their supplied order as a visual representation.",
+      "C": "It represents road-by-road navigation directions dynamically calculated by Google Directions API.",
+      "D": "It displays live turn-by-turn routing geometry supplied by the Leaflet tile servers."
+    },
+    "correct_answer": "B",
+    "explanation": "Section 4.8 specifies that the polyline connects the stop coordinates directly as a visual representation of ordered stops and should not be confused with a road-by-road navigation route.",
+    "source_chunk_id": "CH_0042",
+    "source_section": "4.8",
+    "source_part": 4
+  },
+  {
+    "id": "MCQ_00041",
+    "question": "Which library does the `StopList.jsx` component use to enable drivers to reorder stops on the Route Preview Screen?",
+    "options": {
+      "A": "@dnd-kit/core",
+      "B": "react-sortable-hoc",
+      "C": "react-beautiful-dnd",
+      "D": "react-dnd-html5-backend"
+    },
+    "correct_answer": "C",
+    "explanation": "Section 4.9 states that the `StopList.jsx` component uses `react-beautiful-dnd` to support drag-and-drop reordering of stops on the route preview screen.",
+    "source_chunk_id": "CH_0043",
+    "source_section": "4.9",
+    "source_part": 4
+  },
+  {
+    "id": "MCQ_00042",
+    "question": "After a driver saves a route through `SaveTripModal.jsx`, how does RoutAura persist the trip and its associated stops?",
+    "options": {
+      "A": "The backend saves the trip name and notes, while the stop information is reconstructed from the browser state whenever the driver reopens the trip.",
+      "B": "The frontend sends the trip information through the trip store and API client, and the backend creates the trip and associated stop records in the database.",
+      "C": "The frontend keeps the saved trip in browser localStorage, and the backend is contacted later when the driver launches the trip or opens it on another device.",
+      "D": "The frontend inserts the trip and its stop records into PostgreSQL through Supabase client-side queries, bypassing the backend API and its validation layer."
+    },
+    "correct_answer": "B",
+    "explanation": "Section 4.10 explains that the frontend passes the trip object to the trip store's save function, which sends it to the backend through the API client. The backend then creates the trip and associated stop records in the database.",
+    "source_chunk_id": "CH_0043",
+    "source_section": "4.10",
+    "source_part": 4
+  },
+  {
+    "id": "MCQ_00043",
+    "question": "How does RoutAura's centralized API client (`frontend/src/api/client.js`) attach authentication credentials to outgoing authenticated HTTP requests?",
+    "options": {
+      "A": "Each React component manually extracts the token from localStorage and appends it to the request parameters.",
+      "B": "A request interceptor retrieves the current Supabase session and attaches its access token as a Bearer token.",
+      "C": "It generates a new session token using authStore.js before each API call and sends it in a custom header.",
+      "D": "It reads the authentication token from a browser cookie that is set during the login phase and forwards it."
+    },
+    "correct_answer": "B",
+    "explanation": "Section 4.12 states that before an authenticated request is sent, a request interceptor retrieves the current Supabase session and attaches its access token as a Bearer token.",
+    "source_chunk_id": "CH_0045",
+    "source_section": "4.12",
+    "source_part": 4
+  },
+  {
+    "id": "MCQ_00044",
+    "question": "How is the backend container environment configured to start the FastAPI application in the project's Dockerfile?",
+    "options": {
+      "A": "Executing Hypercorn bound to 0.0.0.0 on port 5173.",
+      "B": "Executing python app/main.py on port 80 inside the container.",
+      "C": "Executing Uvicorn bound to 0.0.0.0 on port 8080.",
+      "D": "Executing Gunicorn on port 8000 bound to localhost."
+    },
+    "correct_answer": "C",
+    "explanation": "According to section 5.2, the Dockerfile exposes port 8080 and starts the FastAPI application using `uvicorn app.main:app --host 0.0.0.0 --port 8080`.",
+    "source_chunk_id": "CH_0050",
+    "source_section": "5.2",
+    "source_part": 5
+  },
+  {
+    "id": "MCQ_00045",
+    "question": "How does the Vite development environment handle API requests directed to paths beginning with /api during local development?",
+    "options": {
+      "A": "It rewrites requests beginning with /api so that the client calls Supabase from the browser instead.",
+      "B": "It requires the backend URL to be hardcoded into each API component for the duration of development.",
+      "C": "It intercepts requests beginning with /api using a mock service worker that runs inside the browser.",
+      "D": "It forwards requests beginning with /api to the configured local backend address using a development proxy."
+    },
+    "correct_answer": "D",
+    "explanation": "Section 5.4 states that the Vite development configuration includes a development proxy for requests beginning with /api, which forwards API requests to the configured local backend address.",
+    "source_chunk_id": "CH_0052",
+    "source_section": "5.4",
+    "source_part": 5
+  },
+  {
+    "id": "MCQ_00046",
+    "question": "What information does RoutAura's LLMLog model record for monitoring language-model operations?",
+    "options": {
+      "A": "Model identifier, prompt version, token counts, request latency, success or failure status, and error information",
+      "B": "Google Maps directions responses, geocoding results, route distances, and the daily geocoding request count",
+      "C": "The user's prompt text, the generated reply, saved trip coordinates, and the route statistics for each run",
+      "D": "The number of API requests made to each external service per day, grouped by API name and calendar date"
+    },
+    "correct_answer": "A",
+    "explanation": "Section 5.9 explains that LLMLog records model request information, including the model identifier, prompt version, input and output token counts, latency, success or failure status, and error information.",
+    "source_chunk_id": "CH_0056",
+    "source_section": "5.9",
+    "source_part": 5
+  },
+  {
+    "id": "MCQ_00047",
+    "question": "Which endpoint path and access control dependency are used by RoutAura to serve administrative monitoring metrics?",
+    "options": {
+      "A": "POST /api/v1/analytics/admin, protected by the token_auth dependency.",
+      "B": "GET /api/v1/admin/logs, protected by the service_role dependency.",
+      "C": "GET /api/v1/admin/metrics, protected by the admin_required dependency.",
+      "D": "GET /api/v1/system/dashboard, protected by the superuser_only dependency."
+    },
+    "correct_answer": "C",
+    "explanation": "Section 5.10 states that the administrative metrics endpoint is GET /api/v1/admin/metrics and requires the admin_required authentication dependency.",
+    "source_chunk_id": "CH_0057",
+    "source_section": "5.10",
+    "source_part": 5
+  },
+  {
+    "id": "MCQ_00048",
+    "question": "What is the default time period and allowed range of days for requesting daily driving statistics via the GET /api/v1/stats/daily endpoint?",
+    "options": {
+      "A": "Default period is 30 days, accepting values between 1 and 365 days.",
+      "B": "Default period is 14 days, accepting values between 1 and 60 days.",
+      "C": "Default period is 7 days, accepting values between 1 and 30 days.",
+      "D": "Default period is 90 days, accepting values between 7 and 180 days."
+    },
+    "correct_answer": "A",
+    "explanation": "Section 5.11 states that the default period for the daily driving statistics endpoint is 30 days, and it accepts values between 1 and 365 days.",
+    "source_chunk_id": "CH_0058",
+    "source_section": "5.11",
+    "source_part": 5
+  },
+  {
+    "id": "MCQ_00049",
+    "question": "What limitation affects RoutAura's history question-answering implementation when users ask about older trip history?",
+    "options": {
+      "A": "It retrieves historical information from the user's current active route, so earlier trips cannot be referenced.",
+      "B": "It retrieves a limited set of recent history records, so information outside the retrieved context may be unavailable.",
+      "C": "It retrieves the complete set of historical records for the driver, so the model context can grow very large.",
+      "D": "It relies on Google Maps to reconstruct historical trips from the stored stop coordinates before answering each question."
+    },
+    "correct_answer": "B",
+    "explanation": "Section 5.13.5 explains that history question-answering retrieves a limited set of recent history records. Questions requiring information outside that context may not receive complete answers.",
+    "source_chunk_id": "CH_0060",
+    "source_section": "5.13.5",
+    "source_part": 5
+  },
+  {
+    "id": "MCQ_00050",
+    "question": "Why does a high similarity score in RoutAura's compliance retrieval system not guarantee that the final answer is correct?",
+    "options": {
+      "A": "The score reflects how closely the question matches the stored text, not whether the passage is interpreted correctly.",
+      "B": "The system discards the retrieved passages whenever their similarity scores exceed the configured threshold value.",
+      "C": "The compliance assistant writes its answers from the model's pretrained memory and skips the source documents.",
+      "D": "Similarity scores measure the number of documents stored in the database rather than their relevance to a question."
+    },
+    "correct_answer": "A",
+    "explanation": "Sections 3.7 and 5.13.6 explain that the similarity score measures how closely the question's embedding matches stored text but does not verify the legal interpretation of the retrieved passage, so a high score does not guarantee a correct answer.",
+    "source_chunk_id": "CH_0061",
+    "source_section": "5.13.6",
+    "source_part": 5
+  },
+  {
+    "id": "MCQ_00051",
+    "question": "What discrepancy exists between RoutAura's trip service and its vector-service module?",
+    "options": {
+      "A": "The trip service requires a gRPC interface for vector calls while the vector service exposes a REST interface.",
+      "B": "The trip service locks the PostgreSQL database tables whenever a semantic search is initiated by the driver.",
+      "C": "The trip service calls methods such as add_stop and add_trip that are not defined in the current vector-service module.",
+      "D": "The trip service calls external Pinecone APIs for vector storage while the vector module expects pgvector in PostgreSQL."
+    },
+    "correct_answer": "C",
+    "explanation": "Section 5.13.9 notes that the trip service calls vector-service methods such as add_stop, add_trip, delete_stop, delete_trip, and add_history_entry that are not defined in the current vector-service module.",
+    "source_chunk_id": "CH_0062",
+    "source_section": "5.13.9",
+    "source_part": 5
+  },
+  {
+    "id": "MCQ_00052",
+    "question": "In RoutAura's five-layer system architecture model, which layer is responsible for coordinating the language model, system prompts, tools, conversation context, and route operations using LangChain?",
+    "options": {
+      "A": "User Interface Layer",
+      "B": "AI Orchestration Layer",
+      "C": "API Layer",
+      "D": "Data and Retrieval Layer"
+    },
+    "correct_answer": "B",
+    "explanation": "Section 5.15 describes Layer 3, the AI Orchestration Layer, as using LangChain to coordinate the language model, system prompts, tools, conversation context, and route operations.",
+    "source_chunk_id": "CH_0064",
+    "source_section": "5.15",
+    "source_part": 5
+  },
+  {
+    "id": "MCQ_00053",
+    "question": "What specific practical problem directly inspired the initial development of RoutAura?",
+    "options": {
+      "A": "A fleet operator failing to comply with automated electronic logging device (ELD) regulations",
+      "B": "A transit authority needing real-time dispatch optimization for its emergency vehicles across the city",
+      "C": "A school bus driver experiencing repetitive manual entry of approximately fifteen route stops",
+      "D": "A commercial driver getting lost because of outdated offline GPS navigation software in the vehicle"
+    },
+    "correct_answer": "C",
+    "explanation": "RoutAura originated from conversations with a school bus driver who faced recurring frustration manually entering about fifteen stops every time repetitive routes were prepared.",
+    "source_chunk_id": "CH_0065",
+    "source_section": "6.1",
+    "source_part": 6
+  },
+  {
+    "id": "MCQ_00054",
+    "question": "Besides school bus operators, which professional group is identified as a secondary target audience for RoutAura?",
+    "options": {
+      "A": "Long-haul freight operators",
+      "B": "Municipal traffic enforcement officers",
+      "C": "Medical transport professionals",
+      "D": "Commercial airline dispatchers"
+    },
+    "correct_answer": "C",
+    "explanation": "RoutAura identifies medical transport professionals as a secondary target audience alongside its primary focus on school bus operators.",
+    "source_chunk_id": "CH_0065",
+    "source_section": "6.1",
+    "source_part": 6
+  },
+  {
+    "id": "MCQ_00055",
+    "question": "Why does RoutAura implement an LLM provider fallback from Groq to Gemini?",
+    "options": {
+      "A": "To route legal compliance questions to Gemini and send mapping and geocoding tasks to Groq for speed",
+      "B": "To reduce vector database storage costs by moving older embeddings to the cheaper provider during busy periods",
+      "C": "To lower latency by balancing the request volume evenly across both of the language-model services",
+      "D": "To ensure language-model functionality remains available if the primary provider experiences service issues"
+    },
+    "correct_answer": "D",
+    "explanation": "RoutAura supports LLM provider fallback from Groq to Gemini so language-model capabilities remain operational if the primary provider encounters availability or service problems.",
+    "source_chunk_id": "CH_0066",
+    "source_section": "6.2",
+    "source_part": 6
+  },
+  {
+    "id": "MCQ_00056",
+    "question": "When a driver asks RoutAura to find a saved trip by name, which tools are identified for locating the trip and retrieving its details?",
+    "options": {
+      "A": "modify_route and search_trips_by_stop",
+      "B": "geocode_stop and save_trip",
+      "C": "get_recent_history and check_compliance",
+      "D": "search_saved_trips and get_trip_by_id"
+    },
+    "correct_answer": "D",
+    "explanation": "Scenario 2 (Finding a Saved Trip) identifies search_saved_trips and get_trip_by_id as the relevant tools for locating a saved trip and retrieving its route details.",
+    "source_chunk_id": "CH_0067",
+    "source_section": "6.3.2",
+    "source_part": 6
+  },
+  {
+    "id": "MCQ_00057",
+    "question": "How should the practical driver scenarios in RoutAura's knowledge base be interpreted?",
+    "options": {
+      "A": "As mandatory workflows that each driver must follow when planning a route in the application",
+      "B": "As representative examples of intended driver interactions, rather than verbatim transcripts",
+      "C": "As automated test results that were generated during the deployment of the application",
+      "D": "As verbatim transcripts that were collected from actual application sessions with drivers"
+    },
+    "correct_answer": "B",
+    "explanation": "Section 6.3 clarifies that the scenarios are representative examples of intended driver interactions and are not presented as verbatim transcripts of actual application sessions.",
+    "source_chunk_id": "CH_0067",
+    "source_section": "6.3",
+    "source_part": 6
+  },
+  {
+    "id": "MCQ_00058",
+    "question": "What does RoutAura's API client do when the backend responds with an HTTP 401 status?",
+    "options": {
+      "A": "The client shows a toast notification and leaves the failed request for the driver to resend manually.",
+      "B": "The response interceptor immediately signs the driver out and discards the pending request instead of retrying.",
+      "C": "The response interceptor tries to obtain the current Supabase session again and retries the original request.",
+      "D": "The request interceptor asks the backend to issue a new access token and attaches it to a fresh request."
+    },
+    "correct_answer": "C",
+    "explanation": "Section 4.12 explains that on an HTTP 401 response the response interceptor attempts to obtain the current Supabase session again and retry the original request; if no valid session can be obtained, the frontend redirects the user to the login screen when appropriate.",
+    "source_chunk_id": "CH_0045",
+    "source_section": "4.12",
+    "source_part": 4
+  },
+  {
+    "id": "MCQ_00059",
+    "question": "What does RoutAura's compliance retrieval return when no results are found or the best result falls below the similarity threshold?",
+    "options": {
+      "A": "The highest-scoring chunk, even though its similarity score is lower than the threshold.",
+      "B": "An answer written from the language model's pretrained knowledge and labeled as unverified.",
+      "C": "A message directing the driver to consult a supervisor or the official CDL manual for the answer.",
+      "D": "An empty response, after which the service retries the search with a lower threshold."
+    },
+    "correct_answer": "C",
+    "explanation": "Section 3.6 states that if no results are found, or the best result falls below the configured threshold, the system returns a message directing the driver to consult a supervisor or the official CDL manual.",
+    "source_chunk_id": "CH_0024",
+    "source_section": "3.6",
+    "source_part": 3
+  },
+  {
+    "id": "MCQ_00060",
+    "question": "When a driver asks RoutAura how many trips they have completed recently, which approach retrieves the information needed to answer?",
+    "options": {
+      "A": "SQL-based trip-history question answering retrieves recent trip records and summarizes the available information.",
+      "B": "The modify_route tool counts the number of completed trips by reading the stops in the active route.",
+      "C": "The check_compliance tool retrieves relevant regulatory document passages and counts the completed trips.",
+      "D": "The geocode_stop tool reconstructs the driver's previous routes from the stored coordinates and counts them."
+    },
+    "correct_answer": "A",
+    "explanation": "Scenario 5 describes a driver asking about recently completed trips. RoutAura uses SQL-based trip-history question answering to retrieve relevant history records and provide a summary.",
+    "source_chunk_id": "CH_0067",
+    "source_section": "6.3.5",
+    "source_part": 6
+  }
+]

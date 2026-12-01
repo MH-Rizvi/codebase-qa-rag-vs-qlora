@@ -1,0 +1,52 @@
+[
+  {
+    "id": "H01",
+    "category": "Purpose",
+    "question": "What is RoutAura, and who is it primarily designed for?"
+  },
+  {
+    "id": "H02",
+    "category": "Trip management",
+    "question": "How does RoutAura help professional drivers create and manage trips?"
+  },
+  {
+    "id": "H03",
+    "category": "Trip history",
+    "question": "How does RoutAura retrieve and answer questions about a driver's previous trips?"
+  },
+  {
+    "id": "H04",
+    "category": "Retrieval architecture",
+    "question": "Explain the difference between trip history retrieval and CDL compliance retrieval in RoutAura."
+  },
+  {
+    "id": "H05",
+    "category": "Geocoding",
+    "question": "How does RoutAura preserve accurate stop coordinates when saving a trip?"
+  },
+  {
+    "id": "H06",
+    "category": "Directions API",
+    "question": "How does RoutAura use Google's Directions API to calculate a route with multiple stops?"
+  },
+  {
+    "id": "H07",
+    "category": "CDL compliance",
+    "question": "How does RoutAura's CDL compliance assistant retrieve information to answer compliance questions?"
+  },
+  {
+    "id": "H08",
+    "category": "Frontend architecture",
+    "question": "How does the SemanticSearchBar on RoutAura's Trips screen search for saved routes?"
+  },
+  {
+    "id": "H09",
+    "category": "State management",
+    "question": "What responsibilities does chatStore.js have in RoutAura's frontend?"
+  },
+  {
+    "id": "H10",
+    "category": "System limitations",
+    "question": "What limitation affects RoutAura when users ask questions about older trip history?"
+  }
+]

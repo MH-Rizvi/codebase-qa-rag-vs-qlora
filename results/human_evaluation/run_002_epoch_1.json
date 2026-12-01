@@ -1,0 +1,72 @@
+[
+  {
+    "model": "run_002_epoch_1",
+    "id": "H01",
+    "category": "Purpose",
+    "question": "What is RoutAura, and who is it primarily designed for?",
+    "answer": "RoutAura is a conversational AI application designed to assist professional drivers, particularly school bus operators, in managing daily routing tasks."
+  },
+  {
+    "model": "run_002_epoch_1",
+    "id": "H02",
+    "category": "Trip management",
+    "question": "How does RoutAura help professional drivers create and manage trips?",
+    "answer": "RoutAura's professional driver features enable drivers to create, save, retrieve, and modify trips. These features are designed to support drivers in managing their routes, stops, route information, and history."
+  },
+  {
+    "model": "run_002_epoch_1",
+    "id": "H03",
+    "category": "Trip history",
+    "question": "How does RoutAura retrieve and answer questions about a driver's previous trips?",
+    "answer": "RoutAura's `get_history_answers` function retrieves trip-history records for the driver, calculates statistics, and passes both structured data and natural-language questions to its AI model."
+  },
+  {
+    "model": "run_002_epoch_1",
+    "id": "H04",
+    "category": "Retrieval architecture",
+    "question": "Explain the difference between trip history retrieval and CDL compliance retrieval in RoutAura.",
+    "answer": "Trip history retrieval involves querying saved trip stop information to answer questions about past trips, while CDL compliance retrieval involves querying professional driving documents and related knowledge to answer questions about driving rules and safety procedures."
+  },
+  {
+    "model": "run_002_epoch_1",
+    "id": "H05",
+    "category": "Geocoding",
+    "question": "How does RoutAura preserve accurate stop coordinates when saving a trip?",
+    "answer": "When a trip is saved, the frontend calculates its geographic center and passes it to the backend, which then recalculates the coordinates of each stop using Google's geocoding service."
+  },
+  {
+    "model": "run_002_epoch_1",
+    "id": "H06",
+    "category": "Directions API",
+    "question": "How does RoutAura use Google's Directions API to calculate a route with multiple stops?",
+    "answer": "RoutAura supports calculating a route with multiple stops using Google's Directions API. The service supports up to 12 stops, and the driver's current location is automatically included as the origin."
+  },
+  {
+    "model": "run_002_epoch_1",
+    "id": "H07",
+    "category": "CDL compliance",
+    "question": "How does RoutAura's CDL compliance assistant retrieve information to answer compliance questions?",
+    "answer": "The compliance assistant retrieves information from the CDL manual, state statutes, and the driver's record to answer questions about professional driving requirements, hours of service, inspections, air brakes, railroad crossings, school bus procedures, emergency procedures, and other safety-related topics."
+  },
+  {
+    "model": "run_002_epoch_1",
+    "id": "H08",
+    "category": "Frontend architecture",
+    "question": "How does the SemanticSearchBar on RoutAura's Trips screen search for saved routes?",
+    "answer": "The saved-route search bar uses a backend API function that performs case-insensitive substring matching against trip names, stop labels, and serialized stop information. It does not search trip notes or text fields."
+  },
+  {
+    "model": "run_002_epoch_1",
+    "id": "H09",
+    "category": "State management",
+    "question": "What responsibilities does chatStore.js have in RoutAura's frontend?",
+    "answer": "chatStore.js manages conversation messages, conversation history, conversation loading state, conversation errors, conversation updates, and conversation focus."
+  },
+  {
+    "model": "run_002_epoch_1",
+    "id": "H10",
+    "category": "System limitations",
+    "question": "What limitation affects RoutAura when users ask questions about older trip history?",
+    "answer": "Trip history questions that require accessing older records may require additional retrieval operations, which could impact response latency."
+  }
+]

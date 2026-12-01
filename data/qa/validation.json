@@ -1,0 +1,549 @@
+[
+  {
+    "id": "QA_00112",
+    "question": "Why does RoutAura's compliance retrieval system apply a similarity threshold before returning document context?",
+    "answer": "Because compliance information affects professional driving safety and legal responsibilities, the system cannot automatically treat every nearest-neighbor result as reliable. RoutAura applies a similarity threshold as a retrieval-confidence safeguard to avoid returning context unless sufficiently relevant material is found.",
+    "category": "retrieval_and_embeddings",
+    "question_type": "conceptual",
+    "source_part": 3,
+    "source_section": "3.7",
+    "source_sections": [
+      "3.7"
+    ],
+    "source_heading_path": [
+      "Part 3 — Compliance Retrieval, Embeddings, Database Architecture, and Backend Services",
+      "3.7 Why Compliance Retrieval Uses a Confidence Threshold"
+    ],
+    "source_chunk_id": "CH_0025"
+  },
+  {
+    "id": "QA_00080",
+    "question": "How does the public demo chat endpoint handle agent responses when a visitor triggers a trip-saving action?",
+    "answer": "The `POST /api/v1/agent/demo-chat` endpoint intercepts responses indicating that a trip was saved and prompts the visitor to create an account instead.",
+    "category": "limitations_and_design_decisions",
+    "question_type": "scenario_based",
+    "source_part": 2,
+    "source_section": "2.9",
+    "source_sections": [
+      "2.9"
+    ],
+    "source_heading_path": [
+      "Part 2 — Agent Execution, Tools, Authentication, and LLM Infrastructure",
+      "2.9 Authenticated Chat and Public Demo"
+    ],
+    "source_chunk_id": "CH_0018"
+  },
+  {
+    "id": "QA_00285",
+    "question": "How does the Leaflet route preview visualize routes, and what are its limitations regarding navigation?",
+    "answer": "The Leaflet preview connects stop coordinates using a visual polyline. It does not serve as a full road-network navigation engine, and actual driving navigation is delegated to external map applications.",
+    "category": "limitations_and_design_decisions",
+    "question_type": "technical",
+    "source_part": 5,
+    "source_section": "5.13.6",
+    "source_sections": [
+      "5.13.6",
+      "5.13.7",
+      "5.13.8"
+    ],
+    "source_heading_path": [
+      "Part 5 — Deployment, Infrastructure, Monitoring, Limitations, and Future Improvements",
+      "5.13 Current Technical Limitations"
+    ],
+    "source_chunk_id": "CH_0061"
+  },
+  {
+    "id": "QA_00176",
+    "question": "Under what conditions does the RoutAura frontend store a route as the latest route and make it available for preview?",
+    "answer": "The frontend stores the route as the latest route and makes it available for preview when the backend returns a valid route containing at least two stops.",
+    "category": "frontend_and_user_experience",
+    "question_type": "factual",
+    "source_part": 4,
+    "source_section": "4.4",
+    "source_sections": [
+      "4.4"
+    ],
+    "source_heading_path": [
+      "Part 4 — Frontend Architecture, Driver Experience, and Application Integration",
+      "4.4 Conversational Chat Workflow"
+    ],
+    "source_chunk_id": "CH_0038"
+  },
+  {
+    "id": "QA_00300",
+    "question": "Beyond basic conversational route entry, what features did RoutAura expand to include?",
+    "answer": "The project expanded to include conversational route management, voice input, trip-history question answering, map previews, and a separate CDL compliance assistant.",
+    "category": "tools_and_functionality",
+    "question_type": "factual",
+    "source_part": 6,
+    "source_section": "6.1",
+    "source_sections": [
+      "6.1"
+    ],
+    "source_heading_path": [
+      "Part 6 — Project Rationale, Design Decisions, and Practical Scenarios",
+      "6.1 Project Origin and Motivation"
+    ],
+    "source_chunk_id": "CH_0065"
+  },
+  {
+    "id": "QA_00082",
+    "question": "Which class and source file implement RoutAura's LLM provider manager?",
+    "answer": "RoutAura implements its LLM provider manager in `backend/app/services/groq_client.py` using the `LLMKeyRotator` class.",
+    "category": "architecture",
+    "question_type": "technical",
+    "source_part": 2,
+    "source_section": "2.10",
+    "source_sections": [
+      "2.10"
+    ],
+    "source_heading_path": [
+      "Part 2 — Agent Execution, Tools, Authentication, and LLM Infrastructure",
+      "2.10 Language Model Provider Management"
+    ],
+    "source_chunk_id": "CH_0019"
+  },
+  {
+    "id": "QA_00004",
+    "question": "What functional capabilities does RoutAura provide beyond standard trip planning?",
+    "answer": "Beyond ordinary trip planning, RoutAura provides conversational questions about previous trips, professional-driving compliance assistance, voice transcription, location autocomplete, and route statistics.",
+    "category": "tools_and_functionality",
+    "question_type": "factual",
+    "source_part": 1,
+    "source_section": "1.1",
+    "source_sections": [
+      "1.1"
+    ],
+    "source_heading_path": [
+      "Part 1 — Project Overview and System Architecture",
+      "1.1 Introduction"
+    ],
+    "source_chunk_id": "CH_0001"
+  },
+  {
+    "id": "QA_00144",
+    "question": "How does the `calculate_route_stats` function map input stops when requesting directions?",
+    "answer": "The `calculate_route_stats` function accepts a list of stops containing latitude and longitude values. It treats the first stop as the origin, the final stop as the destination, and any intermediate stops as waypoints.",
+    "category": "tools_and_functionality",
+    "question_type": "technical",
+    "source_part": 3,
+    "source_section": "3.14",
+    "source_sections": [
+      "3.14"
+    ],
+    "source_heading_path": [
+      "Part 3 — Compliance Retrieval, Embeddings, Database Architecture, and Backend Services",
+      "3.14 Directions and Route Statistics"
+    ],
+    "source_chunk_id": "CH_0032"
+  },
+  {
+    "id": "QA_00231",
+    "question": "Why is Uvicorn configured to bind to host 0.0.0.0 inside the RoutAura backend container?",
+    "answer": "Binding Uvicorn to 0.0.0.0 allows the FastAPI application to accept connections through the container's network interfaces rather than listening only on the local loopback interface.",
+    "category": "deployment_and_infrastructure",
+    "question_type": "conceptual",
+    "source_part": 5,
+    "source_section": "5.2",
+    "source_sections": [
+      "5.2"
+    ],
+    "source_heading_path": [
+      "Part 5 — Deployment, Infrastructure, Monitoring, Limitations, and Future Improvements",
+      "5.2 Backend Runtime and Containerization"
+    ],
+    "source_chunk_id": "CH_0050"
+  },
+  {
+    "id": "QA_00114",
+    "question": "How does RoutAura handle a compliance query when retrieval cannot find sufficiently relevant material?",
+    "answer": "When sufficiently relevant material cannot be found, the system is designed to communicate that limitation rather than inventing an answer from memory.",
+    "category": "limitations_and_design_decisions",
+    "question_type": "scenario_based",
+    "source_part": 3,
+    "source_section": "3.7",
+    "source_sections": [
+      "3.7"
+    ],
+    "source_heading_path": [
+      "Part 3 — Compliance Retrieval, Embeddings, Database Architecture, and Backend Services",
+      "3.7 Why Compliance Retrieval Uses a Confidence Threshold"
+    ],
+    "source_chunk_id": "CH_0025"
+  },
+  {
+    "id": "QA_00216",
+    "question": "Which frontend client function and API endpoint are invoked when a driver submits a history question in RoutAura?",
+    "answer": "When a driver submits a question, the frontend calls the `queryRAG` function in the centralized API client, which sends a POST request to `/api/v1/rag/query`.",
+    "category": "frontend_and_user_experience",
+    "question_type": "technical",
+    "source_part": 4,
+    "source_section": "4.14",
+    "source_sections": [
+      "4.14"
+    ],
+    "source_heading_path": [
+      "Part 4 — Frontend Architecture, Driver Experience, and Application Integration",
+      "4.14 History Questions and Frontend RAG Integration"
+    ],
+    "source_chunk_id": "CH_0047"
+  },
+  {
+    "id": "QA_00302",
+    "question": "Why does RoutAura use SQL queries for trip-history retrieval instead of vector-based retrieval?",
+    "answer": "RoutAura uses SQL queries for trip-history retrieval because the requested information is primarily structured data, such as saved trip names, recent history records, and trip statistics. By contrast, vector-based retrieval is reserved for compliance questions that require extracting relevant passages from longer regulatory documents.",
+    "category": "limitations_and_design_decisions",
+    "question_type": "comparative",
+    "source_part": 6,
+    "source_section": "6.2",
+    "source_sections": [
+      "6.2",
+      "6.3"
+    ],
+    "source_heading_path": [
+      "Part 6 — Project Rationale, Design Decisions, and Practical Scenarios"
+    ],
+    "source_chunk_id": "CH_0066"
+  },
+  {
+    "id": "QA_00103",
+    "question": "Which library and model does RoutAura's vector service use for generating embeddings?",
+    "answer": "RoutAura's vector service initializes the FastEmbed library using the `BAAI/bge-small-en-v1.5` model.",
+    "category": "retrieval_and_embeddings",
+    "question_type": "factual",
+    "source_part": 3,
+    "source_section": "3.4",
+    "source_sections": [
+      "3.4"
+    ],
+    "source_heading_path": [
+      "Part 3 — Compliance Retrieval, Embeddings, Database Architecture, and Backend Services",
+      "3.4 Embedding Generation"
+    ],
+    "source_chunk_id": "CH_0022"
+  },
+  {
+    "id": "QA_00290",
+    "question": "What future improvement is proposed for RoutAura's saved-route search?",
+    "answer": "Saved-route search could implement a full semantic retrieval pipeline to identify routes based on meaning rather than relying primarily on text matching.",
+    "category": "retrieval_and_embeddings",
+    "question_type": "conceptual",
+    "source_part": 5,
+    "source_section": "5.13.9",
+    "source_sections": [
+      "5.13.9",
+      "5.14",
+      "5.14.1"
+    ],
+    "source_heading_path": [
+      "Part 5 — Deployment, Infrastructure, Monitoring, Limitations, and Future Improvements"
+    ],
+    "source_chunk_id": "CH_0062"
+  },
+  {
+    "id": "QA_00014",
+    "question": "Does the RoutAura frontend independently execute database operations for the AI agent?",
+    "answer": "No. The frontend is not responsible for independently executing the AI agent's database operations; those operations are handled entirely by the backend.",
+    "category": "limitations_and_design_decisions",
+    "question_type": "limitation_aware",
+    "source_part": 1,
+    "source_section": "1.3",
+    "source_sections": [
+      "1.3",
+      "1.3.1"
+    ],
+    "source_heading_path": [
+      "Part 1 — Project Overview and System Architecture",
+      "1.3 High-Level System Architecture"
+    ],
+    "source_chunk_id": "CH_0003"
+  },
+  {
+    "id": "QA_00260",
+    "question": "What interaction capabilities does RoutAura's User Interface Layer offer to drivers?",
+    "answer": "The User Interface Layer utilizes React screens and reusable components that allow drivers to interact with the application through text, voice, maps, and route-management controls.",
+    "category": "frontend_and_user_experience",
+    "question_type": "factual",
+    "source_part": 5,
+    "source_section": "5.15",
+    "source_sections": [
+      "5.15"
+    ],
+    "source_heading_path": [
+      "Part 5 — Deployment, Infrastructure, Monitoring, Limitations, and Future Improvements",
+      "5.15 Overall System Architecture Summary"
+    ],
+    "source_chunk_id": "CH_0064"
+  },
+  {
+    "id": "QA_00121",
+    "question": "How do RoutAura's CDL Compliance assistant and Trip-History Q&A service differ in their retrieval methods and data storage?",
+    "answer": "The CDL Compliance assistant uses vector similarity retrieval with embeddings against compliance document chunks stored in PostgreSQL with pgvector to find driving rules. In contrast, the Trip-History Q&A service uses SQL queries without embeddings in its current retrieval function to query driver trip records from relational trip-history tables.",
+    "category": "retrieval_and_embeddings",
+    "question_type": "comparative",
+    "source_part": 3,
+    "source_section": "3.9",
+    "source_sections": [
+      "3.9",
+      "3.10",
+      "3.10.1",
+      "3.10.2"
+    ],
+    "source_heading_path": [
+      "Part 3 — Compliance Retrieval, Embeddings, Database Architecture, and Backend Services"
+    ],
+    "source_chunk_id": "CH_0027"
+  },
+  {
+    "id": "QA_00113",
+    "question": "What are the limitations of the similarity score used in RoutAura's compliance retrieval?",
+    "answer": "The similarity score only measures how closely the embedding of a question matches stored text. It does not independently verify the legal interpretation of the retrieved passage and does not serve as a guarantee that every returned answer is legally complete or correct.",
+    "category": "limitations_and_design_decisions",
+    "question_type": "limitation_aware",
+    "source_part": 3,
+    "source_section": "3.7",
+    "source_sections": [
+      "3.7"
+    ],
+    "source_heading_path": [
+      "Part 3 — Compliance Retrieval, Embeddings, Database Architecture, and Backend Services",
+      "3.7 Why Compliance Retrieval Uses a Confidence Threshold"
+    ],
+    "source_chunk_id": "CH_0025"
+  },
+  {
+    "id": "QA_00048",
+    "question": "What actions does the modify_route tool support, and how does it handle stop indices received from the user interface?",
+    "answer": "The modify_route tool supports adding, removing, and replacing stops on an existing active route. It converts one-based stop positions received from the user-facing interface into Python's zero-based list indexing.",
+    "category": "tools_and_functionality",
+    "question_type": "technical",
+    "source_part": 2,
+    "source_section": "2.3.6",
+    "source_sections": [
+      "2.3.6",
+      "2.3.7"
+    ],
+    "source_heading_path": [
+      "Part 2 — Agent Execution, Tools, Authentication, and LLM Infrastructure",
+      "2.3 The Eight Registered Agent Tools"
+    ],
+    "source_chunk_id": "CH_0011"
+  },
+  {
+    "id": "QA_00016",
+    "question": "What functionality does the RoutAura backend provide?",
+    "answer": "The RoutAura backend provides functionality for agent conversations, user authentication, trip management, trip history, compliance queries, voice transcription, places autocomplete, route statistics, and administrative metrics.",
+    "category": "tools_and_functionality",
+    "question_type": "factual",
+    "source_part": 1,
+    "source_section": "1.3.2",
+    "source_sections": [
+      "1.3.2"
+    ],
+    "source_heading_path": [
+      "Part 1 — Project Overview and System Architecture",
+      "1.3 High-Level System Architecture",
+      "1.3.2 Backend API Layer"
+    ],
+    "source_chunk_id": "CH_0004"
+  },
+  {
+    "id": "QA_00017",
+    "question": "How are different functional responsibilities organized within the RoutAura backend?",
+    "answer": "Responsibilities are organized into separate modules using different routers. For example, the agent router handles conversational requests, while the compliance router exposes document-ingestion and compliance-query functionality.",
+    "category": "architecture",
+    "question_type": "conceptual",
+    "source_part": 1,
+    "source_section": "1.3.2",
+    "source_sections": [
+      "1.3.2"
+    ],
+    "source_heading_path": [
+      "Part 1 — Project Overview and System Architecture",
+      "1.3 High-Level System Architecture",
+      "1.3.2 Backend API Layer"
+    ],
+    "source_chunk_id": "CH_0004"
+  },
+  {
+    "id": "QA_00218",
+    "question": "What information does the `/api/v1/rag/query` response contain, and what does the frontend display to the user?",
+    "answer": "The response contains an answer along with a count of retrieved history records used as sources. The frontend displays the returned answer and can also show how many source records were used.",
+    "category": "frontend_and_user_experience",
+    "question_type": "factual",
+    "source_part": 4,
+    "source_section": "4.14",
+    "source_sections": [
+      "4.14"
+    ],
+    "source_heading_path": [
+      "Part 4 — Frontend Architecture, Driver Experience, and Application Integration",
+      "4.14 History Questions and Frontend RAG Integration"
+    ],
+    "source_chunk_id": "CH_0047"
+  },
+  {
+    "id": "QA_00045",
+    "question": "How do the retrieval methods and result scopes differ between search_trips_by_stop and get_trip_by_id?",
+    "answer": "The search_trips_by_stop tool queries stop labels and resolved addresses across joined tables to identify which saved trips contain a location, returning trip names and matching stop labels grouped by trip. In contrast, get_trip_by_id targets a specific trip by its integer ID and user identity to return complete trip details, including full notes and ordered stop data with coordinates and positions.",
+    "category": "tools_and_functionality",
+    "question_type": "comparative",
+    "source_part": 2,
+    "source_section": "2.3.3",
+    "source_sections": [
+      "2.3.3",
+      "2.3.4",
+      "2.3.5"
+    ],
+    "source_heading_path": [
+      "Part 2 — Agent Execution, Tools, Authentication, and LLM Infrastructure",
+      "2.3 The Eight Registered Agent Tools"
+    ],
+    "source_chunk_id": "CH_0010"
+  },
+  {
+    "id": "QA_00281",
+    "question": "What operational risk arises from RoutAura's reliance on external services such as Groq, Gemini, Google Maps, and Supabase?",
+    "answer": "Because RoutAura relies on Groq, Gemini, Google Maps, and Supabase, a failure or quota restriction affecting any of these third-party services can reduce the application's functionality.",
+    "category": "limitations_and_design_decisions",
+    "question_type": "limitation_aware",
+    "source_part": 5,
+    "source_section": "5.12.3",
+    "source_sections": [
+      "5.12.3",
+      "5.12.4",
+      "5.12.5",
+      "5.12.6",
+      "5.13",
+      "5.13.1"
+    ],
+    "source_heading_path": [
+      "Part 5 — Deployment, Infrastructure, Monitoring, Limitations, and Future Improvements"
+    ],
+    "source_chunk_id": "CH_0059"
+  },
+  {
+    "id": "QA_00053",
+    "question": "What design decision governs how RoutAura answers questions about professional-driving legal and safety rules?",
+    "answer": "RoutAura mandates that the agent retrieve authoritative information from a dedicated compliance knowledge base via the check_compliance tool instead of answering such questions directly from the model's pretrained knowledge.",
+    "category": "limitations_and_design_decisions",
+    "question_type": "limitation_aware",
+    "source_part": 2,
+    "source_section": "2.3.8",
+    "source_sections": [
+      "2.3.8"
+    ],
+    "source_heading_path": [
+      "Part 2 — Agent Execution, Tools, Authentication, and LLM Infrastructure",
+      "2.3 The Eight Registered Agent Tools",
+      "2.3.8 check_compliance"
+    ],
+    "source_chunk_id": "CH_0012"
+  },
+  {
+    "id": "QA_00072",
+    "question": "What response does an authenticated user receive if they attempt to access an endpoint protected by admin_required without holding the admin role?",
+    "answer": "The user receives an HTTP 403 response because their role in the user_profiles table does not grant them administrative permissions.",
+    "category": "architecture",
+    "question_type": "scenario_based",
+    "source_part": 2,
+    "source_section": "2.7",
+    "source_sections": [
+      "2.7"
+    ],
+    "source_heading_path": [
+      "Part 2 — Agent Execution, Tools, Authentication, and LLM Infrastructure",
+      "2.7 Authentication and Authorization"
+    ],
+    "source_chunk_id": "CH_0016"
+  },
+  {
+    "id": "QA_00116",
+    "question": "How does RoutAura's trip-history question-answering service retrieve context, compared to typical RAG pipelines?",
+    "answer": "Although described as a RAG pipeline, the service retrieves its context using standard SQL queries rather than semantic vector similarity search.",
+    "category": "retrieval_and_embeddings",
+    "question_type": "comparative",
+    "source_part": 3,
+    "source_section": "3.8",
+    "source_sections": [
+      "3.8"
+    ],
+    "source_heading_path": [
+      "Part 3 — Compliance Retrieval, Embeddings, Database Architecture, and Backend Services",
+      "3.8 Driver Trip-History Question Answering"
+    ],
+    "source_chunk_id": "CH_0026"
+  },
+  {
+    "id": "QA_00127",
+    "question": "What fields are contained in RoutAura's TripHistory model?",
+    "answer": "The TripHistory model stores records of launched trips, including the User ID, an optional trip ID, trip name, original input, a JSON representation of stops, the launch timestamp, and total mileage.",
+    "category": "database",
+    "question_type": "factual",
+    "source_part": 3,
+    "source_section": "3.10.3",
+    "source_sections": [
+      "3.10.3",
+      "3.10.4",
+      "3.10.5",
+      "3.10.6"
+    ],
+    "source_heading_path": [
+      "Part 3 — Compliance Retrieval, Embeddings, Database Architecture, and Backend Services",
+      "3.10 Database Architecture"
+    ],
+    "source_chunk_id": "CH_0028"
+  },
+  {
+    "id": "QA_00142",
+    "question": "What controls and limits are implemented in RoutAura's geocoding service to manage external API usage?",
+    "answer": "The geocoding service includes empty-query validation, Google Maps API key validation, HTTP request error handling, daily usage tracking, and a configured daily limit of 1,300 geocoding requests to avoid unnecessary calls and control API usage.",
+    "category": "limitations_and_design_decisions",
+    "question_type": "limitation_aware",
+    "source_part": 3,
+    "source_section": "3.13",
+    "source_sections": [
+      "3.13"
+    ],
+    "source_heading_path": [
+      "Part 3 — Compliance Retrieval, Embeddings, Database Architecture, and Backend Services",
+      "3.13 Geocoding Service"
+    ],
+    "source_chunk_id": "CH_0031"
+  },
+  {
+    "id": "QA_00013",
+    "question": "How does RoutAura's frontend communicate with the backend when accessing protected functionality?",
+    "answer": "The frontend communicates with the backend by sending HTTP requests to backend endpoints and receiving structured responses, supplying authentication information when accessing protected functionality.",
+    "category": "architecture",
+    "question_type": "technical",
+    "source_part": 1,
+    "source_section": "1.3",
+    "source_sections": [
+      "1.3",
+      "1.3.1"
+    ],
+    "source_heading_path": [
+      "Part 1 — Project Overview and System Architecture",
+      "1.3 High-Level System Architecture"
+    ],
+    "source_chunk_id": "CH_0003"
+  },
+  {
+    "id": "QA_00058",
+    "question": "What condition must be met before the RoutAura agent can claim it has loaded a saved trip?",
+    "answer": "The agent must search for the trip and retrieve its complete details before claiming that it has loaded the trip.",
+    "category": "agent_orchestration",
+    "question_type": "factual",
+    "source_part": 2,
+    "source_section": "2.4",
+    "source_sections": [
+      "2.4"
+    ],
+    "source_heading_path": [
+      "Part 2 — Agent Execution, Tools, Authentication, and LLM Infrastructure",
+      "2.4 How the System Prompt Controls Agent Behaviour"
+    ],
+    "source_chunk_id": "CH_0013"
+  }
+]

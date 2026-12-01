@@ -1,0 +1,27 @@
+[project]
+name = "project"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "accelerate>=1.15.0",
+    "bitsandbytes>=0.50.2",
+    "google-genai>=2.33.0",
+    "peft>=0.21.3",
+    "python-dotenv>=1.2.4",
+    "sentence-transformers>=6.3.0",
+    "torch==2.14.1",
+    "transformers>=5.20.2",
+]
+
+[tool.uv]
+no-build-isolation-package = ["bitsandbytes"]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu130" }
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true

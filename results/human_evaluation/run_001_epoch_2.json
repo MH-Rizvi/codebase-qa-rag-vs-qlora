@@ -1,0 +1,72 @@
+[
+  {
+    "model": "run_001_epoch_2",
+    "id": "H01",
+    "category": "Purpose",
+    "question": "What is RoutAura, and who is it primarily designed for?",
+    "answer": "RoutAura is an AI-powered assistant designed to help professional drivers and delivery operations manage their daily routing tasks. It provides a conversational interface for creating, modifying, and retrieving delivery routes, as well as tools for managing saved trips and history."
+  },
+  {
+    "model": "run_001_epoch_2",
+    "id": "H02",
+    "category": "Trip management",
+    "question": "How does RoutAura help professional drivers create and manage trips?",
+    "answer": "RoutAura simplifies trip creation and management for professional drivers by allowing them to easily add stops, save trips, and retrieve previously used routes."
+  },
+  {
+    "model": "run_001_epoch_2",
+    "id": "H03",
+    "category": "Trip history",
+    "question": "How does RoutAura retrieve and answer questions about a driver's previous trips?",
+    "answer": "RoutAura retrieves the driver's trips from the database and uses natural-language processing to extract relevant information. It then generates a natural-language answer using the retrieved information."
+  },
+  {
+    "model": "run_001_epoch_2",
+    "id": "H04",
+    "category": "Retrieval architecture",
+    "question": "Explain the difference between trip history retrieval and CDL compliance retrieval in RoutAura.",
+    "answer": "Trip history retrieval returns a list of trips, while CDL compliance retrieval returns a list of compliance records associated with those trips."
+  },
+  {
+    "model": "run_001_epoch_2",
+    "id": "H05",
+    "category": "Geocoding",
+    "question": "How does RoutAura preserve accurate stop coordinates when saving a trip?",
+    "answer": "The service converts each stop's address to coordinates using Google's geocoding API before saving the trip."
+  },
+  {
+    "model": "run_001_epoch_2",
+    "id": "H06",
+    "category": "Directions API",
+    "question": "How does RoutAura use Google's Directions API to calculate a route with multiple stops?",
+    "answer": "RoutAura uses Google's Directions API to calculate a route with multiple stops by sending a single request containing all the stops."
+  },
+  {
+    "model": "run_001_epoch_2",
+    "id": "H07",
+    "category": "CDL compliance",
+    "question": "How does RoutAura's CDL compliance assistant retrieve information to answer compliance questions?",
+    "answer": "The CDL compliance assistant retrieves information from the driver's profile, the trip, and the vehicle."
+  },
+  {
+    "model": "run_001_epoch_2",
+    "id": "H08",
+    "category": "Frontend architecture",
+    "question": "How does the SemanticSearchBar on RoutAura's Trips screen search for saved routes?",
+    "answer": "The SemanticSearchBar on the Trips screen searches for saved routes by querying the database using PostgreSQL's pg_trgm functions and the configured similarity threshold."
+  },
+  {
+    "model": "run_001_epoch_2",
+    "id": "H09",
+    "category": "State management",
+    "question": "What responsibilities does chatStore.js have in RoutAura's frontend?",
+    "answer": "chatStore.js manages the chat state, including the conversation history, current message input, and conversation metadata. It also provides methods for sending messages and managing conversation focus."
+  },
+  {
+    "model": "run_001_epoch_2",
+    "id": "H10",
+    "category": "System limitations",
+    "question": "What limitation affects RoutAura when users ask questions about older trip history?",
+    "answer": "The system cannot retrieve all trip information for every question, especially for older trips."
+  }
+]

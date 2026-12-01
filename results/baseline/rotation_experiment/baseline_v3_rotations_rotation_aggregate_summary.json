@@ -1,0 +1,88 @@
+{
+  "model": "mistralai/Mistral-7B-Instruct-v0.2",
+  "adapter": "checkpoints\\run_001\\epoch_2",
+  "run_name": "baseline_v3_rotations",
+  "experiment": "four_option_position_rotations",
+  "rotations_evaluated": 4,
+  "questions_per_rotation": 60,
+  "total_predictions": 240,
+  "correct": 134,
+  "incorrect": 96,
+  "invalid": 10,
+  "aggregate_accuracy": 0.5583333333333333,
+  "aggregate_accuracy_percent": 55.83,
+  "rotation_results": [
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.2",
+      "adapter": null,
+      "run_name": "baseline_v3_rotations",
+      "rotation": "original",
+      "total_questions": 60,
+      "correct": 35,
+      "incorrect": 23,
+      "invalid": 2,
+      "accuracy": 0.5833333333333334,
+      "accuracy_percent": 58.33,
+      "predicted_letter_counts": {
+        "A": 33,
+        "B": 6,
+        "C": 10,
+        "D": 9
+      }
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.2",
+      "adapter": null,
+      "run_name": "baseline_v3_rotations",
+      "rotation": "rotation_1",
+      "total_questions": 60,
+      "correct": 33,
+      "incorrect": 25,
+      "invalid": 2,
+      "accuracy": 0.55,
+      "accuracy_percent": 55.0,
+      "predicted_letter_counts": {
+        "A": 29,
+        "B": 9,
+        "C": 16,
+        "D": 4
+      }
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.2",
+      "adapter": null,
+      "run_name": "baseline_v3_rotations",
+      "rotation": "rotation_2",
+      "total_questions": 60,
+      "correct": 35,
+      "incorrect": 22,
+      "invalid": 3,
+      "accuracy": 0.5833333333333334,
+      "accuracy_percent": 58.33,
+      "predicted_letter_counts": {
+        "A": 30,
+        "B": 10,
+        "C": 9,
+        "D": 8
+      }
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.2",
+      "adapter": null,
+      "run_name": "baseline_v3_rotations",
+      "rotation": "rotation_3",
+      "total_questions": 60,
+      "correct": 31,
+      "incorrect": 26,
+      "invalid": 3,
+      "accuracy": 0.5166666666666667,
+      "accuracy_percent": 51.67,
+      "predicted_letter_counts": {
+        "A": 34,
+        "B": 7,
+        "C": 7,
+        "D": 9
+      }
+    }
+  ]
+}

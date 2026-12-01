@@ -1,0 +1,88 @@
+{
+  "model": "mistralai/Mistral-7B-Instruct-v0.2",
+  "adapter": "/content/drive/MyDrive/RoutAura_DL/checkpoints/run_002/epoch_1",
+  "run_name": "run_002_epoch1_rotations",
+  "experiment": "four_option_position_rotations",
+  "rotations_evaluated": 4,
+  "questions_per_rotation": 60,
+  "total_predictions": 240,
+  "correct": 144,
+  "incorrect": 96,
+  "invalid": 0,
+  "aggregate_accuracy": 0.6,
+  "aggregate_accuracy_percent": 60.0,
+  "rotation_results": [
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.2",
+      "adapter": "/content/drive/MyDrive/RoutAura_DL/checkpoints/run_002/epoch_1",
+      "run_name": "run_002_epoch1_rotations",
+      "rotation": "original",
+      "total_questions": 60,
+      "correct": 38,
+      "incorrect": 22,
+      "invalid": 0,
+      "accuracy": 0.6333333333333333,
+      "accuracy_percent": 63.33,
+      "predicted_letter_counts": {
+        "A": 32,
+        "B": 5,
+        "C": 12,
+        "D": 11
+      }
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.2",
+      "adapter": "/content/drive/MyDrive/RoutAura_DL/checkpoints/run_002/epoch_1",
+      "run_name": "run_002_epoch1_rotations",
+      "rotation": "rotation_1",
+      "total_questions": 60,
+      "correct": 34,
+      "incorrect": 26,
+      "invalid": 0,
+      "accuracy": 0.5666666666666667,
+      "accuracy_percent": 56.67,
+      "predicted_letter_counts": {
+        "A": 27,
+        "B": 6,
+        "C": 21,
+        "D": 6
+      }
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.2",
+      "adapter": "/content/drive/MyDrive/RoutAura_DL/checkpoints/run_002/epoch_1",
+      "run_name": "run_002_epoch1_rotations",
+      "rotation": "rotation_2",
+      "total_questions": 60,
+      "correct": 38,
+      "incorrect": 22,
+      "invalid": 0,
+      "accuracy": 0.6333333333333333,
+      "accuracy_percent": 63.33,
+      "predicted_letter_counts": {
+        "A": 28,
+        "B": 8,
+        "C": 17,
+        "D": 7
+      }
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.2",
+      "adapter": "/content/drive/MyDrive/RoutAura_DL/checkpoints/run_002/epoch_1",
+      "run_name": "run_002_epoch1_rotations",
+      "rotation": "rotation_3",
+      "total_questions": 60,
+      "correct": 34,
+      "incorrect": 26,
+      "invalid": 0,
+      "accuracy": 0.5666666666666667,
+      "accuracy_percent": 56.67,
+      "predicted_letter_counts": {
+        "A": 38,
+        "B": 7,
+        "C": 8,
+        "D": 7
+      }
+    }
+  ]
+}

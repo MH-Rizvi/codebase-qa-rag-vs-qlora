@@ -1,0 +1,16 @@
+{
+  "model": "mistralai/Mistral-7B-Instruct-v0.2",
+  "run_name": "run_001_epoch_2",
+  "max_new_tokens": 4,
+  "total_questions": 60,
+  "correct": 29,
+  "incorrect": 30,
+  "invalid": 1,
+  "accuracy_percent": 48.33,
+  "predicted_letter_counts": {
+    "A": 44,
+    "B": 5,
+    "C": 4,
+    "D": 6
+  }
+}

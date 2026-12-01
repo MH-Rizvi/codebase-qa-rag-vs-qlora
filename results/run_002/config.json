@@ -1,0 +1,15 @@
+{
+    "run_id": "run_002",
+    "status": "in_progress",
+    "model": "mistralai/Mistral-7B-Instruct-v0.2",
+    "training_examples": 1237,
+    "validation_examples": 31,
+    "epochs": 3,
+    "learning_rate": 0.0002,
+    "batch_size": 2,
+    "gradient_accumulation_steps": 4,
+    "max_sequence_length": 224,
+    "lora_rank": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05
+}

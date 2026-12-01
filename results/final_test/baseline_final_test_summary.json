@@ -1,0 +1,17 @@
+{
+  "model": "mistralai/Mistral-7B-Instruct-v0.2",
+  "adapter": null,
+  "run_name": "baseline_final_test",
+  "total_questions": 60,
+  "correct": 39,
+  "incorrect": 21,
+  "invalid": 0,
+  "accuracy": 0.65,
+  "accuracy_percent": 65.0,
+  "predicted_letter_counts": {
+    "A": 32,
+    "B": 11,
+    "C": 9,
+    "D": 8
+  }
+}

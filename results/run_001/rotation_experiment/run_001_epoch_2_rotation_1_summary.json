@@ -1,0 +1,18 @@
+{
+  "model": "mistralai/Mistral-7B-Instruct-v0.2",
+  "adapter": "checkpoints\\run_001\\epoch_2",
+  "run_name": "run_001_epoch_2",
+  "rotation": "rotation_1",
+  "total_questions": 60,
+  "correct": 31,
+  "incorrect": 29,
+  "invalid": 0,
+  "accuracy": 0.5166666666666667,
+  "accuracy_percent": 51.67,
+  "predicted_letter_counts": {
+    "A": 42,
+    "B": 5,
+    "C": 9,
+    "D": 4
+  }
+}

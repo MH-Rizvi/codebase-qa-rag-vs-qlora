@@ -1,0 +1,1296 @@
+[
+  {
+    "chunk_id": "CH_0001",
+    "chunk_index": 1,
+    "source_part": 1,
+    "source_section": "1.1",
+    "source_sections": [
+      "1.1"
+    ],
+    "heading_path": [
+      "Part 1 — Project Overview and System Architecture",
+      "1.1 Introduction"
+    ],
+    "included_sections": [
+      "1.1 Introduction"
+    ],
+    "word_count": 246,
+    "text": "## 1.1 Introduction\n\nRoutAura is an agentic AI-powered trip-planning application designed primarily for professional drivers, particularly school bus operators. Its purpose is to simplify the process of creating, managing, retrieving, and modifying trips through natural-language interactions.\n\nTraditional route-planning applications generally require users to interact with structured forms, manually enter destinations, or navigate several screens to modify an existing route. RoutAura introduces a conversational interface that allows drivers to express their intentions using ordinary language.\n\nFor example, a driver might want to create a route containing several destinations, retrieve a previously saved trip, or add another stop to an existing route. Instead of manually performing every operation, the user can communicate the desired action to the application's AI agent.\n\nThe backend interprets the request, determines which operations are necessary, invokes the appropriate tools, and returns a natural-language response.\n\nRoutAura also contains functionality beyond ordinary trip planning. These capabilities include conversational questions about previous trips, professional-driving compliance assistance, voice transcription, location autocomplete, and route statistics.\n\nThe application therefore combines several different technologies:\n\n- Large language models for natural-language understanding and generation.\n- Agent orchestration for deciding which operations to execute.\n- Backend tools for interacting with application functionality.\n- Relational database storage for trips, stops, user profiles, and history.\n- External mapping services for location-related operations.\n- Vector retrieval for professional-driving compliance information.\n\nAn important architectural distinction is that not every capability uses the same retrieval mechanism. Saved-trip search, trip-history question answering, and CDL compliance retrieval have different implementations and must be understood separately."
+  },
+  {
+    "chunk_id": "CH_0002",
+    "chunk_index": 2,
+    "source_part": 1,
+    "source_section": "1.2",
+    "source_sections": [
+      "1.2"
+    ],
+    "heading_path": [
+      "Part 1 — Project Overview and System Architecture",
+      "1.2 Project Objectives and Target Users"
+    ],
+    "included_sections": [
+      "1.2 Project Objectives and Target Users"
+    ],
+    "word_count": 189,
+    "text": "## 1.2 Project Objectives and Target Users\n\nRoutAura is designed around the needs of professional drivers who repeatedly travel between multiple destinations and need to manage routes efficiently.\n\nIts primary target users are school bus operators. Medical transportation professionals represent another potential user group.\n\nThe application's objectives include:\n\n1. Conversational trip creation: Allow users to describe routes naturally rather than manually entering every detail through a conventional form.\n2. Trip retrieval: Allow users to find previously saved trips using descriptions or destination names.\n3. Trip modification: Support operations such as adding, removing, or replacing destinations.\n4. Trip history access: Allow users to ask questions about previously recorded trips.\n5. Compliance assistance: Retrieve relevant information from professional-driving documentation.\n6. Location resolution: Convert user-provided destination descriptions into geographic locations.\n7. Voice interaction: Support audio transcription as an alternative input method.\n8. Route information: Provide route-related statistics through external mapping services.\n\nThese objectives require more than a conventional chatbot. A standard language model can generate text, but it cannot independently perform authenticated database operations or modify a user's saved trips. RoutAura addresses this distinction through an agent architecture connected to backend tools."
+  },
+  {
+    "chunk_id": "CH_0003",
+    "chunk_index": 3,
+    "source_part": 1,
+    "source_section": "1.3",
+    "source_sections": [
+      "1.3",
+      "1.3.1"
+    ],
+    "heading_path": [
+      "Part 1 — Project Overview and System Architecture",
+      "1.3 High-Level System Architecture"
+    ],
+    "included_sections": [
+      "1.3 High-Level System Architecture",
+      "1.3.1 Frontend Layer"
+    ],
+    "word_count": 120,
+    "text": "## 1.3 High-Level System Architecture\n\nRoutAura follows a frontend-backend architecture.\n\nThe frontend provides the user interface and communicates with the backend through HTTP requests. The backend is responsible for authentication, application logic, agent execution, database operations, and external service integrations.\n\nThe major architectural layers are described below.\n\n### 1.3.1 Frontend Layer\n\nThe frontend is the user's primary point of interaction with RoutAura.\n\nIt provides the interface through which users can communicate with the AI assistant and access application functionality.\n\nThe frontend sends requests to backend endpoints and receives structured responses. Authentication information is also supplied when accessing protected functionality.\n\nThe frontend is not responsible for independently executing the AI agent's database operations. Those operations are handled by the backend."
+  },
+  {
+    "chunk_id": "CH_0004",
+    "chunk_index": 4,
+    "source_part": 1,
+    "source_section": "1.3.2",
+    "source_sections": [
+      "1.3.2"
+    ],
+    "heading_path": [
+      "Part 1 — Project Overview and System Architecture",
+      "1.3 High-Level System Architecture",
+      "1.3.2 Backend API Layer"
+    ],
+    "included_sections": [
+      "1.3.2 Backend API Layer"
+    ],
+    "word_count": 92,
+    "text": "### 1.3.2 Backend API Layer\n\nThe backend is implemented using FastAPI.\n\nFastAPI exposes HTTP endpoints that allow the frontend and other application components to interact with RoutAura.\n\nThe RoutAura backend provides functionality for:\n\n- Agent conversations.\n- User authentication.\n- Trip management.\n- Trip history.\n- Compliance queries.\n- Voice transcription.\n- Places autocomplete.\n- Route statistics.\n- Administrative metrics.\n\nDifferent routers organize these responsibilities into separate modules.\n\nFor example, the agent router handles conversational requests, while the compliance router exposes document-ingestion and compliance-query functionality.\n\nThe backend also uses dependency injection for concerns such as database sessions and authenticated-user access."
+  },
+  {
+    "chunk_id": "CH_0005",
+    "chunk_index": 5,
+    "source_part": 1,
+    "source_section": "1.3.3",
+    "source_sections": [
+      "1.3.3",
+      "1.3.4"
+    ],
+    "heading_path": [
+      "Part 1 — Project Overview and System Architecture",
+      "1.3 High-Level System Architecture"
+    ],
+    "included_sections": [
+      "1.3.3 Agent Orchestration Layer",
+      "1.3.4 Database Layer"
+    ],
+    "word_count": 188,
+    "text": "### 1.3.3 Agent Orchestration Layer\n\nThe agent orchestration layer is one of RoutAura's most important components.\n\nIt is implemented using LangChain's agent functionality, including:\n\n- `AgentExecutor`\n- `create_react_agent`\n- `PromptTemplate`\n- `RoutAuraOutputParser`, a custom output parser.\n\nThe architecture follows the ReAct approach: reasoning and acting.\n\nRather than treating every request as a simple text-generation problem, the agent can determine that an operation requires an external tool.\n\nFor example, a request to retrieve a saved trip requires access to stored application data. The agent can select a trip-search tool, inspect the result, and use the returned information to formulate its response.\n\nThe agent configuration sets a maximum of 20 iterations and enables parsing-error handling. It also uses an LLMOps callback handler for execution monitoring.\n\nThis architecture allows the language model to coordinate application operations while keeping actual database and external-service interactions inside backend functions.\n\n### 1.3.4 Database Layer\n\nRoutAura uses SQLAlchemy ORM models to represent user profiles, saved trips, route stops, trip-launch history, language-model logs, and API usage records. These models define the application's main relational entities and their relationships. Detailed model fields and database structures are described in Part 3."
+  },
+  {
+    "chunk_id": "CH_0006",
+    "chunk_index": 6,
+    "source_part": 1,
+    "source_section": "1.4",
+    "source_sections": [
+      "1.4",
+      "1.4.1",
+      "1.4.2"
+    ],
+    "heading_path": [
+      "Part 1 — Project Overview and System Architecture",
+      "1.4 Retrieval Architecture Overview"
+    ],
+    "included_sections": [
+      "1.4 Retrieval Architecture Overview",
+      "1.4.1 Trip and History Retrieval",
+      "1.4.2 CDL Compliance Retrieval"
+    ],
+    "word_count": 155,
+    "text": "## 1.4 Retrieval Architecture Overview\n\nAn important characteristic of RoutAura is that its different information-retrieval features do not all use the same technology.\n\n### 1.4.1 Trip and History Retrieval\n\nSaved-trip searching inside the agent uses SQL pattern matching.\n\nThe history question-answering service also uses SQL-based retrieval.\n\nThe history service queries trip-history records and related trip information, then uses an LLM to generate a natural-language answer.\n\n### 1.4.2 CDL Compliance Retrieval\n\nThe compliance service uses a separate retrieval architecture.\n\nIt relies on:\n\n- FastEmbed for text embeddings.\n- PostgreSQL pgvector for vector storage and similarity search.\n- A configured similarity threshold.\n- Source metadata associated with indexed document chunks.\n\nThe compliance service defines a similarity threshold of 0.70.\n\nThis system is intended to retrieve relevant passages from professional-driving documentation before generating an answer.\n\nThe distinction is fundamental:\n\n- Trip history: SQL-based retrieval followed by language-model response generation.\n- CDL compliance: Embedding-based retrieval using pgvector followed by grounded response generation."
+  },
+  {
+    "chunk_id": "CH_0007",
+    "chunk_index": 7,
+    "source_part": 2,
+    "source_section": "2.1",
+    "source_sections": [
+      "2.1"
+    ],
+    "heading_path": [
+      "Part 2 — Agent Execution, Tools, Authentication, and LLM Infrastructure",
+      "2.1 The Agent's Role in RoutAura"
+    ],
+    "included_sections": [
+      "2.1 The Agent's Role in RoutAura"
+    ],
+    "word_count": 105,
+    "text": "## 2.1 The Agent's Role in RoutAura\n\nRoutAura uses an agent-based architecture to interpret driver requests and perform route-planning operations. Rather than relying on a single language-model response, the system uses an LLM connected to a collection of backend tools.\n\nThe agent is implemented in `backend/app/agent/core.py` using LangChain's `AgentExecutor` and `create_react_agent`. Its purpose is to translate natural-language requests into sequences of operations, such as resolving locations, retrieving saved trips, modifying an existing route, and checking professional driving compliance information.\n\nThe system defines eight registered tools. The agent selects tools according to the driver's request and the instructions in its system prompt."
+  },
+  {
+    "chunk_id": "CH_0008",
+    "chunk_index": 8,
+    "source_part": 2,
+    "source_section": "2.2",
+    "source_sections": [
+      "2.2",
+      "2.3"
+    ],
+    "heading_path": [
+      "Part 2 — Agent Execution, Tools, Authentication, and LLM Infrastructure"
+    ],
+    "included_sections": [
+      "2.2 The ReAct Agent Architecture",
+      "2.3 The Eight Registered Agent Tools"
+    ],
+    "word_count": 126,
+    "text": "## 2.2 The ReAct Agent Architecture\n\nRoutAura uses the ReAct (Reasoning and Acting) agent pattern. The architecture allows the model to select a tool, receive its result, and continue processing before producing a user-facing response.\n\nThe agent is initialized with:\n\n- A language model obtained through the Groq/Gemini provider manager.\n- Eight registered tools.\n- A system prompt containing routing and compliance procedures.\n- A custom output parser named `RoutAuraOutputParser`.\n- A maximum of 20 agent iterations.\n- Parsing-error handling.\n- A callback handler for LLM operations.\n- Intermediate-step collection.\n\nThe agent returns intermediate tool steps alongside its final response. RoutAura uses these steps to determine which operations were performed and to extract route information.\n\n## 2.3 The Eight Registered Agent Tools\n\nThe following tools are registered in `backend/app/agent/core.py`."
+  },
+  {
+    "chunk_id": "CH_0009",
+    "chunk_index": 9,
+    "source_part": 2,
+    "source_section": "2.3.1",
+    "source_sections": [
+      "2.3.1",
+      "2.3.2"
+    ],
+    "heading_path": [
+      "Part 2 — Agent Execution, Tools, Authentication, and LLM Infrastructure",
+      "2.3 The Eight Registered Agent Tools"
+    ],
+    "included_sections": [
+      "2.3.1 geocode_stop",
+      "2.3.2 search_saved_trips"
+    ],
+    "word_count": 139,
+    "text": "### 2.3.1 geocode_stop\n\nThis tool converts a driver's textual description of a location into geographic information. It accepts a place name, street name, or address description and calls the geocoding service.\n\nA successful result can include latitude, longitude, and a formatted address. If the location cannot be resolved, the tool returns an error so the agent can request a more specific description.\n\nThe tool uses the driver's configured city as geographic context, with Hicksville, New York, as its fallback.\n\n### 2.3.2 search_saved_trips\n\nThis tool searches the authenticated driver's saved trips by name.\n\nIt uses PostgreSQL queries with ILIKE matching and returns up to three matching trips, including their IDs and stop counts. The query is restricted to the current user's trips.\n\nThe tool is intended to identify a saved trip before the agent retrieves its complete details."
+  },
+  {
+    "chunk_id": "CH_0010",
+    "chunk_index": 10,
+    "source_part": 2,
+    "source_section": "2.3.3",
+    "source_sections": [
+      "2.3.3",
+      "2.3.4",
+      "2.3.5"
+    ],
+    "heading_path": [
+      "Part 2 — Agent Execution, Tools, Authentication, and LLM Infrastructure",
+      "2.3 The Eight Registered Agent Tools"
+    ],
+    "included_sections": [
+      "2.3.3 search_trips_by_stop",
+      "2.3.4 get_trip_by_id",
+      "2.3.5 get_recent_history"
+    ],
+    "word_count": 176,
+    "text": "### 2.3.3 search_trips_by_stop\n\nThis tool answers questions about which saved trips contain a particular location.\n\nIt searches stop labels and resolved addresses by joining the trips and stops tables. It also applies simple query normalization, including handling certain plural forms.\n\nThe results are grouped by trip and show the matching trip names and stop labels. The query is restricted to the authenticated user's data.\n\n### 2.3.4 get_trip_by_id\n\nThis tool retrieves the complete details of a saved trip using its integer ID.\n\nIt calls the trip service and returns the trip's name, notes, and ordered stops. Stop information includes position, label, resolved address, coordinates, and notes.\n\nThe tool requires a valid user context and retrieves the trip using both the trip ID and user identity.\n\n### 2.3.5 get_recent_history\n\nThis tool retrieves recent trip-launch history.\n\nIt accepts a number of days to look back, defaulting to seven days. It queries the trip-history records belonging to the current user and orders them by launch time.\n\nThe returned information includes trip IDs, trip names, and launch timestamps."
+  },
+  {
+    "chunk_id": "CH_0011",
+    "chunk_index": 11,
+    "source_part": 2,
+    "source_section": "2.3.6",
+    "source_sections": [
+      "2.3.6",
+      "2.3.7"
+    ],
+    "heading_path": [
+      "Part 2 — Agent Execution, Tools, Authentication, and LLM Infrastructure",
+      "2.3 The Eight Registered Agent Tools"
+    ],
+    "included_sections": [
+      "2.3.6 save_trip",
+      "2.3.7 modify_route"
+    ],
+    "word_count": 178,
+    "text": "### 2.3.6 save_trip\n\nThis tool saves a newly created route to the database.\n\nIt accepts a JSON string containing a trip name and its stops. The input is validated using the project's trip-creation schema before being passed to the trip service.\n\nAn important implementation detail is that the tool attempts to replace coordinates supplied by the language model with the coordinates already stored in the active route context. This helps preserve the original geocoding results rather than relying on coordinates reconstructed by the model.\n\nSaving requires an authenticated user context.\n\n### 2.3.7 modify_route\n\nThis tool modifies an existing active route. Its supported actions are adding, removing, and replacing stops.\n\nThe tool receives structured JSON containing an action, a position, and, when necessary, a location query and optional business name. Positions supplied by the user-facing interface are one-based and are converted to Python's zero-based list indexing.\n\nFor adding or replacing a location, the tool uses the geocoding service. Removing a stop updates the remaining stop positions.\n\nThe tool operates on the active route maintained through request-scoped context."
+  },
+  {
+    "chunk_id": "CH_0012",
+    "chunk_index": 12,
+    "source_part": 2,
+    "source_section": "2.3.8",
+    "source_sections": [
+      "2.3.8"
+    ],
+    "heading_path": [
+      "Part 2 — Agent Execution, Tools, Authentication, and LLM Infrastructure",
+      "2.3 The Eight Registered Agent Tools",
+      "2.3.8 check_compliance"
+    ],
+    "included_sections": [
+      "2.3.8 check_compliance"
+    ],
+    "word_count": 75,
+    "text": "### 2.3.8 check_compliance\n\nThis tool connects the agent to RoutAura's professional driving compliance functionality.\n\nThe system prompt requires the agent to use it for questions concerning CDL requirements, hours of service, inspections, air brakes, railroad crossings, school bus procedures, cargo securement, and other professional-driving safety or legal topics.\n\nIts purpose is to retrieve relevant information from the compliance knowledge base rather than allowing the model to answer such questions solely from its pretrained knowledge."
+  },
+  {
+    "chunk_id": "CH_0013",
+    "chunk_index": 13,
+    "source_part": 2,
+    "source_section": "2.4",
+    "source_sections": [
+      "2.4"
+    ],
+    "heading_path": [
+      "Part 2 — Agent Execution, Tools, Authentication, and LLM Infrastructure",
+      "2.4 How the System Prompt Controls Agent Behaviour"
+    ],
+    "included_sections": [
+      "2.4 How the System Prompt Controls Agent Behaviour"
+    ],
+    "word_count": 181,
+    "text": "## 2.4 How the System Prompt Controls Agent Behaviour\n\nThe agent's instructions are defined in `backend/app/agent/prompts.py`.\n\nThe prompt establishes RoutAura's identity as an AI assistant for bus and delivery drivers. It also defines how the agent should handle different categories of requests.\n\nImportant instructions include:\n\n- Casual conversation: Greetings and short acknowledgements should receive brief responses without unnecessary tool calls.\n- Route creation: Every stop in a new route must be geocoded individually and in order.\n- Saved-trip retrieval: The agent must search for a trip and retrieve its complete details before claiming that it has loaded the trip.\n- Route modification: Existing routes must be modified using the dedicated modification tool.\n- Compliance questions: The compliance tool must be used before answering questions about professional driving rules and safety.\n- Conversation continuity: The agent receives recent conversation history to help interpret short or ambiguous replies.\n- User-facing responses: Internal tool traces and reasoning-format labels must not be exposed to drivers.\n\nThe prompt also instructs the agent not to manually reproduce route lists when the frontend already displays route information through its route-card interface."
+  },
+  {
+    "chunk_id": "CH_0014",
+    "chunk_index": 14,
+    "source_part": 2,
+    "source_section": "2.5",
+    "source_sections": [
+      "2.5"
+    ],
+    "heading_path": [
+      "Part 2 — Agent Execution, Tools, Authentication, and LLM Infrastructure",
+      "2.5 Request Context and Route State"
+    ],
+    "included_sections": [
+      "2.5 Request Context and Route State"
+    ],
+    "word_count": 107,
+    "text": "## 2.5 Request Context and Route State\n\nRoutAura uses Python context variables in `backend/app/agent/tools.py` to provide request-specific information to tools.\n\nThese include:\n\n- `user_id_ctx`, which stores the current user's identity.\n- `user_city_ctx`, which stores the user's geographic context.\n- `active_route_ctx`, which stores the active route's stop information.\n\nBefore executing the agent, `core.py` sets these context variables for the current request. The active route is deep-copied so that modifications do not unintentionally alter the original route snapshot used for comparison.\n\nThis design allows tools to access the appropriate user and route context without requiring every tool call to receive all request information as an explicit argument."
+  },
+  {
+    "chunk_id": "CH_0015",
+    "chunk_index": 15,
+    "source_part": 2,
+    "source_section": "2.6",
+    "source_sections": [
+      "2.6"
+    ],
+    "heading_path": [
+      "Part 2 — Agent Execution, Tools, Authentication, and LLM Infrastructure",
+      "2.6 Route Extraction After Agent Execution"
+    ],
+    "included_sections": [
+      "2.6 Route Extraction After Agent Execution"
+    ],
+    "word_count": 154,
+    "text": "## 2.6 Route Extraction After Agent Execution\n\nThe agent's final text response is not the only output RoutAura needs. The application also needs structured stop information to update the route interface.\n\nAfter execution, `core.py` examines the agent's intermediate tool steps.\n\nThe implementation uses multiple extraction stages:\n\n1. It extracts stops returned by geocoding operations.\n2. If a saved trip was retrieved, its stored stops receive priority.\n3. It checks the active route context for modifications.\n4. If structured route information is still unavailable, it attempts to extract stops from numbered coordinate lines in the response text.\n\nThe implementation also detects certain consecutive geocoding retries so that a refined location query can replace an earlier result rather than being treated as an additional stop.\n\nWhen the route changes and contains at least two stops, RoutAura calls its directions service to calculate route statistics. These statistics are returned as structured response fields for the frontend."
+  },
+  {
+    "chunk_id": "CH_0016",
+    "chunk_index": 16,
+    "source_part": 2,
+    "source_section": "2.7",
+    "source_sections": [
+      "2.7"
+    ],
+    "heading_path": [
+      "Part 2 — Agent Execution, Tools, Authentication, and LLM Infrastructure",
+      "2.7 Authentication and Authorization"
+    ],
+    "included_sections": [
+      "2.7 Authentication and Authorization"
+    ],
+    "word_count": 109,
+    "text": "## 2.7 Authentication and Authorization\n\nRoutAura uses Supabase authentication.\n\nThe authentication dependency is implemented in `backend/app/auth.py`. It obtains a bearer token through FastAPI's OAuth2 security dependency and validates it using:\n\n`supabase.auth.get_user(token)`\n\nIf the token cannot be validated or the authenticated user cannot be retrieved, the dependency returns an HTTP 401 response.\n\nThe same file defines an `admin_required` dependency. It first authenticates the user and then checks the user's role in the `user_profiles` table. Users without the admin role receive an HTTP 403 response.\n\nThis separates authentication (establishing the user's identity) from authorization (checking whether that user has permission to perform a particular operation)."
+  },
+  {
+    "chunk_id": "CH_0017",
+    "chunk_index": 17,
+    "source_part": 2,
+    "source_section": "2.8",
+    "source_sections": [
+      "2.8"
+    ],
+    "heading_path": [
+      "Part 2 — Agent Execution, Tools, Authentication, and LLM Infrastructure",
+      "2.8 User Data Isolation"
+    ],
+    "included_sections": [
+      "2.8 User Data Isolation"
+    ],
+    "word_count": 110,
+    "text": "## 2.8 User Data Isolation\n\nRoutAura applies user-specific filtering in its trip-related tools.\n\nFor example, saved-trip searches filter using the current user's ID. Searches for stops join the trips and stops tables but still restrict results to trips owned by that user. Retrieving a trip also passes the user ID into the trip service.\n\nThe agent's user context is populated from the authenticated request. The system also retrieves the user's profile, saved-trip information, and recent history to provide contextual information to the language model.\n\nThis is important because RoutAura is designed for multiple drivers. A driver's saved routes and history should not be treated as shared information across all users."
+  },
+  {
+    "chunk_id": "CH_0018",
+    "chunk_index": 18,
+    "source_part": 2,
+    "source_section": "2.9",
+    "source_sections": [
+      "2.9"
+    ],
+    "heading_path": [
+      "Part 2 — Agent Execution, Tools, Authentication, and LLM Infrastructure",
+      "2.9 Authenticated Chat and Public Demo"
+    ],
+    "included_sections": [
+      "2.9 Authenticated Chat and Public Demo"
+    ],
+    "word_count": 152,
+    "text": "## 2.9 Authenticated Chat and Public Demo\n\nThe agent API is implemented in `backend/app/routers/agent.py`.\n\nThe authenticated endpoint is:\n\n`POST /api/v1/agent/chat`\n\nIt requires a valid authenticated user, applies a rate limit of 100 requests per hour, and checks the incoming message through the moderation service. It then retrieves the user's location context and calls the agent with the user's conversation history and active route.\n\nThe same router provides:\n\n`POST /api/v1/agent/demo-chat`\n\nThis endpoint does not require authentication. Instead, it applies an in-memory rate limit of 10 requests per IP address per hour. It also applies message moderation.\n\nThe demo uses a default geographic context of Hicksville, New York. It is designed to let visitors try route planning without providing the full functionality of a registered account. The endpoint intercepts responses indicating that a trip was saved and asks the visitor to create an account."
+  },
+  {
+    "chunk_id": "CH_0019",
+    "chunk_index": 19,
+    "source_part": 2,
+    "source_section": "2.10",
+    "source_sections": [
+      "2.10"
+    ],
+    "heading_path": [
+      "Part 2 — Agent Execution, Tools, Authentication, and LLM Infrastructure",
+      "2.10 Language Model Provider Management"
+    ],
+    "included_sections": [
+      "2.10 Language Model Provider Management"
+    ],
+    "word_count": 151,
+    "text": "## 2.10 Language Model Provider Management\n\nRoutAura implements an LLM provider manager in `backend/app/services/groq_client.py`.\n\nThe `LLMKeyRotator` class manages configured Groq and Gemini API keys. Groq is the primary provider tier, while Gemini acts as a fallback provider.\n\nThe manager maintains a list of candidate Groq chat models and attempts to retrieve the currently available models from the Groq API when possible. It filters out utility models and prioritizes selected chat models.\n\nWhen a provider/model combination encounters a recognized rate-limit, capacity, or related service error, the manager marks that combination as temporarily exhausted and attempts another available combination.\n\nThe implementation uses a 60-second cooldown for exhausted combinations. Gemini fallback uses the configured model identifier `gemini-2.0-flash-lite`.\n\nThis approach is intended to improve service continuity when an individual API key or model becomes temporarily unavailable. It does not guarantee uninterrupted service if all configured provider combinations are exhausted."
+  },
+  {
+    "chunk_id": "CH_0020",
+    "chunk_index": 20,
+    "source_part": 3,
+    "source_section": "3.1",
+    "source_sections": [
+      "3.1",
+      "3.2"
+    ],
+    "heading_path": [
+      "Part 3 — Compliance Retrieval, Embeddings, Database Architecture, and Backend Services"
+    ],
+    "included_sections": [
+      "3.1 Overview of RoutAura's Retrieval Systems",
+      "3.2 The CDL Compliance Knowledge Base"
+    ],
+    "word_count": 200,
+    "text": "## 3.1 Overview of RoutAura's Retrieval Systems\n\nRoutAura uses different retrieval approaches for different types of information. The distinction is important because the application does not rely on one universal retrieval-augmented generation (RAG) pipeline.\n\nThe main retrieval-related capabilities are:\n\n1. CDL compliance retrieval, which uses text embeddings and PostgreSQL's pgvector extension.\n2. Driver trip-history question answering, which currently retrieves structured information using SQL queries.\n3. Saved-trip and stop searching, which uses SQL text matching.\n\nThese approaches serve different purposes. Compliance retrieval is designed to find relevant passages in official driving documents, while trip-history retrieval works with structured records belonging to an individual driver.\n\n## 3.2 The CDL Compliance Knowledge Base\n\nRoutAura includes a compliance assistant intended to help professional drivers find information about commercial driving rules and procedures.\n\nThe implementation is located primarily in:\n\n- `backend/app/services/compliance_service.py`\n- `backend/app/services/vector_service.py`\n\nThe compliance system is designed to retrieve information from stored documents rather than relying exclusively on the language model's pretrained knowledge.\n\nIts subject areas include CDL requirements, inspections, air brakes, hours of service, railroad crossings, school bus procedures, emergency procedures, and cargo securement.\n\nThe agent prompt requires compliance-related questions to pass through the dedicated `check_compliance` tool."
+  },
+  {
+    "chunk_id": "CH_0021",
+    "chunk_index": 21,
+    "source_part": 3,
+    "source_section": "3.3",
+    "source_sections": [
+      "3.3"
+    ],
+    "heading_path": [
+      "Part 3 — Compliance Retrieval, Embeddings, Database Architecture, and Backend Services",
+      "3.3 Document Ingestion and Text Chunking"
+    ],
+    "included_sections": [
+      "3.3 Document Ingestion and Text Chunking"
+    ],
+    "word_count": 175,
+    "text": "## 3.3 Document Ingestion and Text Chunking\n\nThe compliance ingestion function is named `ingest_document`.\n\nIt accepts a PDF file path, jurisdiction, source name, document type, and database session.\n\nThe process has several stages:\n\n1. Duplicate check: The system checks whether chunks from the same source and jurisdiction already exist in `compliance_chunks`.\n2. PDF extraction: The pypdf library extracts text from individual PDF pages.\n3. Text splitting: Extracted page text is divided into smaller chunks.\n4. Embedding generation: Each chunk is converted into a numerical vector.\n5. Database insertion: The original text and associated metadata are stored in PostgreSQL.\n\nThe text splitter uses a chunk size of 512 characters and an overlap of 50 characters. It prioritizes paragraph breaks, line breaks, sentence boundaries, and spaces when dividing text.\n\nThe overlap helps preserve some contextual continuity between neighboring chunks.\n\nEach stored chunk includes fields for jurisdiction, source, chapter, section, page number, document type, and state.\n\nThe implementation currently assigns `None` to chapter and section during this ingestion process, while retaining the page number and other supplied metadata."
+  },
+  {
+    "chunk_id": "CH_0022",
+    "chunk_index": 22,
+    "source_part": 3,
+    "source_section": "3.4",
+    "source_sections": [
+      "3.4"
+    ],
+    "heading_path": [
+      "Part 3 — Compliance Retrieval, Embeddings, Database Architecture, and Backend Services",
+      "3.4 Embedding Generation"
+    ],
+    "included_sections": [
+      "3.4 Embedding Generation"
+    ],
+    "word_count": 99,
+    "text": "## 3.4 Embedding Generation\n\nRoutAura's vector service initializes the FastEmbed library with the model:\n\n`BAAI/bge-small-en-v1.5`\n\nThe `embed()` function accepts a text string and returns its numerical embedding as a list of floating-point values.\n\nDuring compliance ingestion, the source name is prefixed to the chunk text before embedding. The original chunk content is stored separately in the database.\n\nThe same embedding function is used to convert a driver's compliance question into a vector during retrieval.\n\nThis allows the system to compare a question with stored document chunks based on semantic similarity rather than requiring an exact keyword match."
+  },
+  {
+    "chunk_id": "CH_0023",
+    "chunk_index": 23,
+    "source_part": 3,
+    "source_section": "3.5",
+    "source_sections": [
+      "3.5"
+    ],
+    "heading_path": [
+      "Part 3 — Compliance Retrieval, Embeddings, Database Architecture, and Backend Services",
+      "3.5 PostgreSQL and pgvector Storage"
+    ],
+    "included_sections": [
+      "3.5 PostgreSQL and pgvector Storage"
+    ],
+    "word_count": 126,
+    "text": "## 3.5 PostgreSQL and pgvector Storage\n\nThe repository includes a migration named `002_pgvector.sql`.\n\nIt enables PostgreSQL's vector extension and creates two vector-related tables:\n\n- `trip_history_vectors`\n- `compliance_chunks`\n\nThe `compliance_chunks` table stores the compliance document text, its embedding, and associated metadata.\n\nAlthough the database migration creates a `trip_history_vectors` table, the current trip-history question-answering function retrieves information through SQL queries rather than vector similarity search. Whether the `trip_history_vectors` table is actively used elsewhere in the application remains unverified.\n\nThe embedding column is defined as `vector(384)`, matching the dimensionality expected by the configured embedding model.\n\nThe migration also creates an IVFFlat index using cosine-distance operations. This index is intended to support efficient similarity searches over stored embeddings.\n\nThe database therefore combines ordinary relational fields with vector representations of text."
+  },
+  {
+    "chunk_id": "CH_0024",
+    "chunk_index": 24,
+    "source_part": 3,
+    "source_section": "3.6",
+    "source_sections": [
+      "3.6"
+    ],
+    "heading_path": [
+      "Part 3 — Compliance Retrieval, Embeddings, Database Architecture, and Backend Services",
+      "3.6 Compliance Question Retrieval"
+    ],
+    "included_sections": [
+      "3.6 Compliance Question Retrieval"
+    ],
+    "word_count": 194,
+    "text": "## 3.6 Compliance Question Retrieval\n\nThe compliance retrieval function is named `query_compliance`.\n\nIts process is:\n\n1. Receive the driver's question and state.\n2. Generate an embedding for the question.\n3. Normalize the state to uppercase.\n4. Search the `compliance_chunks` table using vector distance.\n5. Include federal, general, and matching state-specific records.\n6. Retrieve up to five relevant chunks by default.\n7. Calculate similarity using one minus cosine distance.\n8. Compare the best result with the configured confidence threshold.\n9. Return either relevant source context or a message explaining that a specific answer could not be found.\n\nThe default similarity threshold is 0.70.\n\nIf no results are found, or the best result falls below the threshold, the system returns a message directing the driver to consult a supervisor or the official CDL manual.\n\nWhen suitable results are found, the service formats the retrieved passages with source information. Available citation metadata includes the source document and page number. Although the database supports chapter and section fields, the current ingestion process assigns `None` to both fields.\n\nThe returned context instructs the language model to answer using the official manual material and finish with a source citation."
+  },
+  {
+    "chunk_id": "CH_0025",
+    "chunk_index": 25,
+    "source_part": 3,
+    "source_section": "3.7",
+    "source_sections": [
+      "3.7"
+    ],
+    "heading_path": [
+      "Part 3 — Compliance Retrieval, Embeddings, Database Architecture, and Backend Services",
+      "3.7 Why Compliance Retrieval Uses a Confidence Threshold"
+    ],
+    "included_sections": [
+      "3.7 Why Compliance Retrieval Uses a Confidence Threshold"
+    ],
+    "word_count": 116,
+    "text": "## 3.7 Why Compliance Retrieval Uses a Confidence Threshold\n\nThe compliance system deals with information that can affect professional driving safety and legal responsibilities.\n\nA retrieval system should not automatically treat every nearest-neighbor result as a reliable answer.\n\nRoutAura therefore applies a similarity threshold before returning document context for an answer.\n\nThis is a retrieval-confidence safeguard, not a guarantee that every returned answer is legally complete or correct. The similarity score measures how closely the embedding of the question matches stored text; it does not independently verify the legal interpretation of the retrieved passage.\n\nIf the system cannot find sufficiently relevant material, it is designed to communicate that limitation rather than inventing an answer from memory."
+  },
+  {
+    "chunk_id": "CH_0026",
+    "chunk_index": 26,
+    "source_part": 3,
+    "source_section": "3.8",
+    "source_sections": [
+      "3.8"
+    ],
+    "heading_path": [
+      "Part 3 — Compliance Retrieval, Embeddings, Database Architecture, and Backend Services",
+      "3.8 Driver Trip-History Question Answering"
+    ],
+    "included_sections": [
+      "3.8 Driver Trip-History Question Answering"
+    ],
+    "word_count": 177,
+    "text": "## 3.8 Driver Trip-History Question Answering\n\nRoutAura also supports questions about a driver's previous trips and saved routes.\n\nThe implementation is in `backend/app/services/rag_service.py`, particularly the `answer_history_question` function.\n\nDespite being described as a RAG pipeline, the current implementation retrieves its context using ordinary SQL queries rather than vector similarity search.\n\nIt retrieves:\n\n- Up to the latest 20 trip-history records belonging to the user.\n- The names of the user's saved trips.\n- Trip names, launch dates, and recorded stop labels.\n- Available mileage information.\n\nThe service converts these records into a textual context containing driver statistics, saved routes, and recent trip history.\n\nIt then sends the context and question to the configured language model through the provider manager.\n\nThe system prompt instructs the model to answer using only the supplied context. If the information is unavailable, the model should say so.\n\nThe response includes a `sources_used` count based on the number of retrieved history records.\n\nThis design gives the language model access to relevant structured driver information without requiring a semantic vector search for every history question."
+  },
+  {
+    "chunk_id": "CH_0027",
+    "chunk_index": 27,
+    "source_part": 3,
+    "source_section": "3.9",
+    "source_sections": [
+      "3.9",
+      "3.10",
+      "3.10.1",
+      "3.10.2"
+    ],
+    "heading_path": [
+      "Part 3 — Compliance Retrieval, Embeddings, Database Architecture, and Backend Services"
+    ],
+    "included_sections": [
+      "3.9 Important Difference Between the Two Retrieval Systems",
+      "3.10 Database Architecture",
+      "3.10.1 UserProfile",
+      "3.10.2 Trip"
+    ],
+    "word_count": 173,
+    "text": "## 3.9 Important Difference Between the Two Retrieval Systems\n\nThe compliance assistant and trip-history question-answering service should not be described as identical RAG implementations.\n\n**CDL Compliance**\n\n- Main data: Compliance document chunks.\n- Retrieval method: Vector similarity.\n- Embeddings: Yes.\n- Storage: PostgreSQL with pgvector.\n- Context: Retrieved manual passages.\n- Main purpose: Find relevant driving rules.\n\n**Trip-History Q&A**\n\n- Main data: Driver trip records.\n- Retrieval method: SQL queries.\n- Embeddings: Not used in the current retrieval function.\n- Storage: Relational trip-history tables.\n- Context: Saved routes and history records.\n- Main purpose: Answer questions about past trips.\n\n## 3.10 Database Architecture\n\nRoutAura uses relational database models defined in `backend/app/models.py`.\n\nThe current ORM models include UserProfile, Trip, Stop, TripHistory, LLMLog, and ApiUsage.\n\n### 3.10.1 UserProfile\n\nStores profile information associated with an authenticated user, including:\n\n- User identity\n- First and last name\n- Birthday\n- City\n- State\n- ZIP code\n- Full location\n- Account role\n\n### 3.10.2 Trip\n\nStores saved route information, including:\n\n- Trip ID\n- User ID\n- Name\n- Notes\n- Creation and update timestamps\n- Last-used timestamp\n- Usage count\n- Relationship to route stops and trip history"
+  },
+  {
+    "chunk_id": "CH_0028",
+    "chunk_index": 28,
+    "source_part": 3,
+    "source_section": "3.10.3",
+    "source_sections": [
+      "3.10.3",
+      "3.10.4",
+      "3.10.5",
+      "3.10.6"
+    ],
+    "heading_path": [
+      "Part 3 — Compliance Retrieval, Embeddings, Database Architecture, and Backend Services",
+      "3.10 Database Architecture"
+    ],
+    "included_sections": [
+      "3.10.3 Stop",
+      "3.10.4 TripHistory",
+      "3.10.5 LLMLog",
+      "3.10.6 ApiUsage"
+    ],
+    "word_count": 121,
+    "text": "### 3.10.3 Stop\n\nRepresents an individual location within a trip. It stores:\n\n- Stop ID\n- Trip ID\n- User ID\n- Position\n- Label\n- Resolved address\n- Latitude and longitude\n- Optional note\n\nStops are associated with trips and ordered by their position.\n\n### 3.10.4 TripHistory\n\nStores records of launched trips. Its fields include:\n\n- User ID\n- Optional trip ID\n- Trip name\n- Original input\n- JSON representation of stops\n- Launch timestamp\n- Total mileage\n\n### 3.10.5 LLMLog\n\nStores information about language-model operations, including:\n\n- Model identifier\n- Prompt version\n- Input and output token counts\n- Latency\n- Success status\n- Error message\n- Optional user and run identifiers\n\n### 3.10.6 ApiUsage\n\nTracks API request counts by API name and date. The geocoding service uses this model to track its daily request quota."
+  },
+  {
+    "chunk_id": "CH_0029",
+    "chunk_index": 29,
+    "source_part": 3,
+    "source_section": "3.11",
+    "source_sections": [
+      "3.11"
+    ],
+    "heading_path": [
+      "Part 3 — Compliance Retrieval, Embeddings, Database Architecture, and Backend Services",
+      "3.11 Trip Creation and Management"
+    ],
+    "included_sections": [
+      "3.11 Trip Creation and Management"
+    ],
+    "word_count": 128,
+    "text": "## 3.11 Trip Creation and Management\n\nThe trip service is implemented in `backend/app/services/trips_service.py`.\n\nIts main responsibilities include creating, retrieving, listing, updating, deleting, and launching trips.\n\nTrip creation begins by inserting a trip record and then creating its associated stop records.\n\nTrip retrieval filters by both trip ID and user ID. Listing trips similarly restricts results to the current user and orders them by creation date.\n\nUpdating a trip can change its name, notes, or stops. When stops are replaced, the service removes the old stop records and creates new ones.\n\nDeleting a trip removes the trip and its associated stop records.\n\nLaunching a trip creates a history snapshot, updates the trip's last-used timestamp and usage count, and attempts to calculate the route's total mileage."
+  },
+  {
+    "chunk_id": "CH_0030",
+    "chunk_index": 30,
+    "source_part": 3,
+    "source_section": "3.12",
+    "source_sections": [
+      "3.12"
+    ],
+    "heading_path": [
+      "Part 3 — Compliance Retrieval, Embeddings, Database Architecture, and Backend Services",
+      "3.12 Trip Launch History"
+    ],
+    "included_sections": [
+      "3.12 Trip Launch History"
+    ],
+    "word_count": 87,
+    "text": "## 3.12 Trip Launch History\n\nWhen a driver launches a saved trip, the trip service creates a TripHistory record.\n\nThe system captures a snapshot of the stops as JSON. This preserves information about the route at the time it was launched, including labels, resolved addresses, coordinates, positions, and notes.\n\nThe trip service then calls the directions service to calculate total mileage. If mileage calculation fails, the history record receives a value of 0.0.\n\nThe resulting history record can later be used by the trip-history question-answering service."
+  },
+  {
+    "chunk_id": "CH_0031",
+    "chunk_index": 31,
+    "source_part": 3,
+    "source_section": "3.13",
+    "source_sections": [
+      "3.13"
+    ],
+    "heading_path": [
+      "Part 3 — Compliance Retrieval, Embeddings, Database Architecture, and Backend Services",
+      "3.13 Geocoding Service"
+    ],
+    "included_sections": [
+      "3.13 Geocoding Service"
+    ],
+    "word_count": 129,
+    "text": "## 3.13 Geocoding Service\n\nRoutAura uses Google's Geocoding API through `backend/app/services/geocoding_service.py`.\n\nThe service accepts a textual location description and a user's geographic context.\n\nIt attempts to resolve the description into geographic coordinates and a formatted address.\n\nThe implementation includes a mapping of US states and their abbreviations. If a state is explicitly included in a location query, the service can use that state as the geographic bias instead of the user's registered location.\n\nFor ordinary local queries, it uses the user's configured city and state as geographic context.\n\nThe service also includes:\n\n- Empty-query validation.\n- Google Maps API key validation.\n- HTTP request error handling.\n- Daily usage tracking.\n- A configured daily geocoding request limit of 1,300.\n\nThese mechanisms help control API usage and reduce unnecessary requests."
+  },
+  {
+    "chunk_id": "CH_0032",
+    "chunk_index": 32,
+    "source_part": 3,
+    "source_section": "3.14",
+    "source_sections": [
+      "3.14"
+    ],
+    "heading_path": [
+      "Part 3 — Compliance Retrieval, Embeddings, Database Architecture, and Backend Services",
+      "3.14 Directions and Route Statistics"
+    ],
+    "included_sections": [
+      "3.14 Directions and Route Statistics"
+    ],
+    "word_count": 130,
+    "text": "## 3.14 Directions and Route Statistics\n\nThe directions service is implemented in `backend/app/services/directions_service.py`.\n\nIt uses Google's Directions API to calculate route distance and duration.\n\nThe `calculate_route_stats` function accepts a list of stops containing latitude and longitude values. The first stop is treated as the origin, the last as the destination, and intermediate stops are supplied as waypoints.\n\nWhen the API returns a successful result, the service adds the distance and duration values from all route legs.\n\nIt returns distance in miles and duration in minutes. If there are fewer than two stops or the API request fails, it returns N/A values.\n\nThe service also provides `calculate_route_miles`, which returns the total distance in miles as a numerical value. This function is used when recording trip-launch history."
+  },
+  {
+    "chunk_id": "CH_0033",
+    "chunk_index": 33,
+    "source_part": 4,
+    "source_section": "4.1",
+    "source_sections": [
+      "4.1",
+      "4.2"
+    ],
+    "heading_path": [
+      "Part 4 — Frontend Architecture, Driver Experience, and Application Integration"
+    ],
+    "included_sections": [
+      "4.1 Overview of the Frontend",
+      "4.2 Main Application Screens"
+    ],
+    "word_count": 181,
+    "text": "## 4.1 Overview of the Frontend\n\nRoutAura's frontend is a web application designed to make route planning conversational and accessible to professional drivers.\n\nThe frontend is implemented using React 18 and Vite. It uses Tailwind CSS for styling, React Router for navigation, Zustand for client-side state management, and Axios for communication with the backend.\n\nThe application is designed as a Progressive Web App (PWA), with a responsive interface that supports both mobile and desktop layouts.\n\nThe main frontend technologies include:\n\n- React 18: Builds the application's interactive user interface.\n- Vite: Provides the frontend development and production build environment.\n- Tailwind CSS: Handles responsive styling and interface design.\n- React Router: Manages navigation between application screens.\n- Zustand: Maintains authentication, chat, trip, and notification state.\n- Axios: Handles HTTP communication with the FastAPI backend.\n- Leaflet and React-Leaflet: Display interactive route maps.\n- Recharts: Supports graphical driving analytics.\n- Supabase JavaScript Client: Manages authentication sessions in the browser.\n\nThe frontend source code is organized under `frontend/src`, with separate directories for screens, reusable components, API functions, stores, and utilities.\n\n## 4.2 Main Application Screens\n\nThe application provides several primary screens."
+  },
+  {
+    "chunk_id": "CH_0034",
+    "chunk_index": 34,
+    "source_part": 4,
+    "source_section": "4.2.1",
+    "source_sections": [
+      "4.2.1",
+      "4.2.2"
+    ],
+    "heading_path": [
+      "Part 4 — Frontend Architecture, Driver Experience, and Application Integration",
+      "4.2 Main Application Screens"
+    ],
+    "included_sections": [
+      "4.2.1 Home Screen",
+      "4.2.2 Chat Screen"
+    ],
+    "word_count": 179,
+    "text": "### 4.2.1 Home Screen\n\nThe home screen acts as the driver's dashboard. It displays a personalized greeting, a prominent action for planning a new route, and information about previously saved trips.\n\nIt also calculates simple activity summaries from the available trip data, such as the number of saved stops and trips used during the previous week.\n\nThe home screen provides a starting point for accessing the main application features.\n\n### 4.2.2 Chat Screen\n\nThe chat screen is the primary interface for interacting with RoutAura's AI agent.\n\nDrivers can enter natural-language instructions such as:\n\n- \"Take me to the depot, then the school.\"\n- \"Find my usual Monday route.\"\n- \"Add the warehouse as the final stop.\"\n- \"What did I drive last week?\"\n\nThe interface displays user messages and assistant responses as separate message bubbles.\n\nIt also includes suggested prompts to help drivers understand the types of requests the agent can process.\n\nWhen the backend returns a route containing at least two stops, the frontend can display route information alongside the assistant's response and provide an option to preview the route."
+  },
+  {
+    "chunk_id": "CH_0035",
+    "chunk_index": 35,
+    "source_part": 4,
+    "source_section": "4.2.3",
+    "source_sections": [
+      "4.2.3",
+      "4.2.4"
+    ],
+    "heading_path": [
+      "Part 4 — Frontend Architecture, Driver Experience, and Application Integration",
+      "4.2 Main Application Screens"
+    ],
+    "included_sections": [
+      "4.2.3 Route Preview Screen",
+      "4.2.4 Trips Screen"
+    ],
+    "word_count": 147,
+    "text": "### 4.2.3 Route Preview Screen\n\nThe preview screen displays the proposed route before the driver saves or launches it.\n\nIt combines a map with an ordered list of stops. Drivers can inspect the route, reorder stops, and remove stops.\n\nThe screen also supports saving a route or updating an existing trip when the preview was opened from an existing saved trip.\n\n### 4.2.4 Trips Screen\n\nThe trips screen provides access to previously saved routes.\n\nDrivers can inspect saved trip names, stop counts, and last-used dates. They can also open a trip, delete it, or launch its navigation directions.\n\nThe screen includes a search interface for locating saved routes.\n\nThe saved-route search bar uses local, case-insensitive substring matching against trip names and serialized stop information through the Zustand trip store. Despite the component's name, `SemanticSearchBar`, this frontend search does not use embeddings or semantic vector retrieval."
+  },
+  {
+    "chunk_id": "CH_0036",
+    "chunk_index": 36,
+    "source_part": 4,
+    "source_section": "4.2.5",
+    "source_sections": [
+      "4.2.5",
+      "4.2.6",
+      "4.2.7"
+    ],
+    "heading_path": [
+      "Part 4 — Frontend Architecture, Driver Experience, and Application Integration",
+      "4.2 Main Application Screens"
+    ],
+    "included_sections": [
+      "4.2.5 History Screen",
+      "4.2.6 Statistics Screen",
+      "4.2.7 Account and Authentication Screens"
+    ],
+    "word_count": 122,
+    "text": "### 4.2.5 History Screen\n\nThe history screen displays previously recorded trips and includes a question-answering interface for asking natural-language questions about driving history.\n\nExample questions include:\n\n- \"What route did I do last Friday?\"\n- \"Have I been to Oak Avenue?\"\n- \"How many stops does my morning run have?\"\n- \"What was my most recent trip?\"\n\nThe frontend sends these questions to the backend's `/api/v1/rag/query` endpoint.\n\n### 4.2.6 Statistics Screen\n\nThe statistics screen provides a graphical view of driving-related information. The frontend includes Recharts for displaying analytics.\n\n### 4.2.7 Account and Authentication Screens\n\nThe application also provides login, registration, account management, profile completion, and authentication callback screens.\n\nAn administrator dashboard is available to users whose account role is admin."
+  },
+  {
+    "chunk_id": "CH_0037",
+    "chunk_index": 37,
+    "source_part": 4,
+    "source_section": "4.3",
+    "source_sections": [
+      "4.3"
+    ],
+    "heading_path": [
+      "Part 4 — Frontend Architecture, Driver Experience, and Application Integration",
+      "4.3 Frontend State Management"
+    ],
+    "included_sections": [
+      "4.3 Frontend State Management"
+    ],
+    "word_count": 105,
+    "text": "## 4.3 Frontend State Management\n\nRoutAura uses Zustand to maintain shared application state.\n\nThe frontend uses the following Zustand stores:\n\n- `authStore.js`\n- `chatStore.js`\n- `tripStore.js`\n- `toastStore.js`\n\nThe authentication store manages the current user and authentication-related state.\n\nThe chat store manages conversation messages, conversation history, loading state, errors, pending route stops, and the most recently generated route.\n\nThe trip store manages saved trips, the currently selected trip, trip history, search results, and loading or error states.\n\nThe toast store provides application-wide notifications.\n\nUsing shared stores allows different screens and components to access application state without passing every value through multiple layers of React components."
+  },
+  {
+    "chunk_id": "CH_0038",
+    "chunk_index": 38,
+    "source_part": 4,
+    "source_section": "4.4",
+    "source_sections": [
+      "4.4"
+    ],
+    "heading_path": [
+      "Part 4 — Frontend Architecture, Driver Experience, and Application Integration",
+      "4.4 Conversational Chat Workflow"
+    ],
+    "included_sections": [
+      "4.4 Conversational Chat Workflow"
+    ],
+    "word_count": 190,
+    "text": "## 4.4 Conversational Chat Workflow\n\nThe main conversational workflow is implemented through `ChatScreen.jsx`, `ChatInput.jsx`, and `chatStore.js`.\n\nThe process begins when the driver enters a message in the chat input.\n\nThe chat input component:\n\n1. Reads the driver's text.\n2. Removes unnecessary whitespace.\n3. Prevents empty messages from being submitted.\n4. Calls the chat store's message-sending function.\n5. Clears the input after submission.\n\nThe chat store then adds the user message to the conversation and sends a request through the centralized API client.\n\nThe request includes:\n\n- The new message.\n- Previous conversation messages.\n- The current route, if one exists.\n- A browser-session identifier.\n\nThe backend processes the request using the LangChain agent described in Part 2.\n\nWhen the response arrives, the frontend extracts the assistant's reply, route stops, distance, duration, and confirmation information.\n\nIf the backend returns a route requiring confirmation, the frontend avoids displaying it as a finalized route card.\n\nIf the backend returns a valid route containing at least two stops, the frontend stores it as the latest route and makes it available for preview.\n\nThis design separates the conversational interface from the backend reasoning and route-processing logic."
+  },
+  {
+    "chunk_id": "CH_0039",
+    "chunk_index": 39,
+    "source_part": 4,
+    "source_section": "4.5",
+    "source_sections": [
+      "4.5"
+    ],
+    "heading_path": [
+      "Part 4 — Frontend Architecture, Driver Experience, and Application Integration",
+      "4.5 Conversation History and Current Route Context"
+    ],
+    "included_sections": [
+      "4.5 Conversation History and Current Route Context"
+    ],
+    "word_count": 151,
+    "text": "## 4.5 Conversation History and Current Route Context\n\nThe chat store maintains two related forms of conversation information.\n\nThe first is the message list used to render the visible conversation.\n\nThe second is the conversation history sent to the backend, represented as role-and-content messages.\n\nThe chat store also maintains the most recently generated route.\n\nWhen another message is submitted, the frontend sends the current route to the backend as `current_route`.\n\nThis is important for conversational route modifications.\n\nFor example, after a driver requests a route from a depot to a school, they may ask the agent to add a warehouse as another stop.\n\nThe frontend can provide the existing route as context so that the backend can modify the current route instead of treating the new instruction as an unrelated request.\n\nThe chat store also generates a stable session identifier for the browser session and includes it in authenticated agent requests."
+  },
+  {
+    "chunk_id": "CH_0040",
+    "chunk_index": 40,
+    "source_part": 4,
+    "source_section": "4.6",
+    "source_sections": [
+      "4.6"
+    ],
+    "heading_path": [
+      "Part 4 — Frontend Architecture, Driver Experience, and Application Integration",
+      "4.6 Voice Input and Speech Transcription"
+    ],
+    "included_sections": [
+      "4.6 Voice Input and Speech Transcription"
+    ],
+    "word_count": 195,
+    "text": "## 4.6 Voice Input and Speech Transcription\n\nRoutAura supports voice input through a microphone button integrated into the chat input.\n\nThe implementation is located in:\n\n- `frontend/src/components/VoiceInputButton.jsx`\n- `backend/app/routers/voice.py`\n\nThe browser uses the MediaRecorder API to capture audio from the driver's microphone.\n\nThe frontend requests microphone access through `navigator.mediaDevices.getUserMedia()`.\n\nIt then records audio and collects the resulting audio chunks.\n\nWhen recording stops, the frontend:\n\n1. Stops the microphone tracks.\n2. Combines the recorded audio chunks into a Blob.\n3. Sends the audio to the backend transcription endpoint.\n4. Receives the transcribed text.\n5. Inserts the transcription into the chat input.\n\nThe backend endpoint is:\n\n`POST /api/v1/voice/transcribe`\n\nThe endpoint uses Groq's Whisper integration with the model `whisper-large-v3`.\n\nIt temporarily writes the uploaded audio to a file, submits the file for transcription, and returns the recognized text.\n\nThe temporary file is deleted in the cleanup stage.\n\nVoice input therefore acts as an alternative way to provide the same natural-language instructions supported by the text chat interface. It does not independently create or modify a route; the resulting transcription must still be submitted to the conversational agent."
+  },
+  {
+    "chunk_id": "CH_0041",
+    "chunk_index": 41,
+    "source_part": 4,
+    "source_section": "4.7",
+    "source_sections": [
+      "4.7"
+    ],
+    "heading_path": [
+      "Part 4 — Frontend Architecture, Driver Experience, and Application Integration",
+      "4.7 City Autocomplete and Location Selection"
+    ],
+    "included_sections": [
+      "4.7 City Autocomplete and Location Selection"
+    ],
+    "word_count": 141,
+    "text": "## 4.7 City Autocomplete and Location Selection\n\nRoutAura includes a city autocomplete component to help users enter their geographic information.\n\nThe frontend component communicates with:\n\n`GET /api/v1/places/autocomplete`\n\nThe backend acts as a proxy for Google's Places Autocomplete API.\n\nIt accepts a city query and an optional US state abbreviation.\n\nThe backend:\n\n1. Validates the input length.\n2. Retrieves the Google Maps API key from server-side configuration.\n3. Requests city predictions from Google.\n4. Applies geographic bias using the selected state's approximate center.\n5. Filters predictions to the selected state when a state is supplied.\n6. Returns up to five matching city predictions.\n\nThe response contains the city name, formatted description, and Google Place ID.\n\nThis approach helps users select a city while keeping the Google Maps API key on the backend rather than exposing it in the browser."
+  },
+  {
+    "chunk_id": "CH_0042",
+    "chunk_index": 42,
+    "source_part": 4,
+    "source_section": "4.8",
+    "source_sections": [
+      "4.8"
+    ],
+    "heading_path": [
+      "Part 4 — Frontend Architecture, Driver Experience, and Application Integration",
+      "4.8 Route Visualization"
+    ],
+    "included_sections": [
+      "4.8 Route Visualization"
+    ],
+    "word_count": 109,
+    "text": "## 4.8 Route Visualization\n\nRoutAura uses Leaflet and React-Leaflet to display route previews.\n\nThe main implementation is located in `frontend/src/components/MapPreview.jsx`.\n\nThe component receives an ordered list of stops containing geographic coordinates.\n\nIt displays:\n\n- A numbered marker for each stop.\n- A popup containing the stop label and resolved address.\n- A polyline connecting the stops in their supplied order.\n- An automatically adjusted map view that attempts to include all stops.\n\nThe map uses OpenStreetMap tiles.\n\nThe route preview is a visual representation of the ordered stops. The polyline connects the stop coordinates directly; it should not be confused with a road-by-road navigation route calculated by Google Directions."
+  },
+  {
+    "chunk_id": "CH_0043",
+    "chunk_index": 43,
+    "source_part": 4,
+    "source_section": "4.9",
+    "source_sections": [
+      "4.9",
+      "4.10"
+    ],
+    "heading_path": [
+      "Part 4 — Frontend Architecture, Driver Experience, and Application Integration"
+    ],
+    "included_sections": [
+      "4.9 Editing and Reordering Stops",
+      "4.10 Saving Trips"
+    ],
+    "word_count": 191,
+    "text": "## 4.9 Editing and Reordering Stops\n\nThe route preview screen allows drivers to modify the proposed route before saving it.\n\nThe `StopList.jsx` component uses react-beautiful-dnd to support drag-and-drop reordering.\n\nWhen a driver changes the order:\n\n1. The frontend identifies the moved stop.\n2. It inserts the stop at its new position.\n3. It updates the position field for each stop.\n4. It updates the route state in the preview screen.\n\nDrivers can also remove individual stops.\n\nThis gives drivers direct control over the proposed route instead of requiring every adjustment to be made conversationally.\n\n## 4.10 Saving Trips\n\nThe `SaveTripModal.jsx` component provides the interface for saving a route.\n\nIt allows the driver to enter a trip name and optional notes.\n\nThe frontend constructs a trip object containing:\n\n- Trip name.\n- Optional notes.\n- Ordered stop labels.\n- Resolved addresses.\n- Coordinates.\n- Optional stop notes.\n- Stop positions.\n\nIt then calls the trip store's save function, which sends the information to the backend through the API client.\n\nThe backend creates the trip and associated stop records in the database.\n\nAfter a successful save, the frontend updates its local trip state and displays a success notification."
+  },
+  {
+    "chunk_id": "CH_0044",
+    "chunk_index": 44,
+    "source_part": 4,
+    "source_section": "4.11",
+    "source_sections": [
+      "4.11"
+    ],
+    "heading_path": [
+      "Part 4 — Frontend Architecture, Driver Experience, and Application Integration",
+      "4.11 External Navigation Integration"
+    ],
+    "included_sections": [
+      "4.11 External Navigation Integration"
+    ],
+    "word_count": 122,
+    "text": "## 4.11 External Navigation Integration\n\nRoutAura provides navigation links that allow drivers to open their planned routes in external mapping applications.\n\nThe implementation is located in:\n\n`frontend/src/utils/mapsLinks.js`\n\nThe utility supports:\n\n- Google Maps directions URLs.\n- Apple Maps directions URLs.\n- iOS device detection.\n- Opening the selected map link.\n\nThe Google Maps URL uses the first stop as the origin, the final stop as the destination, and intermediate stops as waypoints.\n\nThe Apple Maps URL similarly constructs directions using the ordered route stops.\n\nThe navigation mode is set to driving.\n\nThe application does not attempt to replace the full navigation functionality of Google Maps or Apple Maps. Instead, it prepares the route and transfers the driver to the external navigation application."
+  },
+  {
+    "chunk_id": "CH_0045",
+    "chunk_index": 45,
+    "source_part": 4,
+    "source_section": "4.12",
+    "source_sections": [
+      "4.12"
+    ],
+    "heading_path": [
+      "Part 4 — Frontend Architecture, Driver Experience, and Application Integration",
+      "4.12 Centralized API Communication"
+    ],
+    "included_sections": [
+      "4.12 Centralized API Communication"
+    ],
+    "word_count": 189,
+    "text": "## 4.12 Centralized API Communication\n\nRoutAura centralizes frontend-to-backend HTTP requests in:\n\n`frontend/src/api/client.js`\n\nThe application uses an Axios instance configured with the backend API base URL.\n\nThe API client includes:\n\n- A shared request timeout.\n- Standard request headers.\n- A request interceptor for authentication tokens.\n- A response interceptor for handling expired sessions.\n\nBefore an authenticated request is sent, the request interceptor retrieves the current Supabase session and attaches its access token as a Bearer token.\n\nIf the token is not immediately available, the client briefly waits and checks the session again.\n\nWhen the backend returns an HTTP 401 response, the response interceptor attempts to obtain the current Supabase session again and retry the original request.\n\nIf no valid session can be obtained, the frontend redirects the user to the login screen when appropriate.\n\nThe API client exposes functions for:\n\n- Sending messages to the AI agent.\n- Sending demo messages.\n- Calculating route statistics.\n- Asking trip-history questions.\n- Creating, retrieving, updating, and deleting trips.\n- Launching saved trips.\n- Searching saved routes.\n- Retrieving and managing trip history.\n- Transcribing voice recordings.\n\nThis centralized design keeps HTTP and authentication handling separate from the individual screen components."
+  },
+  {
+    "chunk_id": "CH_0046",
+    "chunk_index": 46,
+    "source_part": 4,
+    "source_section": "4.13",
+    "source_sections": [
+      "4.13"
+    ],
+    "heading_path": [
+      "Part 4 — Frontend Architecture, Driver Experience, and Application Integration",
+      "4.13 Authentication Integration"
+    ],
+    "included_sections": [
+      "4.13 Authentication Integration"
+    ],
+    "word_count": 109,
+    "text": "## 4.13 Authentication Integration\n\nThe frontend uses the Supabase JavaScript client.\n\nThe client is initialized in `frontend/src/supabaseClient.js`.\n\nIts configuration enables session persistence, automatic token refresh, and detection of authentication information in the browser URL.\n\nThe authentication store and protected-route component help control access to authenticated screens.\n\nThe frontend and backend therefore share responsibility for authentication:\n\n- Supabase manages the browser authentication session.\n- The frontend attaches the access token to API requests.\n- The backend validates the token through Supabase authentication.\n- Backend route handlers use the authenticated user identity to scope data access.\n\nThis arrangement helps ensure that saved trips and driving history are associated with the correct account."
+  },
+  {
+    "chunk_id": "CH_0047",
+    "chunk_index": 47,
+    "source_part": 4,
+    "source_section": "4.14",
+    "source_sections": [
+      "4.14"
+    ],
+    "heading_path": [
+      "Part 4 — Frontend Architecture, Driver Experience, and Application Integration",
+      "4.14 History Questions and Frontend RAG Integration"
+    ],
+    "included_sections": [
+      "4.14 History Questions and Frontend RAG Integration"
+    ],
+    "word_count": 102,
+    "text": "## 4.14 History Questions and Frontend RAG Integration\n\nThe history screen provides a separate interface for questions about previous trips.\n\nWhen the driver submits a question, the frontend calls the `queryRAG` function in the centralized API client.\n\nThis sends a POST request to:\n\n`/api/v1/rag/query`\n\nThe backend endpoint is implemented in `backend/app/routers/rag.py`.\n\nIt retrieves the authenticated user's ID and calls `answer_history_question()` in the RAG service.\n\nThe response contains an answer and a count of the retrieved history records used as sources.\n\nThe frontend displays the returned answer and can show how many source records were used."
+  },
+  {
+    "chunk_id": "CH_0048",
+    "chunk_index": 48,
+    "source_part": 4,
+    "source_section": "4.15",
+    "source_sections": [
+      "4.15"
+    ],
+    "heading_path": [
+      "Part 4 — Frontend Architecture, Driver Experience, and Application Integration",
+      "4.15 End-to-End Driver Workflow"
+    ],
+    "included_sections": [
+      "4.15 End-to-End Driver Workflow"
+    ],
+    "word_count": 183,
+    "text": "## 4.15 End-to-End Driver Workflow\n\nThe main application experience can be summarized as follows:\n\n1. The driver opens RoutAura and signs in.\n2. The driver navigates to the chat screen.\n3. The driver enters a route instruction using text or voice.\n4. The frontend sends the message, conversation context, current route, and session identifier to the backend.\n5. The LangChain agent interprets the instruction and selects the required tools.\n6. The backend resolves locations and processes the requested route operations.\n7. The backend returns a conversational response and route information.\n8. The frontend displays the response and, when appropriate, a route preview option.\n9. The driver reviews the route on the map and can reorder or remove stops.\n10. The driver can save the route to the account.\n11. The driver can launch the route in Google Maps or Apple Maps.\n12. Trip activity can be recorded and later reviewed through the history screen.\n13. The driver can ask natural-language questions about previous trips.\n\nThis workflow connects the conversational agent, geocoding services, relational database, route calculations, frontend state management, and external navigation applications."
+  },
+  {
+    "chunk_id": "CH_0049",
+    "chunk_index": 49,
+    "source_part": 5,
+    "source_section": "5.1",
+    "source_sections": [
+      "5.1"
+    ],
+    "heading_path": [
+      "Part 5 — Deployment, Infrastructure, Monitoring, Limitations, and Future Improvements",
+      "5.1 Overview of the Deployment Architecture"
+    ],
+    "included_sections": [
+      "5.1 Overview of the Deployment Architecture"
+    ],
+    "word_count": 113,
+    "text": "## 5.1 Overview of the Deployment Architecture\n\nRoutAura is designed as a full-stack cloud application consisting of a frontend, backend API, database, authentication provider, and several external AI and mapping services.\n\nThe project's README describes the following intended cloud deployment architecture:\n\n- Vercel: Frontend hosting and edge delivery.\n- Railway: Backend API hosting.\n- Supabase: Authentication and PostgreSQL database hosting.\n- Groq: Language-model inference and speech transcription.\n- Google Gemini: Alternative language-model provider.\n- Google Maps Platform: Geocoding, place autocomplete, and directions.\n\nThese services communicate through the frontend API client and backend service layer.\n\nThe architecture separates the user interface from the AI orchestration and data-processing logic. This allows the frontend and backend to be deployed and maintained independently."
+  },
+  {
+    "chunk_id": "CH_0050",
+    "chunk_index": 50,
+    "source_part": 5,
+    "source_section": "5.2",
+    "source_sections": [
+      "5.2"
+    ],
+    "heading_path": [
+      "Part 5 — Deployment, Infrastructure, Monitoring, Limitations, and Future Improvements",
+      "5.2 Backend Runtime and Containerization"
+    ],
+    "included_sections": [
+      "5.2 Backend Runtime and Containerization"
+    ],
+    "word_count": 133,
+    "text": "## 5.2 Backend Runtime and Containerization\n\nThe backend is built with FastAPI and requires Python 3.12 or later, according to its project configuration.\n\nThe repository includes a Dockerfile that defines the backend container environment.\n\nIts main steps are:\n\n1. Start from the official Python 3.12 slim image.\n2. Set `/app` as the working directory.\n3. Copy the backend requirements file.\n4. Install Python dependencies.\n5. Copy the backend application into the container.\n6. Expose port 8080.\n7. Start the FastAPI application through Uvicorn.\n\nThe container starts the application using:\n\n`uvicorn app.main:app --host 0.0.0.0 --port 8080`\n\nBinding to 0.0.0.0 allows the application to accept connections through the container's network interface.\n\nThe Dockerfile provides a reproducible way to package the backend and its Python dependencies."
+  },
+  {
+    "chunk_id": "CH_0051",
+    "chunk_index": 51,
+    "source_part": 5,
+    "source_section": "5.3",
+    "source_sections": [
+      "5.3"
+    ],
+    "heading_path": [
+      "Part 5 — Deployment, Infrastructure, Monitoring, Limitations, and Future Improvements",
+      "5.3 Backend Dependencies"
+    ],
+    "included_sections": [
+      "5.3 Backend Dependencies"
+    ],
+    "word_count": 122,
+    "text": "## 5.3 Backend Dependencies\n\nThe backend dependency configuration is maintained in `backend/pyproject.toml`.\n\nImportant dependencies include:\n\n- FastAPI for API development.\n- Uvicorn for running the ASGI application.\n- SQLAlchemy for relational database operations.\n- Supabase libraries for authentication and database integration.\n- LangChain and provider integrations for agent orchestration.\n- Groq libraries for model and transcription access.\n- FastEmbed for generating text embeddings.\n- pypdf for extracting text from PDF documents.\n- SlowAPI for API rate limiting.\n- Pydantic and pydantic-settings for validation and configuration.\n- PostgreSQL drivers for database connectivity.\n\nThe project also declares additional packages for vector storage, machine learning, dataset processing, and retrieval-related functionality. However, the presence of a package in the dependency configuration does not necessarily mean that its associated functionality is actively used by the application."
+  },
+  {
+    "chunk_id": "CH_0052",
+    "chunk_index": 52,
+    "source_part": 5,
+    "source_section": "5.4",
+    "source_sections": [
+      "5.4"
+    ],
+    "heading_path": [
+      "Part 5 — Deployment, Infrastructure, Monitoring, Limitations, and Future Improvements",
+      "5.4 Frontend Build and Development Environment"
+    ],
+    "included_sections": [
+      "5.4 Frontend Build and Development Environment"
+    ],
+    "word_count": 114,
+    "text": "## 5.4 Frontend Build and Development Environment\n\nThe frontend uses Vite as its development server and production build tool.\n\nThe frontend package configuration defines three main scripts:\n\n- `npm run dev` starts the development server.\n- `npm run build` creates the production frontend build.\n- `npm run preview` serves the production build locally for inspection.\n\nThe Vite development configuration uses port 5173 and includes a development proxy for requests beginning with `/api`.\n\nThe development proxy forwards API requests to the configured local backend address.\n\nThe frontend also obtains its configured API base URL through the `VITE_API_BASE_URL` environment variable.\n\nThis allows the frontend to communicate with different backend environments without hardcoding the same API URL into every component."
+  },
+  {
+    "chunk_id": "CH_0053",
+    "chunk_index": 53,
+    "source_part": 5,
+    "source_section": "5.5",
+    "source_sections": [
+      "5.5"
+    ],
+    "heading_path": [
+      "Part 5 — Deployment, Infrastructure, Monitoring, Limitations, and Future Improvements",
+      "5.5 Environment-Based Configuration"
+    ],
+    "included_sections": [
+      "5.5 Environment-Based Configuration"
+    ],
+    "word_count": 136,
+    "text": "## 5.5 Environment-Based Configuration\n\nRoutAura uses environment variables to separate configuration and credentials from application source code.\n\nThe backend settings are defined in:\n\n`backend/app/config.py`\n\nThe configuration includes:\n\n**AI provider credentials**\n\n- Groq API keys.\n- Gemini API keys.\n\n**Mapping services**\n\n- Google Maps API key.\n\n**Supabase**\n\n- Supabase project URL.\n- Supabase anonymous key.\n- Supabase service-role key.\n\n**Database**\n\n- Database connection URL.\n\n**Application behavior**\n\n- Default city.\n- Allowed CORS origins.\n- Active prompt version.\n- Documents directory.\n\nThe configuration class uses Pydantic Settings to load values from the environment and a local `.env` file.\n\nThe provider configuration supports multiple Groq and Gemini API keys. The settings properties remove empty values and duplicate keys while preserving their configured order.\n\nCredentials should be supplied through the deployment environment or a protected local environment file. They should never be committed to the public source-code repository."
+  },
+  {
+    "chunk_id": "CH_0054",
+    "chunk_index": 54,
+    "source_part": 5,
+    "source_section": "5.6",
+    "source_sections": [
+      "5.6"
+    ],
+    "heading_path": [
+      "Part 5 — Deployment, Infrastructure, Monitoring, Limitations, and Future Improvements",
+      "5.6 Application Startup and API Registration"
+    ],
+    "included_sections": [
+      "5.6 Application Startup and API Registration"
+    ],
+    "word_count": 144,
+    "text": "## 5.6 Application Startup and API Registration\n\nThe FastAPI application is initialized in:\n\n`backend/app/main.py`\n\nThe application registers its routers under the `/api/v1` prefix.\n\nThese include:\n\n- Agent endpoints.\n- Trip-management endpoints.\n- History endpoints.\n- History question-answering endpoints.\n- Administrative endpoints.\n- Voice transcription endpoints.\n- Authentication endpoints.\n- Statistics endpoints.\n- Places autocomplete endpoints.\n- Directions endpoints.\n- Compliance endpoints.\n\nThe application also configures CORS middleware using the allowed origins from its settings.\n\nCORS controls which browser origins are permitted to communicate with the backend. The application enables credentials and allows the configured HTTP methods and headers.\n\nDuring startup, the application calls SQLAlchemy's `Base.metadata.create_all()` against the configured database engine.\n\nThe application also registers handlers for request-validation errors, rate-limit errors, and unexpected exceptions.\n\nA health endpoint is available at:\n\n`GET /health`\n\nIt returns a simple status response that can be used to check whether the API process is responding."
+  },
+  {
+    "chunk_id": "CH_0055",
+    "chunk_index": 55,
+    "source_part": 5,
+    "source_section": "5.7",
+    "source_sections": [
+      "5.7",
+      "5.8"
+    ],
+    "heading_path": [
+      "Part 5 — Deployment, Infrastructure, Monitoring, Limitations, and Future Improvements"
+    ],
+    "included_sections": [
+      "5.7 API Rate Limiting",
+      "5.8 Language Model Provider Resilience"
+    ],
+    "word_count": 199,
+    "text": "## 5.7 API Rate Limiting\n\nRoutAura uses SlowAPI to implement request-rate limiting.\n\nThe limiter is configured in:\n\n`backend/app/rate_limit.py`\n\nIts default key function identifies requests using the remote client address.\n\nIndividual endpoints can define their own limits. For example, the authenticated agent chat endpoint has a limit of 100 requests per hour, while the public demo chat endpoint has a separate limit of 10 requests per hour per IP address.\n\nRate limiting helps prevent excessive request volume and protects external services from unnecessary usage.\n\nIt does not replace authentication, authorization, or more comprehensive abuse-prevention measures.\n\n## 5.8 Language Model Provider Resilience\n\nRoutAura includes a provider-management layer designed to improve language-model availability when individual API keys, models, or external services encounter temporary failures.\n\nThe system supports multiple Groq API keys and model candidates, with Google Gemini configured as an alternative provider. The fallback model is `gemini-2.0-flash-lite`.\n\nThe provider manager can attempt alternative configured provider and model combinations when supported rate-limit or availability errors occur.\n\nThis mechanism is intended to reduce service interruptions, but it does not guarantee uninterrupted operation if all configured providers become unavailable.\n\nThe provider-selection and fallback implementation is described in detail in Part 2."
+  },
+  {
+    "chunk_id": "CH_0056",
+    "chunk_index": 56,
+    "source_part": 5,
+    "source_section": "5.9",
+    "source_sections": [
+      "5.9"
+    ],
+    "heading_path": [
+      "Part 5 — Deployment, Infrastructure, Monitoring, Limitations, and Future Improvements",
+      "5.9 LLMOps Logging and Observability"
+    ],
+    "included_sections": [
+      "5.9 LLMOps Logging and Observability"
+    ],
+    "word_count": 111,
+    "text": "## 5.9 LLMOps Logging and Observability\n\nRoutAura includes an LLM operations logging system.\n\nThe database contains an `llm_logs` table represented by the LLMLog model.\n\nThe system records information about model requests, including:\n\n- Model identifier.\n- Prompt version.\n- Input token count.\n- Output token count.\n- Request latency.\n- Success or failure status.\n- Error information.\n- Associated user or run information when available.\n\nThe agent execution layer uses a callback handler to record model-related information.\n\nThis provides a basis for examining model usage, performance, and failures.\n\nThe application also includes an `api_usage` model for tracking API usage by service and date.\n\nThese records can help developers understand how frequently external services are used and identify usage patterns."
+  },
+  {
+    "chunk_id": "CH_0057",
+    "chunk_index": 57,
+    "source_part": 5,
+    "source_section": "5.10",
+    "source_sections": [
+      "5.10"
+    ],
+    "heading_path": [
+      "Part 5 — Deployment, Infrastructure, Monitoring, Limitations, and Future Improvements",
+      "5.10 Administrative Monitoring Dashboard"
+    ],
+    "included_sections": [
+      "5.10 Administrative Monitoring Dashboard"
+    ],
+    "word_count": 119,
+    "text": "## 5.10 Administrative Monitoring Dashboard\n\nRoutAura includes an administrator dashboard protected by role-based access control.\n\nThe administrative metrics endpoint is:\n\n`GET /api/v1/admin/metrics`\n\nIt is implemented in:\n\n`backend/app/routers/admin_metrics.py`\n\nThe endpoint requires the `admin_required` authentication dependency.\n\nThe metrics include:\n\n- Total language-model calls.\n- Successful request count.\n- Success rate.\n- Average request latency.\n- Total input tokens.\n- Total output tokens.\n- Daily call counts over the previous 30 days.\n- Daily latency information.\n- Token usage over time.\n- Model usage distribution.\n- Most active users.\n- Recent failed requests.\n- Recent raw log records.\n\nThe dashboard provides operational visibility into the AI features and helps administrators identify performance and reliability issues.\n\nThe endpoint also demonstrates how RoutAura combines application-level authorization with aggregated database queries."
+  },
+  {
+    "chunk_id": "CH_0058",
+    "chunk_index": 58,
+    "source_part": 5,
+    "source_section": "5.11",
+    "source_sections": [
+      "5.11",
+      "5.12",
+      "5.12.1",
+      "5.12.2"
+    ],
+    "heading_path": [
+      "Part 5 — Deployment, Infrastructure, Monitoring, Limitations, and Future Improvements"
+    ],
+    "included_sections": [
+      "5.11 Driving Statistics and Usage Analytics",
+      "5.12 Security and Data Isolation",
+      "5.12.1 Authentication",
+      "5.12.2 Role-Based Access Control"
+    ],
+    "word_count": 186,
+    "text": "## 5.11 Driving Statistics and Usage Analytics\n\nRoutAura includes separate endpoints for user-facing driving statistics.\n\nThe statistics router provides:\n\n`GET /api/v1/stats/summary`\n\nand\n\n`GET /api/v1/stats/daily`\n\nThe summary endpoint calculates information such as:\n\n- Trips completed today.\n- Trips completed during the previous seven days.\n- Stops visited during those periods.\n- Mileage accumulated during those periods.\n- All-time trip count.\n- All-time stop count.\n- All-time recorded mileage.\n\nThe daily endpoint returns trip, stop, and mileage totals over a configurable number of days.\n\nThe default period is 30 days, and the endpoint accepts values between 1 and 365 days.\n\nBoth endpoints retrieve history records belonging to the authenticated user.\n\nThis allows the frontend to display driving activity without exposing another user's statistics.\n\n## 5.12 Security and Data Isolation\n\nRoutAura uses several layers of security.\n\n### 5.12.1 Authentication\n\nThe application uses Supabase authentication. The frontend attaches the user's access token to protected backend requests, and the backend validates the token.\n\n### 5.12.2 Role-Based Access Control\n\nThe backend checks a user's role for administrative operations. The `admin_required` dependency restricts protected administrative functionality to users with the appropriate role."
+  },
+  {
+    "chunk_id": "CH_0059",
+    "chunk_index": 59,
+    "source_part": 5,
+    "source_section": "5.12.3",
+    "source_sections": [
+      "5.12.3",
+      "5.12.4",
+      "5.12.5",
+      "5.12.6",
+      "5.13",
+      "5.13.1"
+    ],
+    "heading_path": [
+      "Part 5 — Deployment, Infrastructure, Monitoring, Limitations, and Future Improvements"
+    ],
+    "included_sections": [
+      "5.12.3 User-Scoped Database Queries",
+      "5.12.4 Server-Side API Credentials",
+      "5.12.5 Rate Limiting",
+      "5.12.6 CORS Configuration",
+      "5.13 Current Technical Limitations",
+      "5.13.1 External Service Dependency"
+    ],
+    "word_count": 172,
+    "text": "### 5.12.3 User-Scoped Database Queries\n\nTrip and history operations generally include the authenticated user's ID in their database filters.\n\nThis is important because one driver's saved routes and history should not be accessible to another driver.\n\n### 5.12.4 Server-Side API Credentials\n\nSensitive external-service credentials are loaded through backend configuration rather than being placed directly in frontend components.\n\n### 5.12.5 Rate Limiting\n\nSelected endpoints use request limits to reduce excessive usage.\n\n### 5.12.6 CORS Configuration\n\nThe backend controls which browser origins can make cross-origin requests.\n\nThese mechanisms contribute to the application's security, although a complete production security assessment would also need to examine deployment secrets, database permissions, Supabase Row Level Security policies, logging practices, and external API restrictions.\n\n## 5.13 Current Technical Limitations\n\nRoutAura has several technical limitations and implementation details that should be considered when evaluating the application.\n\n### 5.13.1 External Service Dependency\n\nThe application relies on Groq, Gemini, Google Maps, and Supabase. A failure or quota restriction affecting one of these services can reduce application functionality."
+  },
+  {
+    "chunk_id": "CH_0060",
+    "chunk_index": 60,
+    "source_part": 5,
+    "source_section": "5.13.2",
+    "source_sections": [
+      "5.13.2",
+      "5.13.3",
+      "5.13.4",
+      "5.13.5"
+    ],
+    "heading_path": [
+      "Part 5 — Deployment, Infrastructure, Monitoring, Limitations, and Future Improvements",
+      "5.13 Current Technical Limitations"
+    ],
+    "included_sections": [
+      "5.13.2 Geocoding Ambiguity",
+      "5.13.3 Language Model Variability",
+      "5.13.4 Search Limitations",
+      "5.13.5 History Retrieval Limitations"
+    ],
+    "word_count": 163,
+    "text": "### 5.13.2 Geocoding Ambiguity\n\nPlace names are not always unique. A location may resolve to a different town or region than the driver intended. RoutAura includes clarification behavior for certain ambiguous-location situations, but geocoding results still require appropriate validation.\n\n### 5.13.3 Language Model Variability\n\nThe agent relies on language-model output to interpret natural-language instructions and select tools. Its behavior can vary depending on the prompt, model, provider, and available context.\n\n### 5.13.4 Search Limitations\n\nSQL ILIKE matching and simple plural normalization are not equivalent to full semantic understanding. They can fail to retrieve a saved route when the driver's wording differs substantially from the stored text. The frontend `SemanticSearchBar` also uses local, case-insensitive substring matching against trip names and serialized stop information rather than embedding-based semantic retrieval.\n\n### 5.13.5 History Retrieval Limitations\n\nThe current history question-answering implementation retrieves a limited set of recent history records. Questions that require information outside the retrieved context may not receive a complete answer."
+  },
+  {
+    "chunk_id": "CH_0061",
+    "chunk_index": 61,
+    "source_part": 5,
+    "source_section": "5.13.6",
+    "source_sections": [
+      "5.13.6",
+      "5.13.7",
+      "5.13.8"
+    ],
+    "heading_path": [
+      "Part 5 — Deployment, Infrastructure, Monitoring, Limitations, and Future Improvements",
+      "5.13 Current Technical Limitations"
+    ],
+    "included_sections": [
+      "5.13.6 Compliance Retrieval Limitations",
+      "5.13.7 Route Visualization Limitations",
+      "5.13.8 Deployment Configuration Differences"
+    ],
+    "word_count": 128,
+    "text": "### 5.13.6 Compliance Retrieval Limitations\n\nThe compliance assistant depends on the quality and coverage of the ingested documents, chunking strategy, embeddings, and similarity threshold. A relevant passage may not always be retrieved, and a high similarity score does not guarantee that the final interpretation is correct.\n\n### 5.13.7 Route Visualization Limitations\n\nThe Leaflet preview connects stop coordinates with a visual polyline. It is not a full road-network navigation engine. Actual driving navigation is delegated to external map applications.\n\n### 5.13.8 Deployment Configuration Differences\n\nThe README documents Vercel and Railway as the intended hosting platforms. The repository also contains a Dockerfile and a local Vite proxy configuration. These files do not independently verify every live deployment setting or prove that the current production services are operating."
+  },
+  {
+    "chunk_id": "CH_0062",
+    "chunk_index": 62,
+    "source_part": 5,
+    "source_section": "5.13.9",
+    "source_sections": [
+      "5.13.9",
+      "5.14",
+      "5.14.1"
+    ],
+    "heading_path": [
+      "Part 5 — Deployment, Infrastructure, Monitoring, Limitations, and Future Improvements"
+    ],
+    "included_sections": [
+      "5.13.9 Vector-Service Integration and Schema Discrepancies",
+      "5.14 Future Improvements",
+      "5.14.1 Improved Route Retrieval"
+    ],
+    "word_count": 193,
+    "text": "### 5.13.9 Vector-Service Integration and Schema Discrepancies\n\nThe trip service calls vector-service methods such as `add_stop`, `add_trip`, `delete_stop`, `delete_trip`, and `add_history_entry` that are not defined in the current vector-service module. The backend semantic-search route also references vector-search functionality that requires further verification. Consequently, trip and stop vector search should not be presented as a verified operational feature.\n\nThere is also a difference between the initial SQL migration and the current SQLAlchemy model definitions. Some fields present in the current models are absent from the initial migration. This may reflect later schema changes applied outside that migration. The complete deployed database schema should be verified before assuming that the initial migration alone creates every current model field.\n\nThe database migration also creates a `trip_history_vectors` table, while the current trip-history question-answering function uses SQL queries rather than vector retrieval. Whether this table is actively used elsewhere in the application remains unverified.\n\n## 5.14 Future Improvements\n\nSeveral improvements could strengthen RoutAura's reliability, usability, and AI capabilities.\n\n### 5.14.1 Improved Route Retrieval\n\nSaved-route search could use a fully implemented semantic retrieval pipeline to identify routes based on meaning rather than relying primarily on text matching."
+  },
+  {
+    "chunk_id": "CH_0063",
+    "chunk_index": 63,
+    "source_part": 5,
+    "source_section": "5.14.2",
+    "source_sections": [
+      "5.14.2",
+      "5.14.3",
+      "5.14.4",
+      "5.14.5",
+      "5.14.6",
+      "5.14.7"
+    ],
+    "heading_path": [
+      "Part 5 — Deployment, Infrastructure, Monitoring, Limitations, and Future Improvements",
+      "5.14 Future Improvements"
+    ],
+    "included_sections": [
+      "5.14.2 Expanded History Retrieval",
+      "5.14.3 Improved Compliance Coverage",
+      "5.14.4 More Comprehensive Evaluation",
+      "5.14.5 Better Failure Recovery",
+      "5.14.6 Operational Monitoring",
+      "5.14.7 Improved Accessibility"
+    ],
+    "word_count": 154,
+    "text": "### 5.14.2 Expanded History Retrieval\n\nThe history question-answering service could support more flexible date ranges, larger retrieval windows, and more structured filters.\n\n### 5.14.3 Improved Compliance Coverage\n\nThe compliance knowledge base could be expanded with additional authoritative documents and better metadata extraction, allowing more precise retrieval by jurisdiction, document type, and subject.\n\n### 5.14.4 More Comprehensive Evaluation\n\nThe AI agent could be tested against a structured set of route-planning instructions, ambiguous place names, route modifications, compliance questions, and history questions.\n\n### 5.14.5 Better Failure Recovery\n\nThe system could improve handling of external API failures, unavailable providers, incomplete geocoding results, and database connection problems.\n\n### 5.14.6 Operational Monitoring\n\nAdditional monitoring could track tool-selection accuracy, geocoding failures, route modification errors, retrieval quality, and end-to-end response times.\n\n### 5.14.7 Improved Accessibility\n\nThe voice interface and mobile experience could be expanded with clearer recording feedback, better accessibility support, and additional language options."
+  },
+  {
+    "chunk_id": "CH_0064",
+    "chunk_index": 64,
+    "source_part": 5,
+    "source_section": "5.15",
+    "source_sections": [
+      "5.15"
+    ],
+    "heading_path": [
+      "Part 5 — Deployment, Infrastructure, Monitoring, Limitations, and Future Improvements",
+      "5.15 Overall System Architecture Summary"
+    ],
+    "included_sections": [
+      "5.15 Overall System Architecture Summary"
+    ],
+    "word_count": 161,
+    "text": "## 5.15 Overall System Architecture Summary\n\nRoutAura combines a conversational AI agent with conventional backend services and external APIs.\n\nIts architecture can be understood through five layers:\n\n1. User Interface Layer: React screens and reusable components allow drivers to interact with the application through text, voice, maps, and route-management controls.\n2. API Layer: FastAPI exposes authenticated endpoints for agent conversations, trip management, history, statistics, voice transcription, places, directions, and compliance.\n3. AI Orchestration Layer: LangChain coordinates the language model, system prompts, tools, conversation context, and route operations.\n4. Data and Retrieval Layer: PostgreSQL stores user profiles, trips, stops, history, and logs. The compliance knowledge base uses FastEmbed and pgvector for semantic retrieval.\n5. External Services Layer: Groq, Gemini, Google Maps, Supabase, and external navigation applications provide model inference, transcription, geocoding, directions, authentication, and database hosting.\n\nTogether, these layers allow RoutAura to transform natural-language driving instructions into structured route operations while maintaining saved trips, user history, and a separate compliance knowledge base."
+  },
+  {
+    "chunk_id": "CH_0065",
+    "chunk_index": 65,
+    "source_part": 6,
+    "source_section": "6.1",
+    "source_sections": [
+      "6.1"
+    ],
+    "heading_path": [
+      "Part 6 — Project Rationale, Design Decisions, and Practical Scenarios",
+      "6.1 Project Origin and Motivation"
+    ],
+    "included_sections": [
+      "6.1 Project Origin and Motivation"
+    ],
+    "word_count": 265,
+    "text": "## 6.1 Project Origin and Motivation\n\nRoutAura originated from a real-world problem observed through the experience of a school bus driver in the project developer's family. The original idea came from conversations with the developer's father, who worked as a school bus driver and frequently discussed the repetitive administrative tasks involved in managing daily routes.\n\nOne recurring frustration was the process of entering multiple student pickup and drop-off locations. A typical route could involve approximately fifteen stops, requiring the driver to enter each location manually. When similar routes had to be prepared again, the driver often needed to repeat much of this data-entry process. This made route preparation unnecessarily repetitive and time-consuming.\n\nThese recurring complaints highlighted an opportunity to simplify how professional drivers interact with route-planning software. Rather than requiring drivers to navigate multiple screens and manually enter every stop, the idea was to create an application that could understand ordinary conversational instructions and translate them into structured route operations.\n\nThis led to the development of RoutAura, an agentic AI trip-planning application initially focused on school bus operators. The central idea was to allow drivers to describe their routes naturally, add or modify stops through conversation, save frequently used trips, and retrieve previously stored route information without repeatedly performing the same manual tasks.\n\nThe project subsequently expanded beyond basic route entry to include conversational route management, voice input, trip-history question answering, map previews, and a separate CDL compliance assistant.\n\nThe motivation behind RoutAura is therefore rooted in an observed practical problem: reducing repetitive administrative work and making everyday route management more convenient for professional drivers."
+  },
+  {
+    "chunk_id": "CH_0066",
+    "chunk_index": 66,
+    "source_part": 6,
+    "source_section": "6.2",
+    "source_sections": [
+      "6.2",
+      "6.3"
+    ],
+    "heading_path": [
+      "Part 6 — Project Rationale, Design Decisions, and Practical Scenarios"
+    ],
+    "included_sections": [
+      "6.2 Key Design Decisions",
+      "6.3 Practical Driver Scenarios"
+    ],
+    "word_count": 182,
+    "text": "## 6.2 Key Design Decisions\n\nSeveral design decisions shaped RoutAura's development and its approach to handling different types of driver requests.\n\n- LLM Provider Fallback: RoutAura supports a fallback from Groq to Gemini so that language-model functionality can remain available when the primary provider encounters availability or service-related problems.\n- Compliance Similarity Threshold: The compliance retrieval system uses a similarity threshold of 0.70 to filter retrieved document chunks. This provides a relevance safeguard, although similarity scores alone cannot guarantee the legal accuracy of an answer.\n- SQL-Based Trip-History Retrieval: Trip-history questions use SQL queries because the information being requested is primarily structured data, such as saved trip names, recent history records, and trip statistics. Compliance questions require a different approach because they involve retrieving relevant passages from longer regulatory documents. This is why RoutAura uses vector-based retrieval for compliance information while retaining SQL-based retrieval for trip history.\n\n## 6.3 Practical Driver Scenarios\n\nThe following scenarios demonstrate how RoutAura translates natural-language requests into application operations.\n\nThese scenarios are representative examples of intended driver interactions and are not presented as verbatim transcripts of actual application sessions."
+  },
+  {
+    "chunk_id": "CH_0067",
+    "chunk_index": 67,
+    "source_part": 6,
+    "source_section": "6.3.1",
+    "source_sections": [
+      "6.3.1",
+      "6.3.2",
+      "6.3.3",
+      "6.3.4",
+      "6.3.5"
+    ],
+    "heading_path": [
+      "Part 6 — Project Rationale, Design Decisions, and Practical Scenarios",
+      "6.3 Practical Driver Scenarios"
+    ],
+    "included_sections": [
+      "6.3.1 Scenario 1: Creating a Route",
+      "6.3.2 Scenario 2: Finding a Saved Trip",
+      "6.3.3 Scenario 3: Modifying a Route",
+      "6.3.4 Scenario 4: Asking a Compliance Question",
+      "6.3.5 Scenario 5: Asking About Previous Trips"
+    ],
+    "word_count": 179,
+    "text": "### 6.3.1 Scenario 1: Creating a Route\n\nDriver: \"Create a morning route starting at Central High School, then stop at Oak Street, Pine Avenue, and Maple Road.\"\n\nRoutAura: \"I've processed your requested stops and prepared the route.\"\n\nRelevant tools: `geocode_stop`, `save_trip`.\n\n### 6.3.2 Scenario 2: Finding a Saved Trip\n\nDriver: \"Find my trip called Morning School Route.\"\n\nRoutAura: \"I found your saved trip. Here are its route details.\"\n\nRelevant tools: `search_saved_trips`, `get_trip_by_id`.\n\n### 6.3.3 Scenario 3: Modifying a Route\n\nDriver: \"Add the library as another stop on my current route.\"\n\nRoutAura: \"I've processed your requested change to the route stop.\"\n\nRelevant tools: `geocode_stop`, `modify_route`.\n\n### 6.3.4 Scenario 4: Asking a Compliance Question\n\nDriver: \"What are the federal hours-of-service requirements for commercial drivers?\"\n\nRoutAura: \"I'll retrieve relevant information from the compliance documents and provide an answer with supporting references.\"\n\nRelevant tool: `check_compliance`.\n\n### 6.3.5 Scenario 5: Asking About Previous Trips\n\nDriver: \"How many trips have I completed recently?\"\n\nRoutAura: \"I'll check your trip history and summarize the available records.\"\n\nRelevant capability: SQL-based trip-history question answering."
+  }
+]

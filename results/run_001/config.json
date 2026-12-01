@@ -1,0 +1,55 @@
+{
+    "run_id": "run_001",
+    "created_at": "2026-11-22T21:03:09.065227+00:00",
+    "model": "mistralai/Mistral-7B-Instruct-v0.2",
+    "quantization": {
+        "method": "QLoRA",
+        "bits": 4,
+        "quant_type": "nf4",
+        "compute_dtype": "float16",
+        "double_quantization": true
+    },
+    "lora": {
+        "rank": 16,
+        "alpha": 32,
+        "dropout": 0.05,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj"
+        ],
+        "bias": "none",
+        "task_type": "CAUSAL_LM"
+    },
+    "training": {
+        "epochs": 3,
+        "learning_rate": 0.0002,
+        "optimizer": "AdamW",
+        "weight_decay": 0.01,
+        "batch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "effective_batch_size": 8,
+        "max_gradient_norm": 1.0,
+        "warmup_steps": 10,
+        "total_optimizer_steps": 105,
+        "max_sequence_length": 160
+    },
+    "dataset": {
+        "training_records": 276,
+        "validation_records": 31,
+        "test_records": 60,
+        "training_batches_per_epoch": 138,
+        "validation_batches": 16
+    },
+    "hardware": {
+        "gpu": "Tesla T4",
+        "gpu_memory_gb": 14.56
+    },
+    "trainable_parameters": 13631488,
+    "status": "completed",
+    "completed_at": "2026-11-22 21:25:24",
+    "actual_optimizer_updates": 103,
+    "skipped_updates": 2,
+    "best_epoch": 2
+}

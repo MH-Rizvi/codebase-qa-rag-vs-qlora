@@ -1,0 +1,782 @@
+[
+  {
+    "id": "FINAL_MCQ_0001",
+    "category": "Voice Input",
+    "question": "Which browser call does RoutAura's voice button use to ask the driver for microphone access?",
+    "options": {
+      "A": "navigator.mediaSession.setMicrophone()",
+      "B": "navigator.permissions.request('microphone')",
+      "C": "navigator.mediaDevices.getUserMedia()",
+      "D": "MediaRecorder.requestPermission()"
+    },
+    "correct_answer": "C",
+    "explanation": "The frontend requests microphone access through navigator.mediaDevices.getUserMedia() and then records with MediaRecorder."
+  },
+  {
+    "id": "FINAL_MCQ_0002",
+    "category": "Voice Input",
+    "question": "Which sequence matches what the frontend does once a voice recording stops?",
+    "options": {
+      "A": "Stop the microphone tracks, combine chunks into a Blob, send it for transcription, insert the text into the chat input",
+      "B": "Send each chunk as it arrives, then stop the tracks, then auto-submit the text to the agent",
+      "C": "Combine chunks into a Blob, insert the Blob into the chat input, then transcribe it in the browser",
+      "D": "Stop the tracks, transcribe in the browser, then save the text as a trip name"
+    },
+    "correct_answer": "A",
+    "explanation": "The five-step flow is: stop tracks, build a Blob, send it to the backend, receive text, insert it into the chat input. The text is not auto-submitted."
+  },
+  {
+    "id": "FINAL_MCQ_0003",
+    "category": "Voice Input",
+    "question": "What does the backend do with the audio file it receives at the voice transcription endpoint?",
+    "options": {
+      "A": "Stores it permanently in Supabase for later model training",
+      "B": "Streams it directly to Gemini without writing a file",
+      "C": "Keeps it in the TripHistory table beside the trip name",
+      "D": "Writes it to a temporary file, submits it for transcription, and deletes it during cleanup"
+    },
+    "correct_answer": "D",
+    "explanation": "The endpoint temporarily writes the uploaded audio to a file, sends it to Groq Whisper, and removes the file in the cleanup stage."
+  },
+  {
+    "id": "FINAL_MCQ_0004",
+    "category": "Frontend",
+    "question": "Which API-client function does the History screen call when a driver submits a question about past trips?",
+    "options": {
+      "A": "askTripHistory",
+      "B": "answerHistoryQuestion",
+      "C": "queryRAG",
+      "D": "sendAgentMessage"
+    },
+    "correct_answer": "C",
+    "explanation": "The frontend calls queryRAG in the centralized API client, which POSTs to /api/v1/rag/query. answer_history_question is the backend service function."
+  },
+  {
+    "id": "FINAL_MCQ_0005",
+    "category": "Compliance Retrieval",
+    "question": "How does query_compliance treat the state value it receives before searching compliance_chunks?",
+    "options": {
+      "A": "It expands it to the full state name",
+      "B": "It looks it up from the driver's ZIP code",
+      "C": "It normalizes it to uppercase",
+      "D": "It converts it to lowercase"
+    },
+    "correct_answer": "C",
+    "explanation": "One of the retrieval steps is normalizing the state to uppercase before including matching state-specific records."
+  },
+  {
+    "id": "FINAL_MCQ_0006",
+    "category": "Frontend",
+    "question": "What role does React Router play in RoutAura's frontend?",
+    "options": {
+      "A": "It handles HTTP communication with FastAPI",
+      "B": "It draws the interactive route maps",
+      "C": "It maintains authentication and chat state",
+      "D": "It manages navigation between application screens"
+    },
+    "correct_answer": "D",
+    "explanation": "React Router manages navigation. Zustand holds state, Axios handles HTTP, and Leaflet draws maps."
+  },
+  {
+    "id": "FINAL_MCQ_0007",
+    "category": "Practical Scenarios",
+    "question": "In the knowledge base's route-creation scenario (Central High School, then Oak Street, Pine Avenue, and Maple Road), which tools are listed as relevant?",
+    "options": {
+      "A": "check_compliance and save_trip",
+      "B": "geocode_stop and save_trip",
+      "C": "geocode_stop and modify_route",
+      "D": "search_saved_trips and get_trip_by_id"
+    },
+    "correct_answer": "B",
+    "explanation": "Scenario 1 lists geocode_stop and save_trip. The modification scenario uses modify_route and the saved-trip scenario uses the search and get tools."
+  },
+  {
+    "id": "FINAL_MCQ_0008",
+    "category": "Frontend",
+    "question": "Which of these is given as an example instruction a driver might type in the chat screen?",
+    "options": {
+      "A": "Cancel Monday's route and notify the dispatcher.",
+      "B": "Show me my fuel receipts from Monday.",
+      "C": "Share my Monday route with another driver.",
+      "D": "Find my usual Monday route."
+    },
+    "correct_answer": "D",
+    "explanation": "The chat screen examples include \"Take me to the depot, then the school,\" \"Find my usual Monday route,\" \"Add the warehouse as the final stop,\" and \"What did I drive last week?\""
+  },
+  {
+    "id": "FINAL_MCQ_0009",
+    "category": "Frontend",
+    "question": "Which of these is listed as an example question for the History screen?",
+    "options": {
+      "A": "How many stops does my morning run have?",
+      "B": "What was my fuel cost last month?",
+      "C": "Which driver had the longest route?",
+      "D": "How many students rode on Tuesday?"
+    },
+    "correct_answer": "A",
+    "explanation": "The History screen examples include route last Friday, Oak Avenue visits, the stop count of the morning run, and the most recent trip."
+  },
+  {
+    "id": "FINAL_MCQ_0010",
+    "category": "Limitations",
+    "question": "Who performs actual driving navigation for a route planned in RoutAura?",
+    "options": {
+      "A": "External map applications such as Google Maps or Apple Maps",
+      "B": "The calculate_route_stats directions service",
+      "C": "The LangChain ReAct agent",
+      "D": "The Leaflet map preview component"
+    },
+    "correct_answer": "A",
+    "explanation": "Real navigation is delegated to external map apps. The Leaflet polyline is only a visual line and the app only prepares the route and hands off."
+  },
+  {
+    "id": "FINAL_MCQ_0011",
+    "category": "Frontend",
+    "question": "Which screen belongs to RoutAura's account and authentication group?",
+    "options": {
+      "A": "A route sharing screen",
+      "B": "A payment method screen",
+      "C": "A dispatcher messaging screen",
+      "D": "A profile completion screen"
+    },
+    "correct_answer": "D",
+    "explanation": "The account group includes login, registration, account management, profile completion, and authentication callback screens."
+  },
+  {
+    "id": "FINAL_MCQ_0012",
+    "category": "Geocoding Service",
+    "question": "Besides empty-query validation, which safeguard does the geocoding service include?",
+    "options": {
+      "A": "A CAPTCHA challenge before each lookup",
+      "B": "Validation of the Google Maps API key",
+      "C": "A per-driver geofence restriction",
+      "D": "A profanity filter on place names"
+    },
+    "correct_answer": "B",
+    "explanation": "The geocoding service includes empty-query validation, Google Maps API key validation, HTTP request error handling, daily usage tracking, and a daily request limit."
+  },
+  {
+    "id": "FINAL_MCQ_0013",
+    "category": "Backend API",
+    "question": "Which backend router exposes document-ingestion and compliance-query functionality?",
+    "options": {
+      "A": "The compliance router",
+      "B": "The statistics router",
+      "C": "The agent router",
+      "D": "The voice router"
+    },
+    "correct_answer": "A",
+    "explanation": "The agent router handles conversational requests, while the compliance router exposes document ingestion and compliance queries."
+  },
+  {
+    "id": "FINAL_MCQ_0014",
+    "category": "Database",
+    "question": "Which pair of fields is stored on a TripHistory record in addition to its user ID, trip name, launch timestamp, and mileage?",
+    "options": {
+      "A": "Usage count and last-used timestamp",
+      "B": "Original input and a JSON representation of the stops",
+      "C": "Resolved address and optional note",
+      "D": "Token counts and request latency"
+    },
+    "correct_answer": "B",
+    "explanation": "TripHistory stores original input and JSON stops. Usage count and last-used time sit on Trip, resolved address and note on Stop, and token counts on LLMLog."
+  },
+  {
+    "id": "FINAL_MCQ_0015",
+    "category": "Future Improvements",
+    "question": "What does the knowledge base propose for more comprehensive evaluation of the agent?",
+    "options": {
+      "A": "Testing against a structured set covering route instructions, ambiguous places, route modifications, compliance questions, and history questions",
+      "B": "Replacing the LLM with a fixed rule-based command parser",
+      "C": "Fine-tuning the agent on recorded driver audio",
+      "D": "Evaluating only geocoding latency from the admin dashboard"
+    },
+    "correct_answer": "A",
+    "explanation": "Section 5.14.4 proposes a structured test set spanning those five categories of interaction."
+  },
+  {
+    "id": "FINAL_MCQ_0016",
+    "category": "Design Rationale",
+    "question": "Why does RoutAura use vector retrieval for compliance rather than the SQL approach used for trip history?",
+    "options": {
+      "A": "Compliance data is stored in a different Supabase project",
+      "B": "Vector retrieval avoids the need for any similarity threshold",
+      "C": "SQL cannot filter by jurisdiction",
+      "D": "Compliance questions need relevant passages retrieved from longer regulatory documents"
+    },
+    "correct_answer": "D",
+    "explanation": "Trip history is mostly structured data suited to SQL, while compliance needs passage retrieval from long regulatory documents. The 0.70 threshold is still applied."
+  },
+  {
+    "id": "FINAL_MCQ_0017",
+    "category": "Agent Tools",
+    "question": "Which inputs does modify_route accept besides the action and position?",
+    "options": {
+      "A": "A location query when needed, and an optional business name",
+      "B": "A trip ID and a user ID",
+      "C": "A similarity threshold and a chunk count",
+      "D": "A Supabase access token and a role"
+    },
+    "correct_answer": "A",
+    "explanation": "modify_route receives JSON with an action, a position, and when necessary a location query and optional business name."
+  },
+  {
+    "id": "FINAL_MCQ_0018",
+    "category": "Agent Tools",
+    "question": "Besides ordered stops, which trip-level details does get_trip_by_id return?",
+    "options": {
+      "A": "Its total mileage and duration",
+      "B": "The trip's name and notes",
+      "C": "Its usage count and last-used time",
+      "D": "Its embedding vector and similarity score"
+    },
+    "correct_answer": "B",
+    "explanation": "get_trip_by_id returns the name, notes, and ordered stops, with each stop's position, label, address, coordinates, and notes."
+  },
+  {
+    "id": "FINAL_MCQ_0019",
+    "category": "Frontend",
+    "question": "Which activity summary does the Home screen compute from available trip data?",
+    "options": {
+      "A": "Average compliance quiz scores",
+      "B": "The number of saved stops and trips used during the previous week",
+      "C": "Total fuel spent across all trips",
+      "D": "Per-stop geocoding accuracy"
+    },
+    "correct_answer": "B",
+    "explanation": "The Home screen calculates simple summaries such as saved stops and trips used in the previous week."
+  },
+  {
+    "id": "FINAL_MCQ_0020",
+    "category": "Frontend",
+    "question": "Which action is available to a driver on the Trips screen for a saved trip?",
+    "options": {
+      "A": "Launching its navigation directions",
+      "B": "Sharing it with another driver",
+      "C": "Retraining the search model on it",
+      "D": "Editing the compliance documents it cites"
+    },
+    "correct_answer": "A",
+    "explanation": "Drivers can inspect trips, open them, delete them, or launch navigation directions."
+  },
+  {
+    "id": "FINAL_MCQ_0021",
+    "category": "Frontend",
+    "question": "Which library does the frontend include for graphical driving analytics?",
+    "options": {
+      "A": "Chart.js",
+      "B": "D3",
+      "C": "Recharts",
+      "D": "Leaflet"
+    },
+    "correct_answer": "C",
+    "explanation": "Recharts supports the analytics charts. Leaflet and React-Leaflet are used for maps."
+  },
+  {
+    "id": "FINAL_MCQ_0022",
+    "category": "Security",
+    "question": "Who can see the administrator dashboard?",
+    "options": {
+      "A": "Anyone holding the Supabase service-role key",
+      "B": "Drivers whose city matches the default city",
+      "C": "Any signed-in driver",
+      "D": "Users whose account role is admin"
+    },
+    "correct_answer": "D",
+    "explanation": "The admin dashboard is available to users with the admin role, backed by the admin_required dependency on the backend."
+  },
+  {
+    "id": "FINAL_MCQ_0023",
+    "category": "Security",
+    "question": "Which item does the knowledge base say a complete production security assessment would need to examine?",
+    "options": {
+      "A": "Leaflet tile-server licensing",
+      "B": "Whisper word-error rate",
+      "C": "IVFFlat list counts",
+      "D": "Supabase Row Level Security policies"
+    },
+    "correct_answer": "D",
+    "explanation": "A full assessment would also look at deployment secrets, database permissions, Supabase RLS policies, logging practices, and external API restrictions."
+  },
+  {
+    "id": "FINAL_MCQ_0024",
+    "category": "Compliance Retrieval",
+    "question": "What does the embed() function in the vector service return?",
+    "options": {
+      "A": "A similarity score between 0 and 1",
+      "B": "A list of floating-point values for the input text",
+      "C": "A dictionary mapping tokens to IDs",
+      "D": "A single integer cluster label"
+    },
+    "correct_answer": "B",
+    "explanation": "embed() accepts a text string and returns its embedding as a list of floating-point values."
+  },
+  {
+    "id": "FINAL_MCQ_0025",
+    "category": "Deployment",
+    "question": "In the backend Dockerfile, which step comes directly after copying the requirements file?",
+    "options": {
+      "A": "Starting Uvicorn",
+      "B": "Exposing port 8080",
+      "C": "Copying the backend application",
+      "D": "Installing the Python dependencies"
+    },
+    "correct_answer": "D",
+    "explanation": "The order is: Python 3.12 slim image, /app workdir, copy requirements, install dependencies, copy the app, expose 8080, start Uvicorn."
+  },
+  {
+    "id": "FINAL_MCQ_0026",
+    "category": "Deployment",
+    "question": "Which frontend script serves the production build locally for inspection?",
+    "options": {
+      "A": "npm run dev",
+      "B": "npm run serve",
+      "C": "npm run build",
+      "D": "npm run preview"
+    },
+    "correct_answer": "D",
+    "explanation": "npm run dev starts the dev server, build creates the production build, and preview serves that build locally."
+  },
+  {
+    "id": "FINAL_MCQ_0027",
+    "category": "Configuration",
+    "question": "How do the settings properties treat configured Groq and Gemini key lists?",
+    "options": {
+      "A": "They sort keys alphabetically before use",
+      "B": "They remove empty values and duplicates while preserving configured order",
+      "C": "They keep only the first key of each provider",
+      "D": "They shuffle keys on every request"
+    },
+    "correct_answer": "B",
+    "explanation": "The Pydantic settings properties drop empty and duplicate keys but preserve order."
+  },
+  {
+    "id": "FINAL_MCQ_0028",
+    "category": "Monitoring",
+    "question": "Which item is included in the administrator metrics endpoint's output?",
+    "options": {
+      "A": "Compliance chunk similarity histogram",
+      "B": "Voice transcription word error rate",
+      "C": "Model usage distribution",
+      "D": "Per-stop geocoding accuracy"
+    },
+    "correct_answer": "C",
+    "explanation": "The metrics include model usage distribution, along with totals, success rate, latency, token usage, active users, failures, and raw logs."
+  },
+  {
+    "id": "FINAL_MCQ_0029",
+    "category": "Agent Context",
+    "question": "Why does RoutAura use context variables instead of passing everything to each tool call?",
+    "options": {
+      "A": "It lets the frontend call tools directly",
+      "B": "It lets tools run without any authentication",
+      "C": "Tools can reach the user and route context without every call receiving all request information as arguments",
+      "D": "It stores the context permanently in the database"
+    },
+    "correct_answer": "C",
+    "explanation": "Context variables give tools request-specific user and route information without explicit arguments on every call."
+  },
+  {
+    "id": "FINAL_MCQ_0030",
+    "category": "Authentication",
+    "question": "How does the backend obtain the bearer token it validates?",
+    "options": {
+      "A": "Through FastAPI's OAuth2 security dependency",
+      "B": "By reading a session cookie",
+      "C": "By reading an X-API-Key header",
+      "D": "By parsing a query-string parameter"
+    },
+    "correct_answer": "A",
+    "explanation": "backend/app/auth.py gets the bearer token via FastAPI's OAuth2 security dependency and validates it with Supabase."
+  },
+  {
+    "id": "FINAL_MCQ_0031",
+    "category": "Agent Context",
+    "question": "Besides the authenticated user's identity, what extra context does the system retrieve for the language model?",
+    "options": {
+      "A": "Other drivers' saved trips",
+      "B": "The user's profile, saved-trip information, and recent history",
+      "C": "The full text of every compliance document",
+      "D": "The raw audio of earlier voice messages"
+    },
+    "correct_answer": "B",
+    "explanation": "The system retrieves the profile, saved trips, and recent history to give contextual information to the model."
+  },
+  {
+    "id": "FINAL_MCQ_0032",
+    "category": "History Q&A",
+    "question": "Which pieces make up the textual context built for a history question?",
+    "options": {
+      "A": "Saved routes, voice transcripts, and CDL manual pages",
+      "B": "Driver statistics, saved routes, and recent trip history",
+      "C": "Driver statistics, geocoding quotas, and token counts",
+      "D": "Compliance chunks, saved routes, and similarity scores"
+    },
+    "correct_answer": "B",
+    "explanation": "The service turns retrieved records into context with driver statistics, saved routes, and recent trip history."
+  },
+  {
+    "id": "FINAL_MCQ_0033",
+    "category": "Directions Service",
+    "question": "How does calculate_route_stats arrive at a total distance and duration?",
+    "options": {
+      "A": "By multiplying straight-line distance by an average speed",
+      "B": "By adding up the values from all route legs",
+      "C": "By using only the first leg's values",
+      "D": "By averaging the legs"
+    },
+    "correct_answer": "B",
+    "explanation": "On success, the service sums distance and duration across all legs, returning miles and minutes."
+  },
+  {
+    "id": "FINAL_MCQ_0034",
+    "category": "Limitations",
+    "question": "A driver asks for \"my usual run to the kids' school\" but the saved trip is titled differently. What is the likely outcome with the current saved-trip search?",
+    "options": {
+      "A": "It will succeed because FastEmbed resolves synonyms in search_saved_trips",
+      "B": "It will succeed through embeddings of trip names",
+      "C": "It may miss the trip because ILIKE and plural normalization rely on wording similar to the stored text",
+      "D": "It will succeed because ILIKE does semantic matching"
+    },
+    "correct_answer": "C",
+    "explanation": "SQL ILIKE and simple plural handling are not semantic understanding and can fail when wording differs substantially."
+  },
+  {
+    "id": "FINAL_MCQ_0035",
+    "category": "Agent Tools",
+    "question": "What does save_trip require before it can save a route?",
+    "options": {
+      "A": "The admin role",
+      "B": "A similarity score above 0.70",
+      "C": "A completed Google Directions response",
+      "D": "An authenticated user context"
+    },
+    "correct_answer": "D",
+    "explanation": "Saving requires an authenticated user context."
+  },
+  {
+    "id": "FINAL_MCQ_0036",
+    "category": "Agent Tools",
+    "question": "What does geocode_stop do if it cannot resolve a described location?",
+    "options": {
+      "A": "Silently drops the stop from the route",
+      "B": "Falls back to the Gemini model's memory of the place",
+      "C": "Guesses the nearest city center and saves it",
+      "D": "Returns an error so the agent can ask for a more specific description"
+    },
+    "correct_answer": "D",
+    "explanation": "An unresolved location produces an error, letting the agent request a more specific description."
+  },
+  {
+    "id": "FINAL_MCQ_0037",
+    "category": "Frontend",
+    "question": "What does the chat input component do before sending a message?",
+    "options": {
+      "A": "Trims whitespace and prevents empty messages",
+      "B": "Translates it to English",
+      "C": "Encrypts the message",
+      "D": "Checks it for compliance keywords"
+    },
+    "correct_answer": "A",
+    "explanation": "The component reads the text, trims whitespace, blocks empty submissions, calls the chat store, and clears the input."
+  },
+  {
+    "id": "FINAL_MCQ_0038",
+    "category": "Frontend",
+    "question": "How does the frontend treat a returned route that requires confirmation?",
+    "options": {
+      "A": "It sends it to the History screen",
+      "B": "It saves it automatically",
+      "C": "It avoids displaying it as a finalized route card",
+      "D": "It discards the response and retries"
+    },
+    "correct_answer": "C",
+    "explanation": "If the backend returns a route requiring confirmation, the frontend does not show it as a finalized route card."
+  },
+  {
+    "id": "FINAL_MCQ_0039",
+    "category": "Agent Context",
+    "question": "If a saved trip was retrieved during an agent run, which stops does route extraction prioritize?",
+    "options": {
+      "A": "The saved trip's stored stops",
+      "B": "Stops parsed from the response text",
+      "C": "Only stops from the last geocode call",
+      "D": "Stops from the TripHistory snapshot"
+    },
+    "correct_answer": "A",
+    "explanation": "Extraction stage two gives stored stops of a retrieved saved trip priority."
+  },
+  {
+    "id": "FINAL_MCQ_0040",
+    "category": "Frontend",
+    "question": "In what form is conversation history sent to the backend?",
+    "options": {
+      "A": "As role-and-content messages",
+      "B": "As a single concatenated string",
+      "C": "As embeddings of each message",
+      "D": "As trip IDs only"
+    },
+    "correct_answer": "A",
+    "explanation": "The chat store keeps a visible message list plus history sent as role-and-content messages."
+  },
+  {
+    "id": "FINAL_MCQ_0041",
+    "category": "Frontend",
+    "question": "Which setting is part of the shared Axios instance in the API client?",
+    "options": {
+      "A": "A fixed retry count of three for every request",
+      "B": "A shared request timeout",
+      "C": "A per-endpoint cache",
+      "D": "Compression of request bodies"
+    },
+    "correct_answer": "B",
+    "explanation": "The Axios instance has a base URL, a shared timeout, standard headers, and request and response interceptors."
+  },
+  {
+    "id": "FINAL_MCQ_0042",
+    "category": "Authentication",
+    "question": "Which behavior is enabled in the Supabase JavaScript client's configuration?",
+    "options": {
+      "A": "Disabling session persistence",
+      "B": "Storing the service-role key in the browser",
+      "C": "Server-side rendering of sessions",
+      "D": "Automatic token refresh"
+    },
+    "correct_answer": "D",
+    "explanation": "The client enables session persistence, automatic token refresh, and detection of authentication info in the URL."
+  },
+  {
+    "id": "FINAL_MCQ_0043",
+    "category": "Configuration",
+    "question": "How should credentials be supplied according to the configuration guidance?",
+    "options": {
+      "A": "Embedded in the Vite build",
+      "B": "Stored in compliance_chunks",
+      "C": "Through the deployment environment or a protected local env file, never committed to the public repository",
+      "D": "Committed to a private config.py in the repository"
+    },
+    "correct_answer": "C",
+    "explanation": "Credentials come from the environment or a protected local .env file and should never be committed."
+  },
+  {
+    "id": "FINAL_MCQ_0044",
+    "category": "Security",
+    "question": "What does the knowledge base say rate limiting does not replace?",
+    "options": {
+      "A": "The need for a vector index",
+      "B": "The need for CORS configuration",
+      "C": "Authentication, authorization, and more comprehensive abuse prevention",
+      "D": "The need for a database"
+    },
+    "correct_answer": "C",
+    "explanation": "Rate limiting protects services from excess volume but does not substitute for authentication, authorization, or broader abuse prevention."
+  },
+  {
+    "id": "FINAL_MCQ_0045",
+    "category": "Security",
+    "question": "What does the backend's CORS configuration control?",
+    "options": {
+      "A": "Which browser origins may communicate with the backend",
+      "B": "How many requests each IP can make",
+      "C": "Which Groq models are available",
+      "D": "Which users hold the admin role"
+    },
+    "correct_answer": "A",
+    "explanation": "CORS controls permitted browser origins; the app enables credentials and allows the configured methods and headers."
+  },
+  {
+    "id": "FINAL_MCQ_0046",
+    "category": "Backend API",
+    "question": "What does the application do at startup regarding the database?",
+    "options": {
+      "A": "Applies the 002_pgvector.sql migration automatically",
+      "B": "Rotates the API keys",
+      "C": "Seeds the compliance documents",
+      "D": "Calls Base.metadata.create_all() against the configured engine"
+    },
+    "correct_answer": "D",
+    "explanation": "Startup calls SQLAlchemy's Base.metadata.create_all(). The pgvector migration is a separate SQL file."
+  },
+  {
+    "id": "FINAL_MCQ_0047",
+    "category": "Backend API",
+    "question": "What is the purpose of the GET /health endpoint?",
+    "options": {
+      "A": "It returns LLM token metrics for admins",
+      "B": "It validates the Supabase token",
+      "C": "It runs a test geocoding request",
+      "D": "It returns a simple status response to check whether the API process is responding"
+    },
+    "correct_answer": "D",
+    "explanation": "The health endpoint returns a simple status that shows whether the API process is responding."
+  },
+  {
+    "id": "FINAL_MCQ_0048",
+    "category": "Deployment",
+    "question": "What does the knowledge base say about packages listed in the backend dependency configuration?",
+    "options": {
+      "A": "Unused packages block the Docker build",
+      "B": "Every listed package is called at startup",
+      "C": "A package's presence does not necessarily mean its functionality is actively used",
+      "D": "Only packages listed in the README are installed"
+    },
+    "correct_answer": "C",
+    "explanation": "Additional packages for vector storage, ML, and datasets are declared, but listing them does not prove active use."
+  },
+  {
+    "id": "FINAL_MCQ_0049",
+    "category": "Limitations",
+    "question": "What should be verified before assuming the initial SQL migration creates every current model field?",
+    "options": {
+      "A": "The Vite proxy configuration",
+      "B": "The complete deployed database schema",
+      "C": "The Whisper model version",
+      "D": "The IVFFlat index size"
+    },
+    "correct_answer": "B",
+    "explanation": "Some fields in the current models are absent from the initial migration, so the deployed schema should be verified."
+  },
+  {
+    "id": "FINAL_MCQ_0050",
+    "category": "Limitations",
+    "question": "What do the Dockerfile and local Vite proxy configuration not prove?",
+    "options": {
+      "A": "That the backend can run in Python 3.12",
+      "B": "That FastAPI exposes a health endpoint",
+      "C": "That current production services are operating or that every live deployment setting is correct",
+      "D": "That the frontend uses React 18"
+    },
+    "correct_answer": "C",
+    "explanation": "These files do not independently verify live deployment settings or prove the production services are running."
+  },
+  {
+    "id": "FINAL_MCQ_0051",
+    "category": "LLM Infrastructure",
+    "question": "What does the provider fallback design not guarantee?",
+    "options": {
+      "A": "Uninterrupted service if all configured provider combinations are exhausted",
+      "B": "That multiple keys are supported",
+      "C": "That exhausted combinations are retried after a cooldown",
+      "D": "That Groq is tried before Gemini"
+    },
+    "correct_answer": "A",
+    "explanation": "The mechanism improves availability but cannot help when every provider and model combination is exhausted."
+  },
+  {
+    "id": "FINAL_MCQ_0052",
+    "category": "Design Rationale",
+    "question": "Which choice is listed among RoutAura's key design decisions?",
+    "options": {
+      "A": "Hosting Whisper locally on the backend",
+      "B": "Moving all trip data into pgvector",
+      "C": "Using SQL queries for trip-history retrieval because the data is mostly structured",
+      "D": "Streaming chat responses over WebSockets"
+    },
+    "correct_answer": "C",
+    "explanation": "Section 6.2 lists provider fallback, the 0.70 similarity threshold, and SQL-based history retrieval."
+  },
+  {
+    "id": "FINAL_MCQ_0053",
+    "category": "Project Objectives",
+    "question": "Which capability is NOT among the stated objectives of RoutAura?",
+    "options": {
+      "A": "Location resolution from descriptions",
+      "B": "Real-time GPS tracking of buses for parents",
+      "C": "Voice interaction as an alternative input",
+      "D": "Route statistics through mapping services"
+    },
+    "correct_answer": "B",
+    "explanation": "The eight objectives cover conversational creation, retrieval, modification, history, compliance, location resolution, voice, and route information. Parent tracking is not listed."
+  },
+  {
+    "id": "FINAL_MCQ_0054",
+    "category": "Architecture",
+    "question": "Which component performs the agent's database operations?",
+    "options": {
+      "A": "The Leaflet map component",
+      "B": "The backend",
+      "C": "The user's browser extension",
+      "D": "The frontend"
+    },
+    "correct_answer": "B",
+    "explanation": "The frontend is not responsible for the agent's database operations; the backend handles them."
+  },
+  {
+    "id": "FINAL_MCQ_0055",
+    "category": "Database",
+    "question": "Which of these fields is stored on the UserProfile model?",
+    "options": {
+      "A": "Vehicle plate",
+      "B": "Birthday",
+      "C": "Employer ID",
+      "D": "Driver's license number"
+    },
+    "correct_answer": "B",
+    "explanation": "UserProfile stores identity, first and last name, birthday, city, state, ZIP, full location, and role."
+  },
+  {
+    "id": "FINAL_MCQ_0056",
+    "category": "Statistics",
+    "question": "Which figure does the stats summary endpoint report?",
+    "options": {
+      "A": "All-time recorded mileage",
+      "B": "Average fuel economy",
+      "C": "Compliance questions asked",
+      "D": "Geocoding error counts"
+    },
+    "correct_answer": "A",
+    "explanation": "The summary covers today and the last seven days plus all-time trips, stops, and mileage."
+  },
+  {
+    "id": "FINAL_MCQ_0057",
+    "category": "Agent Tools",
+    "question": "If a driver asks modify_route to remove \"stop 1\", which list index does it operate on?",
+    "options": {
+      "A": "Index 2",
+      "B": "Index 1",
+      "C": "Index -1",
+      "D": "Index 0"
+    },
+    "correct_answer": "D",
+    "explanation": "Positions from the interface are one-based and converted to zero-based indexing."
+  },
+  {
+    "id": "FINAL_MCQ_0058",
+    "category": "Agent Tools",
+    "question": "What simple query preparation does search_trips_by_stop apply?",
+    "options": {
+      "A": "Embedding the query with bge-small",
+      "B": "Translating the query to Spanish",
+      "C": "Handling certain plural forms",
+      "D": "Spell correction through the LLM"
+    },
+    "correct_answer": "C",
+    "explanation": "The tool applies simple normalization, including handling certain plural forms, over joined trips and stops."
+  },
+  {
+    "id": "FINAL_MCQ_0059",
+    "category": "Compliance Retrieval",
+    "question": "Which ingestion stage immediately precedes embedding generation?",
+    "options": {
+      "A": "Text splitting",
+      "B": "Database insertion",
+      "C": "PDF extraction",
+      "D": "The duplicate check"
+    },
+    "correct_answer": "A",
+    "explanation": "The order is duplicate check, PDF extraction, text splitting, embedding generation, database insertion."
+  },
+  {
+    "id": "FINAL_MCQ_0060",
+    "category": "Driver Workflow",
+    "question": "According to the end-to-end workflow, what comes right after saving the route?",
+    "options": {
+      "A": "Re-geocoding every stop",
+      "B": "Deleting the chat history",
+      "C": "Launching the route in Google Maps or Apple Maps",
+      "D": "Asking the compliance tool to verify it"
+    },
+    "correct_answer": "C",
+    "explanation": "The workflow goes review on the map, save to the account, then launch in Google or Apple Maps."
+  }
+]

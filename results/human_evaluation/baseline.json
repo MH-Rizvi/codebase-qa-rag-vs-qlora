@@ -1,0 +1,72 @@
+[
+  {
+    "model": "baseline",
+    "id": "H01",
+    "category": "Purpose",
+    "question": "What is RoutAura, and who is it primarily designed for?",
+    "answer": "RoutAura is a routing and traffic management solution primarily designed for network operators and service providers. It provides advanced routing capabilities, traffic engineering, and policy control features to help manage and optimize their network infrastructure. RoutAura is ideal for large-scale networks, data centers, and service provider environments where complex routing policies and traffic engineering are required. It can be used to build and operate MPLS, IPv4, and IPv6 networks, as well as support various network topologies, such as mesh, tree, and hybrid designs."
+  },
+  {
+    "model": "baseline",
+    "id": "H02",
+    "category": "Trip management",
+    "question": "How does RoutAura help professional drivers create and manage trips?",
+    "answer": "RoutAura is a routing and optimization software designed specifically for professional drivers and logistics companies. It helps create and manage trips by providing the following features:\n\n1. Route Planning: RoutAura generates the most efficient routes based on real-time traffic information, road closures, and other factors, saving time and fuel.\n\n2. Load Planning: The software optimizes load planning by considering the weight, volume, and dimensions of the cargo, as well as the vehicle's capacity, to ensure that each trip is maximally utilized.\n\n3. Dynamic Routing: RoutAura recalculates routes in real-time based on changing traffic conditions, helping drivers avoid delays and stay on schedule.\n\n4. Real-time Visibility: The software provides real-time visibility into the location and status of vehicles, allowing dispatchers to monitor progress and make adjustments as needed.\n\n5. Integration with GPS and"
+  },
+  {
+    "model": "baseline",
+    "id": "H03",
+    "category": "Trip history",
+    "question": "How does RoutAura retrieve and answer questions about a driver's previous trips?",
+    "answer": "RoutAura, being a hypothetical AI model, I don't have the ability to directly retrieve or answer questions about a driver's previous trips as I don't have access to real-time data or personal information. However, I can explain how such a system might work in theory.\n\nAssuming RoutAura is integrated with a ride-hailing or navigation service, it could access the necessary data by querying the service's database. The system would need to have the necessary permissions to access the driver's trip history, which could include details such as pickup and drop-off locations, dates and times, trip duration, and passenger ratings.\n\nOnce the data is retrieved, RoutAura could use natural language processing (NLP) and machine learning algorithms to understand and answer questions about the driver's previous trips. For example, a user might ask, \"What was the longest trip you took last week?\""
+  },
+  {
+    "model": "baseline",
+    "id": "H04",
+    "category": "Retrieval architecture",
+    "question": "Explain the difference between trip history retrieval and CDL compliance retrieval in RoutAura.",
+    "answer": "In RoutAura, trip history retrieval and CDL compliance retrieval are two distinct features that serve different purposes.\n\nTrip history retrieval refers to the process of accessing and viewing past trip records for a particular vehicle or driver. This information includes details such as trip start and end times, miles driven, fuel consumption, and vehicle location. Trip history data can be used for various purposes, such as fleet management, maintenance scheduling, and driver performance analysis.\n\nCDL compliance retrieval, on the other hand, is specifically related to the compliance of Commercial Driver's License (CDL) regulations. RoutAura's CDL compliance feature allows fleet managers to monitor and manage their drivers' compliance with federal and state regulations related to hours of service (HOS), vehicle inspections, and other CDL requirements. This information is typically recorded in electronic logs (eLogs) and can be accessed and analyzed in real-time or in"
+  },
+  {
+    "model": "baseline",
+    "id": "H05",
+    "category": "Geocoding",
+    "question": "How does RoutAura preserve accurate stop coordinates when saving a trip?",
+    "answer": "RoutAura preserves accurate stop coordinates when saving a trip by using the real-time location data from the GPS system of the vehicle or the device of the user. When a user adds a stop to their trip, RoutAura records the exact GPS coordinates at that moment in time. This ensures that the saved stop coordinates accurately represent the location where the stop was added. Additionally, RoutAura may use other location data sources, such as address inputs or geocoding, to confirm the accuracy of the stop coordinates."
+  },
+  {
+    "model": "baseline",
+    "id": "H06",
+    "category": "Directions API",
+    "question": "How does RoutAura use Google's Directions API to calculate a route with multiple stops?",
+    "answer": "RoutAura uses Google's Directions API to calculate a route with multiple stops by making a single request with the \"origin,\" \"destination,\" and \"waypoints\" parameters.\n\nHere's a brief explanation of how it works:\n\n1. Origin: This is the starting point of the journey.\n2. Destination: This is the final destination of the journey.\n3. Waypoints: These are the intermediate stops between the origin and destination.\n\nWhen making a request to the Directions API, RoutAura includes all the waypoints in the request as shown below:\n\n```javascript\nconst directionsService = new google.maps.DirectionsService();\nconst request = {\n  origin: startLocation,\n  destination: endLocation,\n  waypoints: [\n    { location: waypoint1 },\n    { location: waypoint2 },\n    { location: waypoint3 }"
+  },
+  {
+    "model": "baseline",
+    "id": "H07",
+    "category": "CDL compliance",
+    "question": "How does RoutAura's CDL compliance assistant retrieve information to answer compliance questions?",
+    "answer": "RoutAura's CDL compliance assistant retrieves information to answer compliance questions through various sources, including but not limited to:\n\n1. Real-time data from the Federal Motor Carrier Safety Administration (FMCSA) database: The assistant can access the FMCSA database to retrieve up-to-date information on a driver's record, including their CDL status, violations, and medical certifications.\n2. Data from the motor vehicle record (MVR) of the driver: The assistant can access the MVR to check for any traffic violations or suspensions that may affect a driver's CDL status.\n3. Data from the company's own records: The assistant can also access the company's records to check for any internal compliance issues, such as expired training certificates or missing documents.\n4. Data from third-party sources: The assistant can also retrieve information from third-party sources, such as background check"
+  },
+  {
+    "model": "baseline",
+    "id": "H08",
+    "category": "Frontend architecture",
+    "question": "How does the SemanticSearchBar on RoutAura's Trips screen search for saved routes?",
+    "answer": "The SemanticSearchBar on RoutAura's Trips screen uses natural language processing (NLP) and machine learning algorithms to understand user queries and return relevant saved routes. Here's a simplified explanation of how it works:\n\n1. User types a query into the search bar, such as \"show me my route to the beach.\"\n2. The query is sent to the NLP model, which analyzes the query to understand the intent and extract key information, such as \"show me\" and \"my route to the beach.\"\n3. The extracted information is used to search for saved routes in the database. The machine learning algorithms have been trained on user behavior and preferences to prioritize certain routes based on the user's past behavior and the relevance of the query to the saved routes.\n4. The search results are displayed to the user, with the most relevant routes shown first. The user can then select the desired route to view or edit"
+  },
+  {
+    "model": "baseline",
+    "id": "H09",
+    "category": "State management",
+    "question": "What responsibilities does chatStore.js have in RoutAura's frontend?",
+    "answer": "In RoutAura's frontend, `chatStore.js` is responsible for managing the state of the chat application using a state management library like Redux or MobX. The specific responsibilities may vary depending on the implementation, but here are some common tasks:\n\n1. Defining the data structure of the chat application state, including chat messages, user information, and any other relevant data.\n2. Creating actions that update the state in response to user interactions, such as sending a message or receiving a new message.\n3. Creating reducers or mutators that handle the state updates based on the actions.\n4. Providing selectors or getters to access specific parts of the state for use in components.\n5. Connecting components to the store using a library like React-Redux or MobX-React to enable them to access and update the state.\n\nOverall, `chatStore.js` is the"
+  },
+  {
+    "model": "baseline",
+    "id": "H10",
+    "category": "System limitations",
+    "question": "What limitation affects RoutAura when users ask questions about older trip history?",
+    "answer": "RoutAura, as a routing and trip planning tool, does not have a built-in feature to directly access or provide information about older trip history. The application is designed to help users plan and navigate their current or upcoming trips. While it may store some trip data for the purpose of providing suggestions or recommendations based on past trips, it does not offer a way to retrieve detailed information about trips that have already been completed. This limitation is due to the fact that RoutAura is primarily focused on real-time routing and trip planning, rather than being an archival tool for trip history."
+  }
+]
