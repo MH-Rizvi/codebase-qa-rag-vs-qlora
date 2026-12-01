@@ -1,6 +1,6 @@
 # Codebase Q&A Assistant: RAG vs. QLoRA
 
-**Authors:** Syed Muhammad Rizvi
+**Authors:** Syed Muhammad Rizvi  
 **Base Model:** `mistralai/Mistral-7B-Instruct-v0.2` (4-bit NF4) | **Retriever:** `all-MiniLM-L6-v2` ($k=3$)
 
 A grounded technical documentation Q&A system and controlled empirical benchmark comparing **Retrieval-Augmented Generation (RAG)** against **Quantized Low-Rank Adaptation (QLoRA)** on a 10,000-word specialized software codebase (**RoutAura**).
